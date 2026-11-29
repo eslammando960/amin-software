@@ -1267,6 +1267,7 @@
         <button type="button" class="btn-gold" onclick="openClosingModal()">تقفيل اليوم</button>
         <button type="button" class="btn-outline" onclick="pullFromCloud(true)">تحديث</button>
         <button type="button" class="btn-outline" id="privacyBtn" onclick="togglePrivacyMode()">إخفاء</button>
+        <button type="button" class="btn-outline" id="themeToggleBtn" onclick="toggleAppTheme()" title="تغيير المظهر">☀️ الوضع النهاري</button>
         <button type="button" class="btn-outline active-toggle" id="autoSyncBtn" onclick="toggleAutoSync()">تلقائي</button>
         <button type="button" class="btn-outline active-toggle" id="soundAlertBtn" onclick="toggleSoundAlert()">صوت</button>
         <button type="button" class="btn-outline" onclick="exportData()">نسخة</button>
@@ -1557,7 +1558,7 @@
 
                 <div class="toolbar">
                     <div class="search-box">
-                        <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="ابحث بالكود (#101)، السيريال / IMEI، الاسم، المحل، المكان الخارجي، الموديل، أو الهاتف...">
+                        <input type="text" id="searchInput" oninput="scheduleSdTableRender()" placeholder="ابحث بالكود (#101)، السيريال / IMEI، الاسم، المحل، المكان الخارجي، الموديل، أو الهاتف...">
                     </div>
                     <div class="filter-tabs">
                         <button type="button" class="tab-btn active" onclick="setScope('day', this)">أجهزة اليوم</button>
@@ -4468,7 +4469,7 @@ function renderManagementExtras(){
  const staff=document.getElementById('staffList');if(staff)staff.innerHTML=staffMembers.map(m=>{const total=records.filter(r=>(r.createdBy||'')===m.name).reduce((s,r)=>s+Math.max(0,Number(r.price||0)-Number(r.refund||0)),0);return `<div class="expense-item"><span>${escapeHtml(m.name)} — ${m.rate}% — تعاملات ${total.toFixed(2)} ج.م — عمولة تقديرية ${(total*m.rate/100).toFixed(2)} ج.م</span><button class="btn-danger" onclick="removeStaff(${m.id})">حذف</button></div>`}).join('')||'لم تتم إضافة موظفين بعد';
  const balances=document.getElementById('cashBalances');if(balances)balances.innerHTML=managementCashBalances().map(x=>`<div class="expense-item"><span>${escapeHtml(x.name)}</span><strong>${x.total.toFixed(2)} ج.م</strong></div>`).join('')+'<small class="muted">الأرصدة أعلاه صافي حركات الإيداع والسحب المسجلة هنا فقط، وليست رصيد افتتاحي.</small>';
  const merchants=document.getElementById('topMerchantsBox');if(merchants){const map=new Map();records.filter(r=>r.clientType==='merchant').forEach(r=>{const k=r.clientName||'غير معروف';const x=map.get(k)||{name:k,count:0,total:0};x.count++;x.total+=Number(r.price||0);map.set(k,x)});merchants.innerHTML='<strong>أكثر التجار تعاملًا</strong><br>'+[...map.values()].sort((a,b)=>b.count-a.count).slice(0,10).map((x,i)=>`${i+1}. ${escapeHtml(x.name)} — ${x.count} عملية — ${x.total.toFixed(2)} ج.م`).join('<br>')||'لا توجد تعاملات تجار بعد';}
- const profit=document.getElementById('profitReportBox');if(profit){const revenue=records.reduce((s,r)=>s+Number(r.price||0)-Number(r.refund||0),0),cost=records.reduce((s,r)=>s+Number(r.cost||0),0),exp=expenses.reduce((s,e)=>s+Number(e.amount||0),0)+toolExpenses.reduce((s,e)=>s+Number(e.amount||0),0);profit.innerHTML=`إجمالي الإيرادات: ${revenue.toFixed(2)} ج.م<br>تكلفة العمليات: ${cost.toFixed(2)} ج.م<br>المصروفات: ${exp.toFixed(2)} ج.م<br><strong>صافي تقديري: ${(revenue-cost-exp).toFixed(2)} ج.م</strong>`;}
+ const profit=document.getElementById('profitReportBox');if(profit){const keepFrom=document.getElementById('sdReportFrom')?.value||'',keepTo=document.getElementById('sdReportTo')?.value||'';profit.innerHTML=`<div class="sd-report-controls"><label>من <input type="date" id="sdReportFrom"></label><label>إلى <input type="date" id="sdReportTo"></label><button type="button" class="btn-gold" onclick="renderSdProfitReport()">عرض التقرير</button><button type="button" class="btn-outline" onclick="setSdReportPeriod('month')">الشهر الحالي</button><button type="button" class="btn-outline" onclick="setSdReportPeriod('week')">آخر 7 أيام</button><button type="button" class="btn-outline" onclick="setSdReportPeriod('all')">كل المدة</button></div><div id="sdProfitReportResult" class="sd-report-result"></div>`;if(keepFrom)document.getElementById('sdReportFrom').value=keepFrom;if(keepTo)document.getElementById('sdReportTo').value=keepTo;initSdReportDates();renderSdProfitReport();}
 }
 const _renderAdvancedFull=renderAdvanced;renderAdvanced=function(){_renderAdvancedFull();renderManagementExtras();};
 const _exportDataFull=exportData;exportData=function(){persistManagement();_exportDataFull();};
@@ -4557,6 +4558,63 @@ function askAiHelper(raw){const q=String(raw||'').trim();if(!q)return;const inpu
   else {answer='مش قادر أحدد المقصود من السؤال. جرّب: ملخص شغل اليوم، مين عليه كريديت، أكثر خدمة ربحًا، أرباح المحل، أداء الموظفين، أو الأجهزة المتأخرة.';}
   aiAppendMessage(answer,'bot');
 }
+</script>
+
+
+<style id="sdEnhancementStyles">
+/* Theme tokens and responsive refinements */
+:root{color-scheme:dark;--panel:var(--bg-card);--card-soft:var(--bg-input);--sd-surface:#131822;--sd-surface-2:#19202d;--sd-page:#0b0e14;--sd-ink:#eef2f6;--sd-muted:#94a3b8;--sd-line:#232c3d}
+html[data-sd-theme="light"]{color-scheme:light;--bg-dark:#f3f5f8;--bg-card:#ffffff;--bg-input:#eef2f7;--panel:#ffffff;--card-soft:#f8fafc;--text-main:#172033;--text-muted:#64748b;--border:#d9e0ea;--sd-surface:#fff;--sd-surface-2:#eef2f7;--sd-page:#f3f5f8;--sd-ink:#172033;--sd-muted:#64748b;--sd-line:#d9e0ea}
+html[data-sd-theme="light"] body{background:var(--bg-dark);color:var(--text-main)}
+html[data-sd-theme="light"] header,html[data-sd-theme="light"] .panel,html[data-sd-theme="light"] .stat-card,html[data-sd-theme="light"] .profit-plan-card,html[data-sd-theme="light"] .modal-content{background:var(--bg-card);color:var(--text-main);border-color:var(--border)}
+html[data-sd-theme="light"] input,html[data-sd-theme="light"] select,html[data-sd-theme="light"] textarea{background:#fff;color:#172033;border-color:var(--border)}
+html[data-sd-theme="light"] table th,html[data-sd-theme="light"] table td{border-color:var(--border)}
+html[data-sd-theme="light"] .view-nav,html[data-sd-theme="light"] .toolbar,html[data-sd-theme="light"] .day-bar{background:#fff;border-color:var(--border)}
+.sd-report-controls{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:12px 0}.sd-report-controls label{display:grid;gap:4px;font-size:12px;color:var(--text-muted)}.sd-report-controls input{padding:7px;border:1px solid var(--border);border-radius:8px;background:var(--bg-input);color:var(--text-main)}
+.sd-report-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}.sd-report-kpi{padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--bg-input)}.sd-report-kpi span{display:block;font-size:12px;color:var(--text-muted)}.sd-report-kpi strong{display:block;margin-top:4px;font-size:17px}.sd-debt-summary{margin:10px 0;padding:12px;border:1px solid rgba(239,68,68,.35);border-radius:12px;background:rgba(239,68,68,.07)}.sd-debt-summary strong{color:var(--danger)}
+@media(max-width:650px){.sd-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sd-report-controls>*{flex:1 1 130px}.header-actions{gap:6px}header{padding:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<script>
+// Coalesce rapid search keystrokes into one table render per animation frame.
+let sdSearchFrame=0;function scheduleSdTableRender(){if(sdSearchFrame)return;sdSearchFrame=requestAnimationFrame(()=>{sdSearchFrame=0;renderTable();});}
+// Persistent light/dark appearance; does not alter business data.
+function applyAppTheme(theme){const t=theme==='light'?'light':'dark';document.documentElement.dataset.sdTheme=t;localStorage.setItem('sd_theme_v1',t);const b=document.getElementById('themeToggleBtn');if(b){b.textContent=t==='dark'?'☀️ الوضع النهاري':'🌙 الوضع الليلي';b.setAttribute('aria-pressed',String(t==='light'));}}
+function toggleAppTheme(){applyAppTheme(document.documentElement.dataset.sdTheme==='light'?'dark':'light');}
+(function(){const saved=localStorage.getItem('sd_theme_v1')||'dark';applyAppTheme(saved)})();
+
+// Debt overview: amount remaining is calculated with the existing partial-payment logic.
+function renderSdDebtSummary(){
+ const banner=document.getElementById('unpaidWarningBanner');if(!banner)return;
+ const rows=records.filter(r=>isUnpaidStatus(r));
+ const due=rows.reduce((sum,r)=>sum+(typeof recordBalance==='function'?Math.max(0,Number(recordBalance(r))||0):Math.max(0,Number(r.price||0)-Number(r.refund||0))),0);
+ const customers=new Set(rows.map(r=>String(r.clientName||'بدون اسم').trim()));
+ let box=document.getElementById('sdDebtSummary');if(!box){box=document.createElement('div');box.id='sdDebtSummary';box.className='sd-debt-summary';banner.parentNode.insertBefore(box,banner.nextSibling);}
+ box.innerHTML=`<div><strong>ملخص المديونيات الحالي</strong></div><div>إجمالي المستحق: <strong>${due.toLocaleString('ar-EG',{maximumFractionDigits:2})} ج.م</strong> • عمليات غير مسددة: <strong>${rows.length}</strong> • عملاء/محلات: <strong>${customers.size}</strong></div><small>يشمل المتبقي بعد الدفعات الجزئية المسجلة.</small>`;
+}
+
+// Date-filtered profit report. Values follow the app's existing accounting model.
+function sdDateOf(item){return String(item.dayKey||item.date||item.createdAt||'').slice(0,10)}
+function sdMoney(n){return (Number(n)||0).toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م'}
+function initSdReportDates(){const from=document.getElementById('sdReportFrom'),to=document.getElementById('sdReportTo');if(!from||!to)return;const today=getLocalDateISO();if(!from.value)from.value=today.slice(0,8)+'01';if(!to.value)to.value=today;}
+function setSdReportPeriod(period){const from=document.getElementById('sdReportFrom'),to=document.getElementById('sdReportTo');if(!from||!to)return;const now=new Date(),end=getLocalDateISO();to.value=end;if(period==='all'){const dates=[...records.map(sdDateOf),...expenses.map(sdDateOf),...toolExpenses.map(sdDateOf)].filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();from.value=dates[0]||end;}else if(period==='week'){const d=new Date(now);d.setDate(d.getDate()-6);from.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}else{from.value=end.slice(0,8)+'01';}renderSdProfitReport();}
+function renderSdProfitReport(){
+ const from=document.getElementById('sdReportFrom')?.value,to=document.getElementById('sdReportTo')?.value,box=document.getElementById('sdProfitReportResult');if(!box||!from||!to)return;
+ if(from>to){box.textContent='تاريخ البداية يجب أن يكون قبل تاريخ النهاية.';return;}
+ const inRange=x=>{const d=sdDateOf(x);return d>=from&&d<=to};
+ const rr=records.filter(inRange),ee=expenses.filter(inRange),tt=toolExpenses.filter(inRange);
+ const revenue=rr.reduce((s,r)=>s+Math.max(0,Number(r.price||0)-Number(r.refund||0)),0);
+ const collected=rr.reduce((s,r)=>s+Math.max(0,(Number(r.price||0)-Number(r.refund||0))-(typeof recordBalance==='function'?Number(recordBalance(r)||0):(isUnpaidStatus(r)?Number(r.price||0)-Number(r.refund||0):0))),0);
+ const credit=rr.reduce((s,r)=>s+(typeof recordBalance==='function'?Math.max(0,Number(recordBalance(r)||0)):(isUnpaidStatus(r)?Math.max(0,Number(r.price||0)-Number(r.refund||0)):0)),0);
+ const cost=rr.reduce((s,r)=>s+Number(r.cost||0),0),expenseTotal=ee.reduce((s,e)=>s+Number(e.amount||0),0)+tt.reduce((s,e)=>s+Number(e.amount||0),0);
+ const net=revenue-cost-expenseTotal;
+ box.innerHTML=`<div class="sd-report-kpis"><div class="sd-report-kpi"><span>قيمة الخدمات بعد المرتجع</span><strong>${sdMoney(revenue)}</strong></div><div class="sd-report-kpi"><span>المبلغ المحصل</span><strong>${sdMoney(collected)}</strong></div><div class="sd-report-kpi"><span>المديونيات المتبقية</span><strong>${sdMoney(credit)}</strong></div><div class="sd-report-kpi"><span>تكلفة العمليات</span><strong>${sdMoney(cost)}</strong></div><div class="sd-report-kpi"><span>المصروفات والأدوات</span><strong>${sdMoney(expenseTotal)}</strong></div><div class="sd-report-kpi"><span>صافي الربح التقديري</span><strong style="color:${net>=0?'var(--success)':'var(--danger)'}">${sdMoney(net)}</strong></div></div><small>الفترة: ${from} إلى ${to} • عدد العمليات: ${rr.length}. صافي الربح محسوب على قيمة الخدمات المسجلة بعد المرتجع، مطروحًا منها تكلفة العمليات والمصروفات المسجلة، وليس على التحصيل النقدي فقط.</small>`;
+}
+
+// Keep debt figures fresh after normal UI updates without changing the existing workflow.
+const sdOldUpdateStats=updateStats;updateStats=function(){sdOldUpdateStats();renderSdDebtSummary();};
+const sdOldRenderManagement=renderManagementExtras;renderManagementExtras=function(){sdOldRenderManagement();initSdReportDates();renderSdProfitReport();renderSdDebtSummary();};
+window.addEventListener('load',()=>{applyAppTheme(localStorage.getItem('sd_theme_v1')||'dark');renderSdDebtSummary();initSdReportDates();renderSdProfitReport();});
 </script>
 
 </body>
