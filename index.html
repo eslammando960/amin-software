@@ -37,7 +37,6 @@
             line-height: 1.5;
         }
 
-        /* Header */
         header {
             background: rgba(19, 24, 34, 0.92);
             backdrop-filter: blur(8px);
@@ -242,14 +241,12 @@
             color: #06131c;
         }
 
-        /* Container */
         .container {
             max-width: 1380px;
             margin: 22px auto;
             padding: 0 20px;
         }
 
-        /* Top View Navigation */
         .view-nav {
             display: flex;
             gap: 8px;
@@ -281,7 +278,6 @@
             display: block;
         }
 
-        /* Toast Banner */
         .toast-banner {
             display: none;
             background: rgba(16, 185, 129, 0.12);
@@ -301,7 +297,6 @@
             display: flex;
         }
 
-        /* Quick Recognition Bar (Missing / Paid / Unpaid) */
         .quick-recognition-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -336,7 +331,6 @@
             background: rgba(245, 158, 11, 0.07);
         }
 
-        /* Unpaid Reminder Warning Banner */
         .unpaid-warning-banner {
             display: none;
             background: rgba(239, 68, 68, 0.12);
@@ -357,7 +351,6 @@
             display: flex;
         }
 
-        /* Deficit Source Box */
         .deficit-result-box {
             margin-top: 12px;
             padding: 12px 14px;
@@ -380,7 +373,6 @@
             color: #a7f3d0;
         }
 
-        /* Quick Profit Plan Card */
         .profit-plan-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -451,7 +443,6 @@
             line-height: 1.6;
         }
 
-        /* Wallets & Transfers Strip */
         .wallets-strip {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -478,7 +469,6 @@
             color: var(--gold);
         }
 
-        /* Calculator Widget */
         .calc-screen {
             background: var(--bg-dark);
             border: 1px solid var(--border);
@@ -550,7 +540,6 @@
             margin-top: 8px;
         }
 
-        /* Radar Banner */
         .radar-strip {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -565,7 +554,6 @@
             font-size: 12px;
         }
 
-        /* Form Alerts */
         .smart-alert {
             display: none;
             border-radius: 10px;
@@ -596,7 +584,6 @@
             display: none !important;
         }
 
-        /* Day Bar */
         .day-bar {
             background-color: var(--bg-card);
             border: 1px solid var(--border);
@@ -633,7 +620,6 @@
             color: var(--gold);
         }
 
-        /* Stats Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -693,7 +679,6 @@
             font-weight: 800;
         }
 
-        /* Main Layout */
         .main-grid {
             display: grid;
             grid-template-columns: 375px 1fr;
@@ -713,7 +698,6 @@
             gap: 16px;
         }
 
-        /* Panel */
         .panel {
             background-color: var(--bg-card);
             border: 1px solid var(--border);
@@ -792,7 +776,6 @@
             accent-color: var(--gold);
         }
 
-        /* Quick Services */
         .quick-services {
             display: flex;
             flex-wrap: wrap;
@@ -815,7 +798,6 @@
             color: #0b0e14;
         }
 
-        /* Expenses List */
         .expense-item {
             display: flex;
             justify-content: space-between;
@@ -836,7 +818,6 @@
             margin-left: 8px;
         }
 
-        /* Merchant & Repeat Client Sections */
         .merchant-section {
             display: none;
             margin-bottom: 16px;
@@ -862,7 +843,6 @@
             gap: 10px;
         }
 
-        /* Table & Filters */
         .toolbar {
             display: flex;
             flex-direction: column;
@@ -1090,7 +1070,6 @@
             white-space: nowrap;
         }
 
-        /* Modals */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -1175,22 +1154,18 @@
 </header>
 
 <div class="container">
-    <!-- Top Section Navigation -->
     <div class="view-nav">
         <button type="button" class="view-btn active" onclick="switchMainView('operationsView', this)">العمليات والحسابات</button>
         <button type="button" class="view-btn" onclick="switchMainView('toolsView', this)" id="toolsNavBtn">Tools (البوكسات والأدوات والأكونتات)</button>
         <button type="button" class="view-btn" onclick="switchMainView('expensesView', this)" id="expensesNavBtn">مصاريف اليوم (العمال)</button>
     </div>
 
-    <!-- Save Duration Toast -->
     <div class="toast-banner" id="saveToast">
         <span id="saveToastText"></span>
         <button type="button" class="btn-outline" style="padding: 3px 9px; font-size: 11px;" onclick="hideSaveToast()">✕</button>
     </div>
 
-    <!-- VIEW 1: OPERATIONS & ACCOUNTING -->
     <div id="operationsView" class="view-panel active">
-        <!-- Quick Profit Plan Card -->
         <div class="profit-plan-card" id="quickProfitPlan">
             <div class="profit-plan-top">
                 <div class="profit-plan-title">خطة الربح السريع وتزويد الدخل</div>
@@ -1210,16 +1185,13 @@
             </div>
         </div>
 
-        <!-- Wallets & Transfers Summary Strip -->
         <div class="wallets-strip" id="walletsStrip"></div>
 
-        <!-- Smart Warranty & Return Radar Strip -->
         <div class="radar-strip" id="warrantyRadarStrip">
             <div id="warrantyRadarSummary">رادار الضمان والمرتجع: جاري التحليل...</div>
             <button type="button" class="btn-outline" onclick="filterWarrantyScope()">عرض الضمان والمرتجع</button>
         </div>
 
-        <!-- Day Switcher Bar -->
         <div class="day-bar">
             <div class="day-controls">
                 <button type="button" class="btn-outline" onclick="changeDay(-1)">أمس</button>
@@ -1232,7 +1204,6 @@
             </div>
         </div>
 
-        <!-- Dashboard Stats (Credit & Workers Expenses Separated) -->
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-title">أجهزة اليوم المختار</div>
@@ -1268,16 +1239,13 @@
 
         <div class="main-grid">
             <div class="left-stack">
-                <!-- New Device Form -->
                 <div class="panel">
                     <div class="panel-title">
                         <span>+ استلام جهاز (<span id="formDayLabel">اليوم</span>)</span>
                         <button type="button" class="btn-outline" id="expressModeBtn" onclick="toggleExpressMode()" style="padding: 4px 9px; font-size: 11px;">وردية سريعة</button>
                     </div>
 
-                    <!-- Duplicate Serial / Phone / Warranty Alert -->
                     <div class="smart-alert warn" id="duplicateAlertBox"></div>
-                    <!-- Return Risk Detector Alert -->
                     <div class="smart-alert danger" id="riskAlertBox"></div>
 
                     <form id="deviceForm" onsubmit="addRecord(event)">
@@ -1377,7 +1345,6 @@
                     </form>
                 </div>
 
-                <!-- Built-in Calculator -->
                 <div class="panel">
                     <div class="panel-title">آلة حاسبة سريعة</div>
                     <div class="calc-screen">
@@ -1419,9 +1386,7 @@
                 </div>
             </div>
 
-            <!-- Records Table -->
             <div class="panel">
-                <!-- Quick Recognition Strip: Missing / Paid / Unpaid -->
                 <div class="quick-recognition-grid" id="quickRecognitionBar">
                     <div class="recog-card missing-box" id="recogMissingCard">
                         <div>
@@ -1472,7 +1437,6 @@
                     </div>
                 </div>
 
-                <!-- Aggregated Merchant Accounts -->
                 <div class="merchant-section" id="merchantSection">
                     <div class="merchant-summary" id="merchantSummaryBox"></div>
                     <div class="table-wrapper" style="margin-bottom: 16px;">
@@ -1492,7 +1456,6 @@
                     </div>
                 </div>
 
-                <!-- Aggregated Repeat Clients & Shops -->
                 <div class="merchant-section" id="clientsSection">
                     <div class="merchant-summary" id="clientsSummaryBox"></div>
                     <div class="table-wrapper" style="margin-bottom: 16px;">
@@ -1532,7 +1495,6 @@
         </div>
     </div>
 
-    <!-- VIEW 2: TOOLS (BOXES, DONGLES, ACCOUNTS & CREDITS) -->
     <div id="toolsView" class="view-panel">
         <div class="main-grid">
             <div class="panel">
@@ -1605,7 +1567,6 @@
         </div>
     </div>
 
-    <!-- VIEW 3: DAILY WORKER EXPENSES & DEFICIT TRACKER -->
     <div id="expensesView" class="view-panel">
         <div class="main-grid">
             <div class="left-stack">
@@ -1630,7 +1591,6 @@
                     </form>
                 </div>
 
-                <!-- Deficit Checker & Source Analyzer -->
                 <div class="panel">
                     <div class="panel-title">كاشف العجز ومصدر العجز</div>
                     <div class="form-group">
@@ -1658,7 +1618,6 @@
     </div>
 </div>
 
-<!-- WhatsApp Reply Modal -->
 <div class="modal-backdrop" id="waModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1677,7 +1636,6 @@
     </div>
 </div>
 
-<!-- Instant WhatsApp Summary Modal -->
 <div class="modal-backdrop" id="waSummaryModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1693,7 +1651,6 @@
     </div>
 </div>
 
-<!-- Edit Record Modal -->
 <div class="modal-backdrop" id="editModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1818,7 +1775,6 @@
     </div>
 </div>
 
-<!-- End of Day Closing Modal -->
 <div class="modal-backdrop" id="closingModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -2626,6 +2582,21 @@
         };
     }
 
+    function mergeItemsById(localArr, cloudArr) {
+        const map = new Map();
+        (cloudArr || []).forEach(item => {
+            if (item && item.id != null) map.set(item.id, item);
+        });
+        (localArr || []).forEach(item => {
+            if (!item || item.id == null) return;
+            const existing = map.get(item.id);
+            if (!existing || (item.updatedAt || item.id) >= (existing.updatedAt || existing.id)) {
+                map.set(item.id, item);
+            }
+        });
+        return Array.from(map.values()).sort((a, b) => (b.id || 0) - (a.id || 0));
+    }
+
     const initialNormalized = normalizeState(records, expenses, nextTicketNo, toolsList);
     records = initialNormalized.records;
     expenses = initialNormalized.expenses;
@@ -2644,7 +2615,7 @@
         updateNetworkStatusUI();
         setSyncStatus('syncing', 'جاري الحفظ...');
         const stamp = Date.now();
-        lastUpdatedAt = stamp;
+        lastUpdatedAt = Math.max(lastUpdatedAt, stamp);
         try {
             const res = await fetch(`${SUPABASE_URL}/rest/v1/app_state?on_conflict=id`, {
                 method: 'POST',
@@ -2660,9 +2631,9 @@
                         expenses: expenses,
                         toolsList: toolsList,
                         nextTicketNo: nextTicketNo,
-                        clientUpdatedAt: stamp
+                        clientUpdatedAt: lastUpdatedAt
                     },
-                    updated_at: new Date(stamp).toISOString()
+                    updated_at: new Date(lastUpdatedAt).toISOString()
                 }])
             });
 
@@ -2698,28 +2669,27 @@
             if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
                 const cloudPayload = rows[0].payload;
                 const cloudStamp = cloudPayload.clientUpdatedAt || new Date(rows[0].updated_at || 0).getTime() || 0;
-                if (cloudStamp > lastUpdatedAt) {
-                    lastUpdatedAt = cloudStamp;
-                    const normalized = normalizeState(
-                        cloudPayload.records,
-                        cloudPayload.expenses,
-                        cloudPayload.nextTicketNo,
-                        cloudPayload.toolsList || toolsList
-                    );
-                    records = normalized.records;
-                    expenses = normalized.expenses;
-                    toolsList = normalized.toolsList;
-                    nextTicketNo = normalized.nextTicketNo;
-                    writeLocalOnly();
-                    refreshUI();
-                }
+                const mergedRecs = mergeItemsById(records, cloudPayload.records || []);
+                const mergedExps = mergeItemsById(expenses, cloudPayload.expenses || []);
+                const mergedTools = mergeItemsById(toolsList, cloudPayload.toolsList || []);
+                const maxTicket = Math.max(nextTicketNo, cloudPayload.nextTicketNo || 101);
+
+                const normalized = normalizeState(mergedRecs, mergedExps, maxTicket, mergedTools);
+                records = normalized.records;
+                expenses = normalized.expenses;
+                toolsList = normalized.toolsList;
+                nextTicketNo = normalized.nextTicketNo;
+                lastUpdatedAt = Math.max(lastUpdatedAt, cloudStamp);
+                writeLocalOnly();
+                refreshUI();
+
                 if (!silent) {
                     notifySyncResult(true, 'متزامن مع السحابة');
                 } else {
                     setSyncStatus('online', 'متزامن مع السحابة');
                 }
                 if (showAlertOnSuccess) {
-                    alert('تم تحديث البيانات من السحابة بنجاح.');
+                    alert('تم تحديث ودمج البيانات مع السحابة بنجاح.');
                 }
             } else {
                 await pushToCloud();
@@ -2885,8 +2855,10 @@
         const expDayKey = document.getElementById('expenseDateInput').value || selectedDateISO;
         if (!title || amount <= 0) return;
 
+        const nowMs = Date.now();
         expenses.unshift({
-            id: Date.now(),
+            id: nowMs,
+            updatedAt: nowMs,
             dayKey: expDayKey,
             title: title,
             amount: amount
@@ -3001,8 +2973,10 @@
 
     function addToolItem(e) {
         e.preventDefault();
+        const nowMs = Date.now();
         const tool = {
-            id: Date.now(),
+            id: nowMs,
+            updatedAt: nowMs,
             name: document.getElementById('toolName').value.trim(),
             category: document.getElementById('toolCategory').value,
             credits: parseFloat(document.getElementById('toolCredits').value) || 0,
@@ -3020,6 +2994,7 @@
         const t = toolsList.find(item => item.id === id);
         if (!t) return;
         t.credits = Math.max(0, (parseFloat(t.credits) || 0) + delta);
+        t.updatedAt = Date.now();
         saveToStorage();
     }
 
