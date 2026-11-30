@@ -2604,7 +2604,17 @@
     nextTicketNo = initialNormalized.nextTicketNo;
 
     function writeLocalOnly() {
-        localStorage.setItem('amin_software_db', JSON.stringify(records));
+        const payloadStr = JSON.stringify(records);
+        localStorage.setItem('amin_software_db', payloadStr);
+        if (records.length > 0) {
+            localStorage.setItem('amin_software_db_bak', JSON.stringify({
+                savedAt: Date.now(),
+                records: records,
+                expenses: expenses,
+                toolsList: toolsList,
+                nextTicketNo: nextTicketNo
+            }));
+        }
         localStorage.setItem('amin_software_expenses', JSON.stringify(expenses));
         localStorage.setItem('amin_tools_db', JSON.stringify(toolsList));
         localStorage.setItem('amin_next_ticket', String(nextTicketNo));
@@ -2871,6 +2881,7 @@
     }
 
     function deleteExpense(id) {
+        if (!confirm('هل أنت متأكد من حذف هذا المصروف؟')) return;
         expenses = expenses.filter(item => item.id !== id);
         saveToStorage();
     }
@@ -3710,20 +3721,21 @@
                     alert('ملف النسخة الاحتياطية غير صالح.');
                     return;
                 }
-                const normalized = normalizeState(
-                    rawRecords,
-                    Array.isArray(parsed.expenses) ? parsed.expenses : expenses,
-                    parsed.nextTicketNo || nextTicketNo,
-                    Array.isArray(parsed.toolsList) ? parsed.toolsList : toolsList
-                );
+                const mergedRecs = mergeItemsById(records, rawRecords);
+                const mergedExps = mergeItemsById(expenses, Array.isArray(parsed.expenses) ? parsed.expenses : []);
+                const mergedTools = mergeItemsById(toolsList, Array.isArray(parsed.toolsList) ? parsed.toolsList : []);
+                const maxTicket = Math.max(nextTicketNo, parsed.nextTicketNo || 101);
+                const normalized = normalizeState(mergedRecs, mergedExps, maxTicket, mergedTools);
                 records = normalized.records;
                 expenses = normalized.expenses;
                 toolsList = normalized.toolsList;
                 nextTicketNo = normalized.nextTicketNo;
                 saveToStorage();
-                alert('تم استعادة النسخة الاحتياطية ومزامنتها بنجاح.');
+                alert('تم دمج واستعادة النسخة الاحتياطية ومزامنتها بنجاح.');
             } catch (err) {
                 alert('ملف النسخة الاحتياطية غير صالح.');
+            } finally {
+                event.target.value = '';
             }
         };
         reader.readAsText(file);
