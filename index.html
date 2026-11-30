@@ -301,10 +301,10 @@
             display: flex;
         }
 
-        /* Quick Recognition Bar */
+        /* Quick Recognition Bar (Missing / Paid / Unpaid) */
         .quick-recognition-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 10px;
             margin-bottom: 14px;
         }
@@ -317,7 +317,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             font-size: 12px;
         }
 
@@ -331,37 +331,9 @@
             background: rgba(239, 68, 68, 0.08);
         }
 
-        .credit-detail-strip {
-            background: rgba(239, 68, 68, 0.08);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            border-radius: 12px;
-            padding: 11px 14px;
-            margin-bottom: 14px;
-            font-size: 12px;
-            line-height: 1.75;
-        }
-
-        .credit-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 7px;
-        }
-
-        .credit-chip {
-            background: rgba(239, 68, 68, 0.16);
-            border: 1px solid rgba(239, 68, 68, 0.45);
-            color: #fecaca;
-            padding: 4px 9px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .credit-chip:hover {
-            background: var(--danger);
-            color: #fff;
+        .recog-card.missing-box {
+            border-color: rgba(245, 158, 11, 0.45);
+            background: rgba(245, 158, 11, 0.07);
         }
 
         /* Unpaid Reminder Warning Banner */
@@ -388,12 +360,12 @@
         /* Deficit Source Box */
         .deficit-result-box {
             margin-top: 12px;
-            padding: 13px 15px;
+            padding: 12px 14px;
             border-radius: 10px;
             background: var(--bg-input);
             border: 1px solid var(--border);
-            font-size: 12.5px;
-            line-height: 1.75;
+            font-size: 12px;
+            line-height: 1.7;
         }
 
         .deficit-result-box.has-deficit {
@@ -724,7 +696,7 @@
         /* Main Layout */
         .main-grid {
             display: grid;
-            grid-template-columns: 385px 1fr;
+            grid-template-columns: 375px 1fr;
             gap: 20px;
             align-items: start;
         }
@@ -774,18 +746,6 @@
             margin-bottom: 4px;
         }
 
-        .label-flex {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 4px;
-        }
-
-        .label-flex label {
-            margin-bottom: 0;
-        }
-
         input, select, textarea {
             width: 100%;
             background-color: var(--bg-input);
@@ -832,69 +792,27 @@
             accent-color: var(--gold);
         }
 
-        /* Quick Services Grid */
-        .quick-services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            margin-top: 8px;
+        /* Quick Services */
+        .quick-services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 7px;
         }
 
         .chip-btn {
             background: var(--bg-input);
             color: var(--gold);
             border: 1px solid rgba(212, 175, 55, 0.25);
-            padding: 5px 8px;
+            padding: 4px 9px;
             border-radius: 8px;
             font-size: 11px;
             font-weight: 700;
-            justify-content: center;
-            text-align: center;
         }
 
         .chip-btn:hover {
             background: var(--gold);
             color: #0b0e14;
-        }
-
-        .quick-paid-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            color: #6ee7b7;
-            padding: 5px 10px;
-            border-radius: 9px;
-            font-size: 11.5px;
-            font-weight: 800;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .quick-paid-toggle.is-unpaid {
-            background: rgba(239, 68, 68, 0.14);
-            border-color: rgba(239, 68, 68, 0.5);
-            color: #fca5a5;
-        }
-
-        .quick-paid-toggle input {
-            width: auto;
-            accent-color: var(--success);
-            cursor: pointer;
-        }
-
-        .submit-action-row {
-            display: flex;
-            gap: 8px;
-            align-items: stretch;
-            margin-top: 6px;
-        }
-
-        .submit-action-row .btn-gold {
-            flex: 1;
-            justify-content: center;
-            padding: 10px;
         }
 
         /* Expenses List */
@@ -1092,18 +1010,6 @@
             margin-right: 4px;
         }
 
-        .tag-edited {
-            display: inline-block;
-            background: rgba(245, 158, 11, 0.18);
-            color: #fcd34d;
-            border: 1px solid rgba(245, 158, 11, 0.55);
-            border-radius: 6px;
-            padding: 1px 7px;
-            font-size: 10px;
-            font-weight: 800;
-            margin-right: 4px;
-        }
-
         .tag-repeat {
             display: inline-block;
             background: rgba(16, 185, 129, 0.14);
@@ -1182,7 +1088,6 @@
             display: flex;
             gap: 5px;
             white-space: nowrap;
-            flex-wrap: wrap;
         }
 
         /* Modals */
@@ -1241,12 +1146,6 @@
             flex-wrap: wrap;
         }
     </style>
-
-<style>
-.smart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.smart-wide{grid-column:1/-1}.smart-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.smart-kpi{background:var(--card-soft,var(--panel));border:1px solid var(--border);border-radius:12px;padding:14px}.smart-kpi b{display:block;font-size:21px;color:var(--gold)}.smart-kpi span{font-size:12px;color:var(--text-muted)}.photo-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.photo-preview img,.intake-thumb{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}.smart-line{padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px}.smart-line:last-child{border:0}.smart-table{width:100%;border-collapse:collapse}.smart-table th,.smart-table td{padding:8px;border-bottom:1px solid var(--border);text-align:right;font-size:12px}.smart-positive{color:var(--success)}.smart-negative{color:var(--danger)}
-@media(max-width:800px){.smart-grid{grid-template-columns:1fr}.smart-wide{grid-column:auto}.smart-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-
 </head>
 <body>
 
@@ -1267,7 +1166,6 @@
         <button type="button" class="btn-gold" onclick="openClosingModal()">تقفيل اليوم</button>
         <button type="button" class="btn-outline" onclick="pullFromCloud(true)">تحديث</button>
         <button type="button" class="btn-outline" id="privacyBtn" onclick="togglePrivacyMode()">إخفاء</button>
-        <button type="button" class="btn-outline" id="themeToggleBtn" onclick="toggleAppTheme()" title="تغيير المظهر">☀️ الوضع النهاري</button>
         <button type="button" class="btn-outline active-toggle" id="autoSyncBtn" onclick="toggleAutoSync()">تلقائي</button>
         <button type="button" class="btn-outline active-toggle" id="soundAlertBtn" onclick="toggleSoundAlert()">صوت</button>
         <button type="button" class="btn-outline" onclick="exportData()">نسخة</button>
@@ -1280,11 +1178,8 @@
     <!-- Top Section Navigation -->
     <div class="view-nav">
         <button type="button" class="view-btn active" onclick="switchMainView('operationsView', this)">العمليات والحسابات</button>
-        <button type="button" class="view-btn" onclick="switchMainView('externalView', this)" id="externalNavBtn">الشغل الخارجي (بره المركز)</button>
         <button type="button" class="view-btn" onclick="switchMainView('toolsView', this)" id="toolsNavBtn">Tools (البوكسات والأدوات والأكونتات)</button>
         <button type="button" class="view-btn" onclick="switchMainView('expensesView', this)" id="expensesNavBtn">مصاريف اليوم (العمال)</button>
-        <button type="button" class="view-btn" onclick="switchMainView('advancedView', this)" id="advancedNavBtn">العملاء والخزنة والإضافات</button>
-        <button type="button" class="view-btn" onclick="switchMainView('smartView', this)" id="smartNavBtn">لوحة التحكم والاستلام والولاء</button>
     </div>
 
     <!-- Save Duration Toast -->
@@ -1310,7 +1205,7 @@
             </div>
             <div class="profit-plan-grid">
                 <div class="plan-box" id="planTargetStatusBox">المتبقي لتحقيق هدف اليوم: <strong>0 ج.م</strong></div>
-                <div class="plan-box" id="planPendingCreditBox">رصيد بكريديت (لم يتم دفعه): <strong>0 ج.م</strong></div>
+                <div class="plan-box" id="planPendingCreditBox">رصيد لم يتم دفعه: <strong>0 ج.م</strong></div>
                 <div class="plan-box" id="planTopServicesBox">أعلى الخدمات ربحاً: <strong>لا توجد بيانات كافية</strong></div>
             </div>
         </div>
@@ -1337,7 +1232,7 @@
             </div>
         </div>
 
-        <!-- Dashboard Stats -->
+        <!-- Dashboard Stats (Credit & Workers Expenses Separated) -->
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-title">أجهزة اليوم المختار</div>
@@ -1347,7 +1242,7 @@
             <div class="stat-card drawer-card">
                 <div class="stat-title">حاسبة الدرج (كاش اليوم)</div>
                 <div class="stat-value" id="stat-day-drawer">0</div>
-                <div class="stat-sub">تم الدفع ناقص مصاريف ومرتجع • كريديت اليوم: <span id="stat-day-credit">0</span> ج.م</div>
+                <div class="stat-sub">تم الدفع ناقص مصاريف ومرتجع • لم يتم الدفع: <span id="stat-day-credit">0</span> ج.م</div>
             </div>
             <div class="stat-card expense-card">
                 <div class="stat-title">تكلفة الكريدت (اليوم)</div>
@@ -1373,7 +1268,7 @@
 
         <div class="main-grid">
             <div class="left-stack">
-                <!-- New Device Form (In-Shop) -->
+                <!-- New Device Form -->
                 <div class="panel">
                     <div class="panel-title">
                         <span>+ استلام جهاز (<span id="formDayLabel">اليوم</span>)</span>
@@ -1387,11 +1282,8 @@
 
                     <form id="deviceForm" onsubmit="addRecord(event)">
                         <div class="form-group">
-                            <div class="label-flex">
-                                <label>اسم العميل أو المحل / التاجر *</label>
-                                <button type="button" class="chip-btn" style="padding: 2px 8px; font-size: 10.5px;" onclick="setUnknownClient('clientName')">غير معروف</button>
-                            </div>
-                            <input type="text" id="clientName" required oninput="checkSmartAlerts(); markFormDirty()" placeholder="اكتب الاسم أو اضغط (غير معروف)">
+                            <label>اسم العميل أو المحل / التاجر *</label>
+                            <input type="text" id="clientName" required oninput="checkSmartAlerts(); markFormDirty()" placeholder="مثال: أحمد محمود أو محل النور">
                         </div>
                         <div class="row-2 express-optional">
                             <div class="form-group">
@@ -1402,11 +1294,31 @@
                                 </select>
                             </div>
                             <div class="form-group">
+                                <label>مكان الشغل / المصدر</label>
+                                <select id="workLocation" onchange="toggleExternalPlaceInput(); markFormDirty()">
+                                    <option value="shop">في المركز</option>
+                                    <option value="external">خارجي (شغل بره)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" id="externalPlaceGroup" style="display:none;">
+                            <label>تفاصيل المكان / المحل الخارجي</label>
+                            <input type="text" id="externalPlace" oninput="markFormDirty()" placeholder="مثال: محل السلام / مشوار عميل">
+                        </div>
+                        <div class="row-2 express-optional">
+                            <div class="form-group">
+                                <label>حالة السداد</label>
+                                <select id="paymentStatus" onchange="syncPaymentMethodDefault(); markFormDirty()">
+                                    <option value="paid">تم الدفع</option>
+                                    <option value="credit">لم يتم الدفع</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
                                 <label>وسيلة الدفع</label>
                                 <select id="paymentMethod" onchange="onPaymentMethodChange('paymentStatus', 'paymentMethod'); markFormDirty()">
                                     <option value="نقدي">نقدي</option>
                                     <option value="محفظة إلكترونية">محفظة إلكترونية</option>
-                                    <option value="لم يتم الدفع">لم يتم الدفع (كريديت)</option>
+                                    <option value="لم يتم الدفع">لم يتم الدفع</option>
                                 </select>
                             </div>
                         </div>
@@ -1435,22 +1347,15 @@
                         </div>
                         <div class="form-group">
                             <label>الخدمة المطلوبة / المشكلة *</label>
-                            <input type="text" id="serviceType" required oninput="checkSmartAlerts(); markFormDirty()" placeholder="اختر من الأزرار أو اكتب المشكلة">
-                            <div class="quick-services-grid">
-                                <button type="button" class="chip-btn" onclick="applyQuickService('iCloud')">iCloud</button>
-                                <button type="button" class="chip-btn" onclick="applyQuickService('FRP')">FRP</button>
-                                <button type="button" class="chip-btn" onclick="applyQuickService('ISP')">ISP</button>
-                                <button type="button" class="chip-btn" onclick="applyQuickService('شفرة دولي')">شفرة دولي</button>
-                                <button type="button" class="chip-btn" onclick="applyQuickService('إصلاح سيريال')">إصلاح سيريال</button>
+                            <input type="text" id="serviceType" required oninput="checkSmartAlerts(); markFormDirty()" placeholder="مثال: تخطي حساب FRP / سوفت رسمي">
+                            <div class="quick-services">
+                                <button type="button" class="chip-btn" onclick="applyQuickService('FRP Bypass')">FRP Bypass</button>
                                 <button type="button" class="chip-btn" onclick="applyQuickService('سوفت رسمي')">سوفت رسمي</button>
-                                <button type="button" class="chip-btn" onclick="applyQuickService('فك باسورد')">فك باسورد</button>
+                                <button type="button" class="chip-btn" onclick="applyQuickService('تخطي حساب')">تخطي حساب</button>
+                                <button type="button" class="chip-btn" onclick="applyQuickService('فك شفرة')">فك شفرة</button>
                                 <button type="button" class="chip-btn" onclick="applyQuickService('تعريب')">تعريب</button>
-                                <button type="button" class="chip-btn" onclick="applyQuickService('تخطي Mi Account')">Mi Account</button>
+                                <button type="button" class="chip-btn" onclick="applyQuickService('إصلاح IMEI')">إصلاح IMEI</button>
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label>مدة الضمان لهذه الخدمة (بالأيام)</label>
-                            <input type="number" id="recordWarrantyDays" min="0" max="3650" value="7" placeholder="0 = بدون ضمان">
                         </div>
                         <div class="row-2">
                             <div class="form-group">
@@ -1466,17 +1371,9 @@
                             <label>ملاحظات فنية سرية / رمز القفل — لا تُرسل للعميل</label>
                             <input type="text" id="secretNote" oninput="markFormDirty()" placeholder="PIN 1234 / نقش حرف Z">
                         </div>
-
-                        <!-- Instant Payment Toggle + Submit Button -->
-                        <div class="submit-action-row">
-                            <label class="quick-paid-toggle" id="quickPaidLabel">
-                                <input type="checkbox" id="quickPaidCheck" checked onchange="onQuickPaidToggle()">
-                                <span id="quickPaidText">تم الدفع</span>
-                            </label>
-                            <button type="submit" class="btn-gold">
-                                حفظ في حسابات اليوم
-                            </button>
-                        </div>
+                        <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; margin-top: 4px; padding: 10px;">
+                            حفظ في حسابات اليوم
+                        </button>
                     </form>
                 </div>
 
@@ -1524,48 +1421,47 @@
 
             <!-- Records Table -->
             <div class="panel">
-                <!-- Quick Recognition Strip: Paid vs Credit (Unpaid) -->
+                <!-- Quick Recognition Strip: Missing / Paid / Unpaid -->
                 <div class="quick-recognition-grid" id="quickRecognitionBar">
+                    <div class="recog-card missing-box" id="recogMissingCard">
+                        <div>
+                            <strong style="color: var(--warning);">إيه اللي ناقص</strong><br>
+                            <span id="recogMissingText" style="color: var(--text-muted);">جاري الفحص...</span>
+                        </div>
+                        <button type="button" class="btn-outline" onclick="setScope('missing', null)">عرض</button>
+                    </div>
                     <div class="recog-card paid-box" id="recogPaidCard">
                         <div>
-                            <strong style="color: var(--success);">اللي اتدفع</strong><br>
+                            <strong style="color: var(--success);">إيه اللي اتدفع</strong><br>
                             <span id="recogPaidText" style="color: var(--text-muted);">0 جهاز (0 ج.م)</span>
                         </div>
-                        <button type="button" class="btn-settle" id="togglePaidViewBtn" onclick="togglePaidView()">عرض المدفوع</button>
+                        <button type="button" class="btn-settle" onclick="setScope('paid', null)">عرض</button>
                     </div>
                     <div class="recog-card unpaid-box" id="recogUnpaidCard">
                         <div>
-                            <strong style="color: var(--danger);">اللي واخد كريديت (مادفعش)</strong><br>
+                            <strong style="color: var(--danger);">إيه اللي مادفعش</strong><br>
                             <span id="recogUnpaidText" style="color: #fecaca;">0 جهاز (0 ج.م)</span>
                         </div>
-                        <button type="button" class="btn-danger" onclick="setScope('unpaid', null)">عرض الكريديت</button>
+                        <button type="button" class="btn-danger" onclick="setScope('unpaid', null)">عرض</button>
                     </div>
-                </div>
-
-                <!-- Instant Who Took Credit List -->
-                <div class="credit-detail-strip" id="creditQuickListStrip" style="display:none;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                        <strong style="color: #fca5a5;" id="creditQuickListTitle">مين واخد كريديت الآن:</strong>
-                        <button type="button" class="btn-danger" onclick="focusUnpaidTab()">تصفية الجدول على الكريديت</button>
-                    </div>
-                    <div class="credit-pills" id="creditQuickListPills"></div>
                 </div>
 
                 <div class="unpaid-warning-banner" id="unpaidWarningBanner">
                     <span id="unpaidWarningText"></span>
-                    <button type="button" class="btn-danger" onclick="focusUnpaidTab()">عرض الكريديت فقط</button>
+                    <button type="button" class="btn-danger" onclick="focusUnpaidTab()">عرض لم يتم الدفع فقط</button>
                 </div>
 
                 <div class="toolbar">
                     <div class="search-box">
-                        <input type="text" id="searchInput" oninput="scheduleSdTableRender()" placeholder="ابحث بالكود (#101)، السيريال / IMEI، الاسم، المحل، المكان الخارجي، الموديل، أو الهاتف...">
+                        <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="ابحث بالكود (#101)، السيريال / IMEI، الاسم، المحل، المكان الخارجي، الموديل، أو الهاتف...">
                     </div>
                     <div class="filter-tabs">
                         <button type="button" class="tab-btn active" onclick="setScope('day', this)">أجهزة اليوم</button>
                         <button type="button" class="tab-btn" onclick="setScope('all', this)">كل الأيام</button>
-                        <button type="button" class="tab-btn" onclick="setScope('unpaid', this)" id="unpaidTabBtn">كريديت (لم يتم الدفع)</button>
+                        <button type="button" class="tab-btn" onclick="setScope('unpaid', this)" id="unpaidTabBtn">لم يتم الدفع</button>
                         <button type="button" class="tab-btn" onclick="setScope('paid', this)">تم الدفع</button>
-                        <button type="button" class="tab-btn" onclick="setScope('edited', this)" id="editedTabBtn">المعدّل</button>
+                        <button type="button" class="tab-btn" onclick="setScope('missing', this)" id="missingTabBtn">الناقص</button>
+                        <button type="button" class="tab-btn" onclick="setScope('external', this)">شغل خارجي / بره</button>
                         <button type="button" class="tab-btn" onclick="setScope('overdue', this)" id="overdueTabBtn">متأخر (+2 يوم)</button>
                         <button type="button" class="tab-btn" onclick="setScope('warranty', this)">الضمان والمرتجع</button>
                         <button type="button" class="tab-btn" onclick="setScope('merchants', this)">حسابات التجار</button>
@@ -1587,7 +1483,7 @@
                                     <th>الأجهزة</th>
                                     <th>المستحق</th>
                                     <th>تم الدفع</th>
-                                    <th>كريديت (لم يتم الدفع)</th>
+                                    <th>لم يتم الدفع</th>
                                     <th>تسوية</th>
                                 </tr>
                             </thead>
@@ -1607,7 +1503,7 @@
                                     <th>المرات</th>
                                     <th>الإيراد</th>
                                     <th>تم الدفع</th>
-                                    <th>كريديت (لم يتم الدفع)</th>
+                                    <th>لم يتم الدفع</th>
                                     <th>السجلات</th>
                                 </tr>
                             </thead>
@@ -1636,109 +1532,7 @@
         </div>
     </div>
 
-    <!-- VIEW 2: DEDICATED EXTERNAL WORK SECTION -->
-    <div id="externalView" class="view-panel">
-        <div class="main-grid">
-            <div class="panel">
-                <div class="panel-title">+ تسجيل شغل خارجي (بره المركز)</div>
-                <form id="externalForm" onsubmit="addExternalRecord(event)">
-                    <div class="form-group">
-                        <label>المحل / المكان الخارجي *</label>
-                        <input type="text" id="extPlaceInput" required placeholder="مثال: محل السلام / مشوار عميل / العطار">
-                    </div>
-                    <div class="form-group">
-                        <div class="label-flex">
-                            <label>اسم العميل أو التاجر *</label>
-                            <button type="button" class="chip-btn" style="padding: 2px 8px; font-size: 10.5px;" onclick="setUnknownClient('extClientName')">غير معروف</button>
-                        </div>
-                        <input type="text" id="extClientName" required placeholder="اكتب الاسم أو اضغط (غير معروف)">
-                    </div>
-                    <div class="row-2">
-                        <div class="form-group">
-                            <label>نوع الجهاز / الموديل *</label>
-                            <input type="text" id="extDeviceModel" required placeholder="مثال: iPhone 11 / Redmi Note 11">
-                        </div>
-                        <div class="form-group">
-                            <label>رقم الهاتف (اختياري)</label>
-                            <input type="text" id="extClientPhone" placeholder="01xxxxxxxxx">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>الخدمة المطلوبة / المشكلة *</label>
-                        <input type="text" id="extServiceType" required placeholder="اختر أو اكتب الخدمة">
-                        <div class="quick-services-grid">
-                            <button type="button" class="chip-btn" onclick="applyQuickServiceTo('extServiceType', 'iCloud')">iCloud</button>
-                            <button type="button" class="chip-btn" onclick="applyQuickServiceTo('extServiceType', 'FRP')">FRP</button>
-                            <button type="button" class="chip-btn" onclick="applyQuickServiceTo('extServiceType', 'ISP')">ISP</button>
-                            <button type="button" class="chip-btn" onclick="applyQuickServiceTo('extServiceType', 'شفرة دولي')">شفرة دولي</button>
-                            <button type="button" class="chip-btn" onclick="applyQuickServiceTo('extServiceType', 'إصلاح سيريال')">إصلاح سيريال</button>
-                            <button type="button" class="chip-btn" onclick="applyQuickServiceTo('extServiceType', 'سوفت رسمي')">سوفت رسمي</button>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>مدة الضمان للشغل الخارجي (بالأيام)</label>
-                        <input type="number" id="extWarrantyDays" min="0" max="3650" value="7">
-                    </div>
-                    <div class="row-2">
-                        <div class="form-group">
-                            <label>السعر (ج.م) *</label>
-                            <input type="number" id="extPrice" required min="0" value="0">
-                        </div>
-                        <div class="form-group">
-                            <label>تكلفة كريدت / مواصلات (ج.م)</label>
-                            <input type="number" id="extCost" min="0" value="0">
-                        </div>
-                    </div>
-                    <div class="row-2">
-                        <div class="form-group">
-                            <label>وسيلة الدفع</label>
-                            <select id="extPaymentMethod" onchange="onExtPayMethodChange()">
-                                <option value="نقدي">نقدي</option>
-                                <option value="محفظة إلكترونية">محفظة إلكترونية</option>
-                                <option value="لم يتم الدفع">لم يتم الدفع (كريديت)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>ملاحظات / سيريال</label>
-                            <input type="text" id="extSecretNote" placeholder="سيريال أو ملاحظة">
-                        </div>
-                    </div>
-                    <div class="submit-action-row">
-                        <label class="quick-paid-toggle" id="extQuickPaidLabel">
-                            <input type="checkbox" id="extQuickPaidCheck" checked onchange="onExtQuickPaidToggle()">
-                            <span id="extQuickPaidText">تم الدفع</span>
-                        </label>
-                        <button type="submit" class="btn-gold">حفظ الشغل الخارجي</button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="panel">
-                <div class="panel-title">
-                    <span>سجل الشغل الخارجي (منفصل لعدم اللخبطة)</span>
-                    <span id="externalSummaryBadge" style="font-size: 12px; color: var(--gold);"></span>
-                </div>
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>الكود والمكان الخارجي</th>
-                                <th>العميل / التاجر</th>
-                                <th>الجهاز والخدمة</th>
-                                <th>اليوم</th>
-                                <th>الحساب</th>
-                                <th>الحالة</th>
-                                <th>إجراءات</th>
-                            </tr>
-                        </thead>
-                        <tbody id="externalTableBody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- VIEW 3: TOOLS (BOXES, DONGLES, ACCOUNTS & CREDITS) -->
+    <!-- VIEW 2: TOOLS (BOXES, DONGLES, ACCOUNTS & CREDITS) -->
     <div id="toolsView" class="view-panel">
         <div class="main-grid">
             <div class="panel">
@@ -1777,7 +1571,7 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>تكلفة التجديد (ج.م)</label><input type="number" id="toolRenewalCost" min="0" step="0.01" value="0"><label>ملاحظات / يوزر الأكونت</label>
+                        <label>ملاحظات / يوزر الأكونت</label>
                         <input type="text" id="toolNotes" placeholder="مثال: باقي 15 كريدت أو تجديد كل 3 شهور">
                     </div>
                     <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; padding: 10px;">
@@ -1811,7 +1605,7 @@
         </div>
     </div>
 
-    <!-- VIEW 4: DAILY WORKER EXPENSES & DEFICIT TRACKER -->
+    <!-- VIEW 3: DAILY WORKER EXPENSES & DEFICIT TRACKER -->
     <div id="expensesView" class="view-panel">
         <div class="main-grid">
             <div class="left-stack">
@@ -1836,9 +1630,9 @@
                     </form>
                 </div>
 
-                <!-- Deficit Checker & Credit Summary -->
+                <!-- Deficit Checker & Source Analyzer -->
                 <div class="panel">
-                    <div class="panel-title">كاشف العجز وحسابات الكريديت</div>
+                    <div class="panel-title">كاشف العجز ومصدر العجز</div>
                     <div class="form-group">
                         <label>الكاش الفعلي الموجود في يدك / الدرج (ج.م)</label>
                         <input type="number" id="actualCashForDeficit" oninput="renderDeficitAnalysis()" placeholder="أدخل المبلغ الفعلي لحساب العجز">
@@ -1862,127 +1656,6 @@
             </div>
         </div>
     </div>
-    <!-- VIEW 5: ADVANCED MANAGEMENT -->
-    <div id="advancedView" class="view-panel">
-      <div class="main-grid">
-        <div class="panel">
-          <div class="panel-title">إعدادات الموظفين وتتبع العمليات</div>
-          <div class="form-group"><label><input type="checkbox" id="trackActorToggle" style="width:auto;display:inline-block"> تسجيل اسم منفذ العملية (اختياري)</label></div>
-          <div class="form-group"><label>اسم الموظف الحالي</label><input id="currentActorName" placeholder="اكتب اسم الموظف"></div>
-          <button class="btn-gold" type="button" onclick="saveAdvancedSettings()">حفظ إعدادات التتبع</button>
-          <hr style="border-color:var(--border);margin:16px 0">
-          <h3>إضافة موظف وعمولته</h3>
-          <div class="form-group"><label>اسم الموظف</label><input id="staffName" placeholder="اسم الموظف"></div>
-          <div class="form-group"><label>نسبة العمولة %</label><input id="staffRate" type="number" min="0" max="100" step="0.1" value="0"></div>
-          <button class="btn-outline" type="button" onclick="addStaff()">إضافة الموظف</button>
-          <div id="staffList" style="margin-top:12px"></div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">جرد الخزنة وكشف الفرق</div>
-          <div class="form-group"><label>تاريخ الجرد</label><input id="cashCloseDate" type="date"></div>
-          <div class="form-group"><label>الكاش الفعلي (ج.م)</label><input id="cashCloseActual" type="number" min="0" step="0.01"></div>
-          <div class="form-group"><label>ملاحظات</label><input id="cashCloseNote" placeholder="سبب العجز أو الزيادة"></div>
-          <button class="btn-gold" type="button" onclick="saveCashClosing()">حفظ الجرد</button>
-          <div id="cashClosingResult" style="margin-top:10px"></div><div id="cashClosingHistory"></div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">ملف العميل وسجل تعاملاته</div>
-          <div class="form-group"><label>بحث بالاسم أو الهاتف</label><input id="profileSearch" oninput="renderCustomerProfiles()" placeholder="ابحث عن عميل"></div>
-          <div class="form-group"><label>اختيار العميل</label><select id="profileClientSelect" onchange="renderCustomerProfileDetails()"><option value="">اختر عميلًا</option></select></div>
-          <div id="topCustomersBox" class="merchant-summary"></div><div id="customerProfileDetails" style="margin-top:12px"></div>
-          <hr style="border-color:var(--border);margin:14px 0">
-          <h3>تسجيل دفعة جزئية</h3>
-          <div class="row-2"><div class="form-group"><label>رقم التذكرة</label><input id="partialTicketNo" type="number"></div><div class="form-group"><label>المبلغ</label><input id="partialPaymentAmount" type="number" min="0.01" step="0.01"></div></div>
-          <div class="form-group"><label>طريقة الدفع</label><select id="partialPaymentMethod"><option>نقدي</option><option>محفظة إلكترونية</option><option>تحويل بنكي</option></select></div>
-          <button class="btn-gold" type="button" onclick="addPartialPayment()">تسجيل التحصيل</button>
-        </div>
-        <div class="panel">
-          <div class="panel-title">مصروفات الأدوات والبوكسات والسيرفرات</div>
-          <div class="form-group"><label>الأداة</label><select id="toolExpenseSelect"></select></div>
-          <div class="row-2"><div class="form-group"><label>المبلغ (ج.م)</label><input id="toolExpenseAmount" type="number" min="0.01" step="0.01"></div><div class="form-group"><label>البيان</label><input id="toolExpenseNote" placeholder="تجديد / شحن / صيانة"></div></div>
-          <button class="btn-gold" type="button" onclick="addToolExpense()">تسجيل المصروف</button><div id="toolExpensesList" style="margin-top:12px"></div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">الخزائن والمحافظ وحركة الأموال</div>
-          <div class="row-2"><div class="form-group"><label>الحساب</label><select id="cashAccount"><option>الخزنة النقدية</option><option>محفظة إلكترونية</option><option>حساب بنكي</option></select></div><div class="form-group"><label>نوع الحركة</label><select id="cashMoveType"><option value="in">إيداع</option><option value="out">سحب</option></select></div></div>
-          <div class="row-2"><div class="form-group"><label>المبلغ</label><input id="cashMoveAmount" type="number" min="0.01" step="0.01"></div><div class="form-group"><label>البيان</label><input id="cashMoveNote" placeholder="سبب الحركة"></div></div>
-          <button class="btn-gold" type="button" onclick="addCashMovement()">حفظ الحركة</button><div id="cashBalances" style="margin-top:12px"></div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">التقارير والأكثر تعاملًا</div>
-          <div id="topMerchantsBox" class="merchant-summary"></div><div id="profitReportBox" style="margin-top:10px"></div>
-          <button class="btn-outline" type="button" onclick="exportManagementReport()">تصدير تقرير CSV</button>
-          <button class="btn-outline" type="button" onclick="enableDebtNotifications()">تفعيل تذكير الديون</button>
-        </div>
-        <div class="panel" style="grid-column:1/-1">
-          <div class="panel-title">سجل التعديلات والعمليات</div><div id="auditLogList"></div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- VIEW 6: SMART DASHBOARD, INTAKE, LOYALTY, AUDIT & WHATSAPP -->
-    <div id="smartView" class="view-panel">
-      <div class="smart-grid">
-        <div class="panel smart-wide">
-          <div class="panel-title">لوحة التحكم الذكية والإحصائيات</div>
-          <div class="smart-kpis" id="smartKpis"></div>
-          <div class="row-2" style="margin-top:14px">
-            <div><h3>أكثر الخدمات ربحًا</h3><div id="smartServiceProfit"></div></div>
-            <div><h3>أداء الموظفين</h3><div id="smartStaffProfit"></div></div>
-          </div>
-          <div class="form-group" style="margin-top:12px"><label>تحليل الفترة</label><select id="smartPeriod" onchange="renderSmartDashboard()"><option value="today">اليوم</option><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يومًا</option><option value="all">كل الفترة</option></select></div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">استلام جهاز جديد / تسجيل صور الحالة</div>
-          <div class="form-group"><label>رقم التذكرة (اختياري للربط بعملية موجودة)</label><input id="intakeTicket" type="number" placeholder="اتركه فارغًا لإنشاء استلام مستقل"></div>
-          <div class="form-group"><label>اسم العميل *</label><input id="intakeClient" placeholder="اسم العميل"></div>
-          <div class="form-group"><label>رقم الهاتف</label><input id="intakePhone" placeholder="01xxxxxxxxx"></div>
-          <div class="form-group"><label>نوع الجهاز والموديل *</label><input id="intakeDevice" placeholder="موبايل / موديل الجهاز"></div>
-          <div class="form-group"><label>السيريال / IMEI</label><input id="intakeSerial"></div>
-          <div class="form-group"><label>حالة الجهاز عند الاستلام *</label><textarea id="intakeCondition" rows="2" placeholder="خدوش، كسر، لا يعمل، حالة الشاشة..."></textarea></div>
-          <div class="form-group"><label>صور الجهاز (حتى 3 صور)</label><input id="intakePhotos" type="file" accept="image/*" multiple onchange="previewIntakePhotos(event)"><div id="intakePhotoPreview" class="photo-preview"></div></div>
-          <button class="btn-gold" type="button" onclick="saveIntake()">حفظ الاستلام وطباعة الإيصال</button>
-        </div>
-        <div class="panel">
-          <div class="panel-title">سجل الاستلامات والإيصالات</div>
-          <div class="form-group"><input id="intakeSearch" placeholder="بحث برقم التذكرة أو العميل أو الهاتف" oninput="renderIntakes()"></div>
-          <div id="intakeList"></div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">نقاط وخصومات ولاء العملاء</div>
-          <p class="muted">يُحتسب رصيد الولاء بنقطة لكل 100 جنيه من صافي قيمة عمليات العميل، ويمكن إضافة أو خصم نقاط يدويًا.</p>
-          <div class="form-group"><label>هاتف العميل</label><input id="loyaltyPhone" placeholder="رقم الهاتف"></div>
-          <div class="form-group"><label>اسم العميل</label><input id="loyaltyName" placeholder="اسم العميل"></div>
-          <div class="form-group"><label>نقاط إضافة (+) أو خصم (-)</label><input id="loyaltyPointsDelta" type="number" step="1" value="0"></div>
-          <div class="form-group"><label>ملاحظة / سبب الخصم</label><input id="loyaltyNote" placeholder="مكافأة / استبدال نقاط / تصحيح"></div>
-          <button class="btn-gold" type="button" onclick="saveLoyaltyAdjustment()">حفظ حركة النقاط</button>
-          <hr style="border-color:var(--border);margin:14px 0">
-          <div class="form-group"><label>بحث عن رصيد العميل</label><input id="loyaltySearch" placeholder="الهاتف أو الاسم" oninput="renderLoyalty()"></div>
-          <div id="loyaltyResults"></div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">واتساب: تذكير وفاتورة</div>
-          <div class="form-group"><label>رقم التذكرة</label><input id="waInvoiceTicket" type="number" placeholder="رقم العملية"></div>
-          <button class="btn-wa" type="button" onclick="sendSmartInvoiceWhatsApp()">تجهيز فاتورة واتساب</button>
-          <div class="form-group" style="margin-top:12px"><label>رسالة تذكير للعميل</label><select id="waReminderType"><option value="ready">الجهاز جاهز للاستلام</option><option value="warranty">تذكير بانتهاء الضمان قريبًا</option><option value="debt">تذكير بمبلغ مستحق</option><option value="custom">رسالة مخصصة</option></select></div>
-          <div class="form-group"><label>رقم التذكرة</label><input id="waReminderTicket" type="number"></div>
-          <div class="form-group"><label>رسالة إضافية (اختياري)</label><textarea id="waReminderCustom" rows="2"></textarea></div>
-          <button class="btn-wa" type="button" onclick="sendSmartReminderWhatsApp()">فتح واتساب بالرسالة</button>
-          <p class="muted">واتساب يفتح الرسالة للمراجعة والإرسال اليدوي؛ لا يتم إرسال رسائل تلقائيًا دون موافقتك.</p>
-        </div>
-        <div class="panel smart-wide">
-          <div class="panel-title">إدارة الشغل الخارجي والتجار</div>
-          <div id="smartExternalSummary"></div>
-        </div>
-        <div class="panel smart-wide">
-          <div class="panel-title">سجل مراقبة النظام</div>
-          <p class="muted">يعرض سجل التعديلات الموجود في النظام، مع آخر الأحداث المسجلة من الإضافات الجديدة.</p>
-          <div id="smartAudit"></div>
-        </div>
-      </div>
-    </div>
-
 </div>
 
 <!-- WhatsApp Reply Modal -->
@@ -2030,10 +1703,7 @@
         <form id="editForm" onsubmit="saveEditedRecord(event)">
             <input type="hidden" id="editId">
             <div class="form-group">
-                <div class="label-flex">
-                    <label>اسم العميل أو المحل / التاجر *</label>
-                    <button type="button" class="chip-btn" style="padding: 2px 8px; font-size: 10.5px;" onclick="setUnknownClient('editClientName')">غير معروف</button>
-                </div>
+                <label>اسم العميل أو المحل / التاجر *</label>
                 <input type="text" id="editClientName" required>
             </div>
             <div class="row-2">
@@ -2061,7 +1731,7 @@
                     <label>حالة السداد</label>
                     <select id="editPaymentStatus" onchange="onEditPaymentStatusChange()">
                         <option value="paid">تم الدفع</option>
-                        <option value="credit">كريديت (لم يتم الدفع)</option>
+                        <option value="credit">لم يتم الدفع</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -2069,7 +1739,7 @@
                     <select id="editPaymentMethod" onchange="onPaymentMethodChange('editPaymentStatus', 'editPaymentMethod')">
                         <option value="نقدي">نقدي</option>
                         <option value="محفظة إلكترونية">محفظة إلكترونية</option>
-                        <option value="لم يتم الدفع">لم يتم الدفع (كريديت)</option>
+                        <option value="لم يتم الدفع">لم يتم الدفع</option>
                     </select>
                 </div>
             </div>
@@ -2184,61 +1854,6 @@
     let hasUnsavedFormChanges = false;
     let isCloudSyncing = false;
 
-    function setUnknownClient(inputId) {
-        const el = document.getElementById(inputId);
-        if (!el) return;
-        el.value = 'غير معروف';
-        markFormDirty();
-        checkSmartAlerts();
-    }
-
-    function onQuickPaidToggle() {
-        const chk = document.getElementById('quickPaidCheck');
-        const lbl = document.getElementById('quickPaidLabel');
-        const txt = document.getElementById('quickPaidText');
-        const methodSel = document.getElementById('paymentMethod');
-        if (!chk || !lbl || !txt || !methodSel) return;
-        if (chk.checked) {
-            lbl.classList.remove('is-unpaid');
-            txt.innerText = 'تم الدفع';
-            if (methodSel.value === 'لم يتم الدفع') methodSel.value = 'نقدي';
-        } else {
-            lbl.classList.add('is-unpaid');
-            txt.innerText = 'كريديت (لم يتم الدفع)';
-            methodSel.value = 'لم يتم الدفع';
-        }
-        markFormDirty();
-    }
-
-    function onExtQuickPaidToggle() {
-        const chk = document.getElementById('extQuickPaidCheck');
-        const lbl = document.getElementById('extQuickPaidLabel');
-        const txt = document.getElementById('extQuickPaidText');
-        const methodSel = document.getElementById('extPaymentMethod');
-        if (!chk || !lbl || !txt || !methodSel) return;
-        if (chk.checked) {
-            lbl.classList.remove('is-unpaid');
-            txt.innerText = 'تم الدفع';
-            if (methodSel.value === 'لم يتم الدفع') methodSel.value = 'نقدي';
-        } else {
-            lbl.classList.add('is-unpaid');
-            txt.innerText = 'كريديت (لم يتم الدفع)';
-            methodSel.value = 'لم يتم الدفع';
-        }
-    }
-
-    function onExtPayMethodChange() {
-        const methodSel = document.getElementById('extPaymentMethod');
-        const chk = document.getElementById('extQuickPaidCheck');
-        const lbl = document.getElementById('extQuickPaidLabel');
-        const txt = document.getElementById('extQuickPaidText');
-        if (!methodSel || !chk) return;
-        const isPaid = methodSel.value !== 'لم يتم الدفع';
-        chk.checked = isPaid;
-        lbl.classList.toggle('is-unpaid', !isPaid);
-        txt.innerText = isPaid ? 'تم الدفع' : 'كريديت (لم يتم الدفع)';
-    }
-
     function normalizePaymentMethodLabel(rawMethod, isUnpaid) {
         if (isUnpaid) return 'لم يتم الدفع';
         const val = String(rawMethod || '').trim();
@@ -2255,7 +1870,7 @@
     function getPaymentStatusTextForMessage(r) {
         const unpaid = isUnpaidStatus(r);
         if (unpaid) {
-            return 'كريديت / لم يتم الدفع';
+            return 'لم يتم الدفع (الدفع عند الاستلام)';
         }
         const methodText = normalizePaymentMethodLabel(r.paymentMethod, false);
         return `تم الدفع (${methodText})`;
@@ -2263,6 +1878,22 @@
 
     function isUnpaidStatus(r) {
         return r.paymentStatus === 'credit' || r.paymentStatus === 'unpaid' || r.paymentMethod === 'لم يتم الدفع';
+    }
+
+    function isRecordMissingInfo(r) {
+        const ageInfo = getRecordAgeInfo(r);
+        const noSerial = !(r.serialNumber || '').trim();
+        const noPhone = !(r.clientPhone || '').trim();
+        return noSerial || noPhone || ageInfo.isOverdue;
+    }
+
+    function getMissingReasons(r) {
+        const ageInfo = getRecordAgeInfo(r);
+        const reasons = [];
+        if (!(r.serialNumber || '').trim()) reasons.push('سيريال/IMEI');
+        if (!(r.clientPhone || '').trim()) reasons.push('رقم هاتف');
+        if (ageInfo.isOverdue) reasons.push(`متأخر ${ageInfo.days} يوم`);
+        return reasons;
     }
 
     function markFormDirty() {
@@ -2282,9 +1913,7 @@
         const target = document.getElementById(viewId);
         if (target) target.classList.add('active');
         if (btn) btn.classList.add('active');
-        if (viewId === 'externalView') {
-            renderExternalTable();
-        } else if (viewId === 'toolsView') {
+        if (viewId === 'toolsView') {
             renderToolsTable();
         } else if (viewId === 'expensesView') {
             const expDateEl = document.getElementById('expenseDateInput');
@@ -2300,34 +1929,29 @@
         setScope('unpaid', unpaidBtn);
     }
 
-    function jumpToCreditRecord(ticketNo) {
-        switchMainView('operationsView', document.querySelector('.view-btn'));
-        const searchEl = document.getElementById('searchInput');
-        if (searchEl) searchEl.value = String(ticketNo);
-        currentScope = 'all';
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        const allBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.textContent.includes('كل الأيام'));
-        if (allBtn) allBtn.classList.add('active');
-        renderTable();
+    function toggleExternalPlaceInput() {
+        const loc = document.getElementById('workLocation').value;
+        document.getElementById('externalPlaceGroup').style.display = loc === 'external' ? 'block' : 'none';
+    }
+
+    function syncPaymentMethodDefault() {
+        const payStatus = document.getElementById('paymentStatus').value;
+        const payMethod = document.getElementById('paymentMethod');
+        if (payStatus === 'credit') {
+            payMethod.value = 'لم يتم الدفع';
+        } else if (payMethod.value === 'لم يتم الدفع') {
+            payMethod.value = 'نقدي';
+        }
     }
 
     function onPaymentMethodChange(statusId, methodId) {
+        const stEl = document.getElementById(statusId);
         const mEl = document.getElementById(methodId);
-        const stEl = statusId ? document.getElementById(statusId) : null;
-        if (!mEl) return;
-        const isPaid = mEl.value !== 'لم يتم الدفع';
-        if (stEl) {
-            stEl.value = isPaid ? 'paid' : 'credit';
-        }
-        if (methodId === 'paymentMethod') {
-            const chk = document.getElementById('quickPaidCheck');
-            const lbl = document.getElementById('quickPaidLabel');
-            const txt = document.getElementById('quickPaidText');
-            if (chk && lbl && txt) {
-                chk.checked = isPaid;
-                lbl.classList.toggle('is-unpaid', !isPaid);
-                txt.innerText = isPaid ? 'تم الدفع' : 'كريديت (لم يتم الدفع)';
-            }
+        if (!stEl || !mEl) return;
+        if (mEl.value === 'لم يتم الدفع') {
+            stEl.value = 'credit';
+        } else {
+            stEl.value = 'paid';
         }
     }
 
@@ -2456,7 +2080,7 @@
             .reduce((s, r) => s + Math.max(0, (parseFloat(r.price) || 0) - (parseFloat(r.refund) || 0)), 0);
         const creditBox = document.getElementById('planPendingCreditBox');
         if (creditBox) {
-            creditBox.innerHTML = `رصيد بكريديت (لم يتم دفعه): <strong style="color: var(--danger);">${maskNum(totalAllUnpaid)} ج.م</strong>`;
+            creditBox.innerHTML = `رصيد لم يتم دفعه: <strong style="color: var(--danger);">${maskNum(totalAllUnpaid)} ج.م</strong>`;
         }
 
         const serviceStats = {};
@@ -2483,33 +2107,22 @@
     }
 
     function renderQuickRecognitionBar() {
+        const missingRecords = records.filter(r => isRecordMissingInfo(r));
         const paidRecords = records.filter(r => !isUnpaidStatus(r));
         const unpaidRecords = records.filter(r => isUnpaidStatus(r));
 
         const paidSum = paidRecords.reduce((s, r) => s + Math.max(0, (parseFloat(r.price) || 0) - (parseFloat(r.refund) || 0)), 0);
         const unpaidSum = unpaidRecords.reduce((s, r) => s + Math.max(0, (parseFloat(r.price) || 0) - (parseFloat(r.refund) || 0)), 0);
 
+        const missEl = document.getElementById('recogMissingText');
         const paidEl = document.getElementById('recogPaidText');
         const unpaidEl = document.getElementById('recogUnpaidText');
+        const missTab = document.getElementById('missingTabBtn');
 
+        if (missEl) missEl.innerText = `${missingRecords.length} جهاز ناقص سيريال/رقم/متابعة`;
         if (paidEl) paidEl.innerText = `${paidRecords.length} جهاز (${maskNum(paidSum)} ج.م)`;
-        if (unpaidEl) unpaidEl.innerText = `${unpaidRecords.length} جهاز بكريديت (${maskNum(unpaidSum)} ج.م)`;
-
-        const creditStrip = document.getElementById('creditQuickListStrip');
-        const creditTitle = document.getElementById('creditQuickListTitle');
-        const creditPills = document.getElementById('creditQuickListPills');
-        if (creditStrip && creditTitle && creditPills) {
-            if (unpaidRecords.length === 0) {
-                creditStrip.style.display = 'none';
-            } else {
-                creditStrip.style.display = 'block';
-                creditTitle.innerText = `اللي واخد كريديت (${unpaidRecords.length} جهاز — إجمالي ${maskNum(unpaidSum)} ج.م):`;
-                creditPills.innerHTML = unpaidRecords.map(r => {
-                    const amt = Math.max(0, (parseFloat(r.price) || 0) - (parseFloat(r.refund) || 0));
-                    return `<button type="button" class="credit-chip" onclick="jumpToCreditRecord(${r.ticketNo})">#${r.ticketNo} • ${r.clientName} • ${r.deviceModel} (${maskNum(amt)} ج.م)</button>`;
-                }).join('');
-            }
-        }
+        if (unpaidEl) unpaidEl.innerText = `${unpaidRecords.length} جهاز (${maskNum(unpaidSum)} ج.م)`;
+        if (missTab) missTab.innerText = missingRecords.length > 0 ? `الناقص (${missingRecords.length})` : 'الناقص';
     }
 
     function renderUnpaidWarningBanner() {
@@ -2527,9 +2140,9 @@
             (s, r) => s + Math.max(0, (parseFloat(r.price) || 0) - (parseFloat(r.refund) || 0)),
             0
         );
-        const namesList = unpaidRecords.slice(0, 5).map(r => `#${r.ticketNo} ${r.clientName}`).join('، ');
         textEl.innerHTML =
-            `كريديت مستحق: <strong>${unpaidRecords.length}</strong> جهاز بإجمالي <strong>${maskNum(totalUnpaid)} ج.م</strong> (${namesList})`;
+            `تنبيه تحصيل: يوجد <strong>${unpaidRecords.length}</strong> جهاز بحالة ` +
+            `<span class="tag-unpaid">لم يتم الدفع</span> بإجمالي <strong>${maskNum(totalUnpaid)} ج.م</strong> — راجعها قبل التسليم أو التقفيل.`;
         banner.classList.add('show');
     }
 
@@ -2558,7 +2171,7 @@
                 <strong>${maskNum(walletSum)} ج.م</strong>
             </div>
             <div class="wallet-card">
-                <span>كريديت (لم يتم الدفع اليوم)</span>
+                <span>لم يتم الدفع (اليوم)</span>
                 <strong style="color: var(--danger);">${maskNum(unpaidSum)} ج.م</strong>
             </div>
             <div class="wallet-card">
@@ -2642,8 +2255,7 @@
 
         const isActiveWork = r.status === 'working' || r.status === 'ready';
         const isOverdue = isActiveWork && days >= 2;
-        const warrantyDays = Number.isFinite(Number(r.warrantyDays)) ? Math.max(0, Number(r.warrantyDays)) : WARRANTY_DAYS;
-        const warrantyLeftDays = r.status === 'done' ? Math.max(0, warrantyDays - days) : 0;
+        const warrantyLeftDays = r.status === 'done' ? Math.max(0, WARRANTY_DAYS - days) : 0;
         const isUnderWarranty = r.status === 'done' && warrantyLeftDays > 0;
         const isReturnedItem = r.status === 'returned' || (parseFloat(r.refund) || 0) > 0;
 
@@ -2895,13 +2507,9 @@
     }
 
     function getDayExpensesTotal(dayISO) {
-        const staffExpenses = expenses
+        return expenses
             .filter(e => e.dayKey === dayISO)
             .reduce((s, e) => s + (parseFloat(e.amount) || 0), 0);
-        const softwareToolExpenses = (typeof toolExpenses !== 'undefined' ? toolExpenses : [])
-            .filter(e => (e.date || e.dayKey) === dayISO)
-            .reduce((s, e) => s + (parseFloat(e.amount) || 0), 0);
-        return staffExpenses + softwareToolExpenses;
     }
 
     function calcDayDrawerCash(dayISO) {
@@ -2944,12 +2552,7 @@
     }
 
     function applyQuickService(serviceName) {
-        applyQuickServiceTo('serviceType', serviceName);
-    }
-
-    function applyQuickServiceTo(inputId, serviceName) {
-        const input = document.getElementById(inputId);
-        if (!input) return;
+        const input = document.getElementById('serviceType');
         const current = input.value.trim();
         if (!current) {
             input.value = serviceName;
@@ -2964,10 +2567,6 @@
     let records = JSON.parse(localStorage.getItem('amin_software_db')) || [];
     let expenses = JSON.parse(localStorage.getItem('amin_software_expenses')) || [];
     let toolsList = JSON.parse(localStorage.getItem('amin_tools_db')) || [];
-    let partialPayments = JSON.parse(localStorage.getItem('amin_partial_payments') || '[]');
-    let toolExpenses = JSON.parse(localStorage.getItem('amin_tool_expenses') || '[]');
-    let cashClosings = JSON.parse(localStorage.getItem('amin_cash_closings') || '[]');
-    let auditLog = JSON.parse(localStorage.getItem('amin_audit_log') || '[]');
     let selectedDateISO = getLocalDateISO();
     let currentScope = 'day';
     let nextTicketNo = parseInt(localStorage.getItem('amin_next_ticket'), 10) || 101;
@@ -3001,8 +2600,6 @@
                 dayKey: dayKey,
                 createdAt: createdAt,
                 updatedAt: r.updatedAt || createdAt,
-                isEdited: Boolean(r.isEdited),
-                editCount: parseInt(r.editCount, 10) || (r.isEdited ? 1 : 0),
                 serialNumber: r.serialNumber || '',
                 clientType: r.clientType || 'cash',
                 workLocation: r.workLocation || 'shop',
@@ -3040,10 +2637,6 @@
         localStorage.setItem('amin_software_expenses', JSON.stringify(expenses));
         localStorage.setItem('amin_tools_db', JSON.stringify(toolsList));
         localStorage.setItem('amin_next_ticket', String(nextTicketNo));
-        localStorage.setItem('amin_partial_payments', JSON.stringify(partialPayments));
-        localStorage.setItem('amin_tool_expenses', JSON.stringify(toolExpenses));
-        localStorage.setItem('amin_cash_closings', JSON.stringify(cashClosings));
-        localStorage.setItem('amin_audit_log', JSON.stringify(auditLog));
     }
 
     async function pushToCloud() {
@@ -3066,7 +2659,6 @@
                         records: records,
                         expenses: expenses,
                         toolsList: toolsList,
-                        partialPayments: partialPayments, toolExpenses: toolExpenses, cashClosings: cashClosings, auditLog: auditLog,
                         nextTicketNo: nextTicketNo,
                         clientUpdatedAt: stamp
                     },
@@ -3117,10 +2709,6 @@
                     records = normalized.records;
                     expenses = normalized.expenses;
                     toolsList = normalized.toolsList;
-                    partialPayments = Array.isArray(cloudPayload.partialPayments) ? cloudPayload.partialPayments : partialPayments;
-                    toolExpenses = Array.isArray(cloudPayload.toolExpenses) ? cloudPayload.toolExpenses : toolExpenses;
-                    cashClosings = Array.isArray(cloudPayload.cashClosings) ? cloudPayload.cashClosings : cashClosings;
-                    auditLog = Array.isArray(cloudPayload.auditLog) ? cloudPayload.auditLog : auditLog;
                     nextTicketNo = normalized.nextTicketNo;
                     writeLocalOnly();
                     refreshUI();
@@ -3153,7 +2741,6 @@
 
     function saveToStorage() {
         writeLocalOnly();
-        writeAdvancedLocal();
         refreshUI();
         pushToCloud();
     }
@@ -3210,17 +2797,7 @@
         const unpaidCount = records.filter(r => isUnpaidStatus(r)).length;
         const unpaidBtn = document.getElementById('unpaidTabBtn');
         if (unpaidBtn) {
-            unpaidBtn.innerText = unpaidCount > 0 ? `كريديت (${unpaidCount})` : 'كريديت (لم يتم الدفع)';
-        }
-        const editedCount = records.filter(r => r.isEdited).length;
-        const editedBtn = document.getElementById('editedTabBtn');
-        if (editedBtn) {
-            editedBtn.innerText = editedCount > 0 ? `المعدّل (${editedCount})` : 'المعدّل';
-        }
-        const extCount = records.filter(r => r.workLocation === 'external').length;
-        const extNavBtn = document.getElementById('externalNavBtn');
-        if (extNavBtn) {
-            extNavBtn.innerText = extCount > 0 ? `الشغل الخارجي (${extCount})` : 'الشغل الخارجي (بره المركز)';
+            unpaidBtn.innerText = unpaidCount > 0 ? `لم يتم الدفع (${unpaidCount})` : 'لم يتم الدفع';
         }
     }
 
@@ -3238,7 +2815,6 @@
         renderMerchantSection();
         renderClientsSection();
         renderTable();
-        renderExternalTable();
         renderToolsTable();
         checkSmartAlerts();
     }
@@ -3262,22 +2838,19 @@
         const rawService = document.getElementById('serviceType').value.trim();
         const finalService = rawService || (expressMode ? `سوفت وير (${condition})` : '');
         const payMethod = document.getElementById('paymentMethod').value;
-        const isPaidChecked = document.getElementById('quickPaidCheck').checked;
-        const unpaid = !isPaidChecked || payMethod === 'لم يتم الدفع';
+        const unpaid = payMethod === 'لم يتم الدفع' || document.getElementById('paymentStatus').value === 'credit';
         const cleanMethod = normalizePaymentMethodLabel(payMethod, unpaid);
 
         const newRecord = {
             id: nowMs,
             createdAt: createdAt,
             updatedAt: nowMs,
-            isEdited: false,
-            editCount: 0,
             ticketNo: nextTicketNo++,
             dayKey: selectedDateISO,
-            clientName: document.getElementById('clientName').value.trim() || 'غير معروف',
+            clientName: document.getElementById('clientName').value.trim(),
             clientType: document.getElementById('clientType').value,
-            workLocation: 'shop',
-            externalPlace: '',
+            workLocation: document.getElementById('workLocation').value,
+            externalPlace: document.getElementById('externalPlace').value.trim(),
             paymentStatus: unpaid ? 'credit' : 'paid',
             paymentMethod: cleanMethod,
             clientPhone: document.getElementById('clientPhone').value.trim(),
@@ -3290,8 +2863,6 @@
             refund: 0,
             returnReason: '',
             secretNote: document.getElementById('secretNote').value.trim(),
-            warrantyDays: Math.max(0, parseInt(document.getElementById('recordWarrantyDays')?.value || '7', 10) || 0),
-            createdBy: getCurrentActor(),
             status: 'working',
             date: dateStr
         };
@@ -3299,136 +2870,12 @@
         records.unshift(newRecord);
         hasUnsavedFormChanges = false;
         saveToStorage();
-        const payLabel = unpaid ? 'كريديت (لم يتم الدفع)' : 'تم الدفع';
-        showSaveToast(`تم حفظ الجهاز #${newRecord.ticketNo} (${newRecord.deviceModel} - ${payLabel})`);
+        const ageInfo = getRecordAgeInfo(newRecord);
+        const serialPart = newRecord.serialNumber ? ` | سيريال: ${newRecord.serialNumber}` : '';
+        showSaveToast(`تم حفظ الجهاز #${newRecord.ticketNo} (${newRecord.deviceModel}${serialPart}) — ${ageInfo.label} (${newRecord.date})`);
         document.getElementById('deviceForm').reset();
-        document.getElementById('quickPaidCheck').checked = true;
-        onQuickPaidToggle();
+        toggleExternalPlaceInput();
         applyExpressModeUI();
-    }
-
-    function addExternalRecord(e) {
-        e.preventDefault();
-        const price = parseFloat(document.getElementById('extPrice').value) || 0;
-        const cost = parseFloat(document.getElementById('extCost').value) || 0;
-        const [y, m, d] = selectedDateISO.split('-');
-        const dateStr = `${parseInt(d)}/${parseInt(m)}/${y}`;
-
-        const nowMs = Date.now();
-        const todayISO = getLocalDateISO();
-        let createdAt = nowMs;
-        if (selectedDateISO !== todayISO) {
-            const [yy, mm, dd] = selectedDateISO.split('-').map(Number);
-            createdAt = new Date(yy, mm - 1, dd, 12, 0, 0).getTime();
-        }
-
-        const payMethod = document.getElementById('extPaymentMethod').value;
-        const isPaidChecked = document.getElementById('extQuickPaidCheck').checked;
-        const unpaid = !isPaidChecked || payMethod === 'لم يتم الدفع';
-        const cleanMethod = normalizePaymentMethodLabel(payMethod, unpaid);
-
-        const newRecord = {
-            id: nowMs,
-            createdAt: createdAt,
-            updatedAt: nowMs,
-            isEdited: false,
-            editCount: 0,
-            ticketNo: nextTicketNo++,
-            dayKey: selectedDateISO,
-            clientName: document.getElementById('extClientName').value.trim() || 'غير معروف',
-            clientType: 'merchant',
-            workLocation: 'external',
-            externalPlace: document.getElementById('extPlaceInput').value.trim(),
-            paymentStatus: unpaid ? 'credit' : 'paid',
-            paymentMethod: cleanMethod,
-            clientPhone: document.getElementById('extClientPhone').value.trim(),
-            deviceModel: document.getElementById('extDeviceModel').value.trim(),
-            serialNumber: '',
-            condition: 'سليم',
-            serviceType: document.getElementById('extServiceType').value.trim(),
-            price: price,
-            cost: cost,
-            refund: 0,
-            returnReason: '',
-            secretNote: document.getElementById('extSecretNote').value.trim(),
-            warrantyDays: Math.max(0, parseInt(document.getElementById('extWarrantyDays')?.value || '7', 10) || 0),
-            createdBy: getCurrentActor(),
-            status: 'done',
-            date: dateStr
-        };
-
-        records.unshift(newRecord);
-        saveToStorage();
-        showSaveToast(`تم حفظ الشغل الخارجي #${newRecord.ticketNo} (${newRecord.externalPlace || newRecord.deviceModel})`);
-        document.getElementById('externalForm').reset();
-        document.getElementById('extQuickPaidCheck').checked = true;
-        onExtQuickPaidToggle();
-    }
-
-    function renderExternalTable() {
-        const tbody = document.getElementById('externalTableBody');
-        const badgeEl = document.getElementById('externalSummaryBadge');
-        if (!tbody) return;
-
-        const extRecords = records.filter(r => r.workLocation === 'external');
-        const totalNet = extRecords.reduce((s, r) => s + calcRecordNet(r), 0);
-        const unpaidSum = extRecords.filter(r => isUnpaidStatus(r)).reduce((s, r) => s + Math.max(0, (parseFloat(r.price) || 0) - (parseFloat(r.refund) || 0)), 0);
-
-        if (badgeEl) {
-            badgeEl.innerText = `الإجمالي: ${extRecords.length} جهاز • صافي: ${maskNum(totalNet)} ج.م • كريديت: ${maskNum(unpaidSum)} ج.م`;
-        }
-
-        if (extRecords.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:22px;">لا يوجد شغل خارجي مسجل بعد</td></tr>`;
-            return;
-        }
-
-        tbody.innerHTML = extRecords.map(r => {
-            const net = calcRecordNet(r);
-            const unpaid = isUnpaidStatus(r);
-            const methodLabel = normalizePaymentMethodLabel(r.paymentMethod, unpaid);
-            const editedBadge = r.isEdited ? `<span class="tag-edited">تم تعديلها</span>` : '';
-            const payBadge = unpaid ? `<span class="tag-unpaid">كريديت</span>` : `<span class="tag-paid">تم الدفع</span>`;
-            const statusClass =
-                r.status === 'working' ? 'status-working' :
-                r.status === 'ready' ? 'status-ready' :
-                r.status === 'returned' ? 'status-returned' : 'status-done';
-
-            return `
-                <tr class="${unpaid ? 'overdue-row' : ''}">
-                    <td>
-                        <span class="ticket-badge">#${r.ticketNo}</span>${editedBadge}${payBadge}<br>
-                        <strong style="color: #d8b4fe;">${r.externalPlace || 'شغل خارجي'}</strong>
-                    </td>
-                    <td>
-                        <strong>${r.clientName}</strong><br>
-                        <span style="font-size:11px; color:var(--text-muted);">${r.clientPhone || '-'}</span>
-                    </td>
-                    <td>
-                        <strong>${r.deviceModel}</strong> — ${r.serviceType}
-                        ${r.secretNote ? `<br><span class="secret-note">${maskSecret(r.secretNote)}</span>` : ''}
-                    </td>
-                    <td style="white-space:nowrap;">${r.date}</td>
-                    <td style="white-space:nowrap;">
-                        <span style="font-size:11px; color:var(--text-muted);">سعر: ${maskRaw(r.price)} • تكلفة: ${maskRaw(r.cost)}</span><br>
-                        <strong style="color:var(--gold);">صافي: ${maskRaw(net)} ج.م</strong><br>
-                        <span class="tag-wallet">${methodLabel}</span>
-                    </td>
-                    <td>
-                        <select class="status-select ${statusClass}" onchange="updateStatus(${r.id}, this.value)">
-                            <option value="working" ${r.status === 'working' ? 'selected' : ''}>جاري العمل</option>
-                            <option value="ready" ${r.status === 'ready' ? 'selected' : ''}>جاهز للاستلام</option>
-                            <option value="done" ${r.status === 'done' ? 'selected' : ''}>تم التسليم</option>
-                            <option value="returned" ${r.status === 'returned' ? 'selected' : ''}>مرتجع</option>
-                        </select>
-                    </td>
-                    <td class="actions-cell">
-                        <button type="button" class="btn-edit" onclick="openEditModal(${r.id})">تعديل</button>
-                        <button type="button" class="btn-danger" onclick="deleteRecord(${r.id})">حذف</button>
-                    </td>
-                </tr>
-            `;
-        }).join('');
     }
 
     function addExpense(e) {
@@ -3475,16 +2922,10 @@
 
         const expectedCash = calcDayDrawerCash(selectedDateISO);
         const dayExpenses = getDayExpensesTotal(selectedDateISO);
-        const allUnpaid = records.filter(r => isUnpaidStatus(r));
-        const allUnpaidSum = allUnpaid.reduce((s, r) => s + Math.max(0, (parseFloat(r.price) || 0) - (parseFloat(r.refund) || 0)), 0);
-
-        const creditListHtml = allUnpaid.length > 0
-            ? `<div style="margin-top:8px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.16);"><strong>اللي واخد كريديت (${allUnpaid.length} جهاز — ${maskNum(allUnpaidSum)} ج.م):</strong><br>` +
-              allUnpaid.map(r => {
-                  const amt = Math.max(0, (parseFloat(r.price) || 0) - (parseFloat(r.refund) || 0));
-                  return `• #${r.ticketNo} — <strong>${r.clientName}</strong> (${r.deviceModel}): <strong>${maskNum(amt)} ج.م</strong> [${r.date}]`;
-              }).join('<br>') + `</div>`
-            : `<div style="margin-top:8px; color:var(--success);">لا توجد أي أجهزة بكريديت حالياً.</div>`;
+        const dayUnpaid = calcDayCreditTotal(selectedDateISO);
+        const dayRefund = records
+            .filter(r => r.dayKey === selectedDateISO)
+            .reduce((s, r) => s + (parseFloat(r.refund) || 0), 0);
 
         const rawActual = cashInput ? cashInput.value.trim() : '';
         if (rawActual === '') {
@@ -3492,8 +2933,7 @@
             box.innerHTML =
                 `الكاش المفروض في الدرج اليوم: <strong>${maskNum(expectedCash)} ج.م</strong> • ` +
                 `مصاريف العمال اليوم: <strong>${maskNum(dayExpenses)} ج.م</strong>` +
-                (savedNote ? `<br>ملاحظة العجز: <strong>${savedNote}</strong>` : '') +
-                creditListHtml;
+                (savedNote ? `<br>ملاحظة العجز: <strong>${savedNote}</strong>` : '');
             return;
         }
 
@@ -3505,26 +2945,24 @@
             const sources = [];
             if (savedNote) sources.push(`ملاحظة مسجلة: ${savedNote}`);
             if (dayExpenses > 0) sources.push(`مصاريف عمال مسجلة اليوم (${maskNum(dayExpenses)} ج.م)`);
-            if (allUnpaidSum > 0) sources.push(`مبالغ كريديت غير محصلة (${maskNum(allUnpaidSum)} ج.م)`);
-            if (sources.length === 0) sources.push('مصروف عمال أو سلفة غير مسجلة أو خطأ باقي فكة');
+            if (dayUnpaid > 0) sources.push(`أجهزة لم يتم دفعها (${maskNum(dayUnpaid)} ج.م)`);
+            if (dayRefund > 0) sources.push(`مرتجع مخصوم (${maskNum(dayRefund)} ج.م)`);
+            if (sources.length === 0) sources.push('نقص كاش غير مسجل في المصاريف أو مراجعة باقي الفكة');
 
             box.className = 'deficit-result-box has-deficit';
             box.innerHTML =
                 `يوجد عجز بقيمة: <strong>${maskNum(deficitAmt)} ج.م</strong> (الفعلي: ${maskNum(actualCash)} ج.م مقابل المفروض: ${maskNum(expectedCash)} ج.م)<br>` +
-                `<strong>مصدر العجز المحتمل:</strong> ${sources.join(' • ')}` +
-                creditListHtml;
+                `<strong>مصدر العجز المحتمل:</strong> ${sources.join(' • ')}`;
         } else if (diff > 0) {
             box.className = 'deficit-result-box balanced';
             box.innerHTML =
                 `زيادة في الدرج بقيمة: <strong>${maskNum(diff)} ج.م</strong> (الفعلي: ${maskNum(actualCash)} ج.م مقابل المفروض: ${maskNum(expectedCash)} ج.م)` +
-                (savedNote ? `<br>ملاحظة: <strong>${savedNote}</strong>` : '') +
-                creditListHtml;
+                (savedNote ? `<br>ملاحظة: <strong>${savedNote}</strong>` : '');
         } else {
             box.className = 'deficit-result-box balanced';
             box.innerHTML =
                 `لا يوجد عجز — الدرج مطابق (${maskNum(actualCash)} ج.م)` +
-                (savedNote ? `<br>ملاحظة: <strong>${savedNote}</strong>` : '') +
-                creditListHtml;
+                (savedNote ? `<br>ملاحظة: <strong>${savedNote}</strong>` : '');
         }
     }
 
@@ -3568,8 +3006,6 @@
             name: document.getElementById('toolName').value.trim(),
             category: document.getElementById('toolCategory').value,
             credits: parseFloat(document.getElementById('toolCredits').value) || 0,
-            renewalCost: parseFloat(document.getElementById('toolRenewalCost')?.value) || 0,
-            createdBy: getCurrentActor(),
             expiry: document.getElementById('toolExpiry').value || '',
             status: document.getElementById('toolStatus').value,
             notes: document.getElementById('toolNotes').value.trim()
@@ -3653,8 +3089,6 @@
         const item = records.find(r => r.id === id);
         if (item) {
             item.status = newStatus;
-            item.isEdited = true;
-            item.editCount = (item.editCount || 0) + 1;
             item.updatedAt = Date.now();
             if (newStatus === 'returned') {
                 if (!item.refund || item.refund === 0) {
@@ -3666,26 +3100,7 @@
                 }
             }
             saveToStorage();
-            showSaveToast(`تم تعديلها: تحديث حالة الجهاز #${item.ticketNo}`);
         }
-    }
-
-    function toggleRecordPaidQuick(id) {
-        const item = records.find(r => r.id === id);
-        if (!item) return;
-        const wasUnpaid = isUnpaidStatus(item);
-        if (wasUnpaid) {
-            item.paymentStatus = 'paid';
-            item.paymentMethod = 'نقدي';
-        } else {
-            item.paymentStatus = 'credit';
-            item.paymentMethod = 'لم يتم الدفع';
-        }
-        item.isEdited = true;
-        item.editCount = (item.editCount || 0) + 1;
-        item.updatedAt = Date.now();
-        saveToStorage();
-        showSaveToast(`تم تعديلها: الجهاز #${item.ticketNo} أصبح (${wasUnpaid ? 'تم الدفع' : 'كريديت'})`);
     }
 
     function deleteRecord(id) {
@@ -3703,6 +3118,7 @@
         });
         if (!btn) {
             document.querySelectorAll('.tab-btn').forEach(b => {
+                if (scope === 'missing' && b.id === 'missingTabBtn') b.classList.add('active');
                 if (scope === 'paid' && b.textContent.includes('تم الدفع')) b.classList.add('active');
                 if (scope === 'unpaid' && b.id === 'unpaidTabBtn') b.classList.add('active');
             });
@@ -3722,13 +3138,10 @@
                 if (r.paymentMethod === 'لم يتم الدفع' || r.paymentMethod === 'عند الاستلام / آجل' || r.paymentMethod === 'آجل') {
                     r.paymentMethod = 'نقدي';
                 }
-                r.isEdited = true;
-                r.editCount = (r.editCount || 0) + 1;
                 r.updatedAt = now;
             }
         });
         saveToStorage();
-        showSaveToast(`تم تعديلها: تسوية حساب "${merchantKey}" بالكامل`);
     }
 
     function renderMerchantSection() {
@@ -3764,17 +3177,17 @@
 
         document.getElementById('merchantSummaryBox').innerHTML = `
             <div>
-                <strong>حسابات التجار والكريديت:</strong>
+                <strong>حسابات التجار والآجل:</strong>
                 عدد الحسابات: <strong>${list.length}</strong> •
                 المستحق: <strong>${maskNum(totalAll)} ج.م</strong> •
                 تم الدفع: <strong style="color: var(--success);">${maskNum(paidAll)} ج.م</strong> •
-                كريديت: <strong style="color: var(--danger);">${maskNum(creditAll)} ج.م</strong>
+                لم يتم الدفع: <strong style="color: var(--danger);">${maskNum(creditAll)} ج.م</strong>
             </div>
         `;
 
         const tbody = document.getElementById('merchantLedgerBody');
         if (list.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:16px;">لا توجد حسابات تجار أو مبالغ كريديت</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:16px;">لا توجد حسابات تجار أو مبالغ غير مدفوعة</td></tr>`;
             return;
         }
 
@@ -3929,8 +3342,10 @@
                 matchesScope = isUnpaidStatus(r);
             } else if (currentScope === 'paid') {
                 matchesScope = !isUnpaidStatus(r);
-            } else if (currentScope === 'edited') {
-                matchesScope = Boolean(r.isEdited);
+            } else if (currentScope === 'missing') {
+                matchesScope = isRecordMissingInfo(r);
+            } else if (currentScope === 'external') {
+                matchesScope = r.workLocation === 'external';
             } else if (currentScope === 'overdue') {
                 matchesScope = ageInfo.isOverdue;
             } else if (currentScope === 'warranty') {
@@ -3969,6 +3384,7 @@
             const ageInfo = getRecordAgeInfo(r);
             const unpaid = isUnpaidStatus(r);
             const methodLabel = normalizePaymentMethodLabel(r.paymentMethod, unpaid);
+            const missReasons = getMissingReasons(r);
             const hasPhone = Boolean(normalizeEgyptPhone(r.clientPhone));
             const statusClass =
                 r.status === 'working' ? 'status-working' :
@@ -3979,10 +3395,12 @@
             const externalBadge = r.workLocation === 'external'
                 ? `<span class="tag-external">خارجي${r.externalPlace ? ': ' + r.externalPlace : ''}</span>`
                 : '';
-            const editedBadge = r.isEdited ? `<span class="tag-edited">تم تعديلها</span>` : '';
             const payBadge = unpaid
-                ? `<span class="tag-unpaid">كريديت</span>`
+                ? `<span class="tag-unpaid">لم يتم الدفع</span>`
                 : `<span class="tag-paid">تم الدفع</span>`;
+            const missingBadge = missReasons.length > 0
+                ? `<br><span class="tag-unpaid">ناقص: ${missReasons.join(' • ')}</span>`
+                : '';
             const serialBadge = r.serialNumber ? `<br><span class="serial-badge">SN: ${r.serialNumber}</span>` : '';
             const returnReasonBadge = r.returnReason ? `<br><span class="tag-return-reason">سبب المرتجع: ${r.returnReason}</span>` : '';
             const overdueBadge = ageInfo.isOverdue ? `<br><span class="tag-overdue">متأخر (${ageInfo.days} يوم)</span>` : '';
@@ -3998,9 +3416,10 @@
             }
             tr.innerHTML = `
                 <td>
-                    <span class="ticket-badge">#${r.ticketNo}</span>${merchantBadge}${externalBadge}${editedBadge}${payBadge}<br>
+                    <span class="ticket-badge">#${r.ticketNo}</span>${merchantBadge}${externalBadge}${payBadge}<br>
                     <strong>${r.clientName}</strong><br>
                     <span style="font-size:11px; color:var(--text-muted);">${r.clientPhone || '-'}</span>
+                    ${missingBadge}
                 </td>
                 <td>
                     <strong>${r.deviceModel}</strong><br>
@@ -4030,7 +3449,6 @@
                     </select>
                 </td>
                 <td class="actions-cell">
-                    ${unpaid ? `<button type="button" class="btn-settle" onclick="toggleRecordPaidQuick(${r.id})">تم الدفع</button>` : ''}
                     <button type="button" class="btn-edit" onclick="openEditModal(${r.id})">تعديل</button>
                     <button type="button" class="btn-wa" ${hasPhone ? `onclick="openWaModal(${r.id})"` : `onclick="alert('برجاء إدخال رقم هاتف صحيح للعميل أولاً.')"`}>واتساب</button>
                     <button type="button" class="btn-danger" onclick="deleteRecord(${r.id})">حذف</button>
@@ -4066,7 +3484,7 @@
             `نقدي (الدرج): ${drawerCash} ج.م | محفظة إلكترونية: ${walletDay} ج.م`,
             `مصاريف العمال اليوم: ${dayWorkersExp} ج.م`,
             `صافي ربح اليوم: ${dayProfit} ج.م`,
-            `إجمالي كريديت: ${totalUnpaid} ج.م`
+            `إجمالي لم يتم دفعه: ${totalUnpaid} ج.م`
         ].join('\n');
     }
 
@@ -4131,7 +3549,7 @@
         const unpaid = nextPayMethodRaw === 'لم يتم الدفع' || document.getElementById('editPaymentStatus').value === 'credit';
         const nextPayMethod = normalizePaymentMethodLabel(nextPayMethodRaw, unpaid);
 
-        item.clientName = document.getElementById('editClientName').value.trim() || 'غير معروف';
+        item.clientName = document.getElementById('editClientName').value.trim();
         item.clientType = document.getElementById('editClientType').value;
         item.workLocation = document.getElementById('editWorkLocation').value;
         item.externalPlace = document.getElementById('editExternalPlace').value.trim();
@@ -4148,12 +3566,11 @@
         item.cost = Math.max(0, parseFloat(document.getElementById('editCost').value) || 0);
         item.refund = Math.max(0, parseFloat(document.getElementById('editRefund').value) || 0);
         item.secretNote = document.getElementById('editSecretNote').value.trim();
-        item.isEdited = true;
-        item.editCount = (item.editCount || 0) + 1;
         item.updatedAt = Date.now();
 
         saveToStorage();
-        showSaveToast(`تم تعديلها: تم حفظ التعديلات على الجهاز #${item.ticketNo} (${item.deviceModel})`);
+        const ageInfo = getRecordAgeInfo(item);
+        showSaveToast(`تم تحديث الجهاز #${item.ticketNo} (${getPaymentStatusTextForMessage(item)}) — ${ageInfo.label}`);
         closeEditModal();
     }
 
@@ -4258,7 +3675,7 @@
             `تكلفة كريدت/سيرفر: ${cost} ج.م`,
             `مصاريف العمال: ${petty} ج.م`,
             `المرتجع: ${refund} ج.م`,
-            `كريديت: ${unpaidTotal} ج.م`,
+            `لم يتم الدفع: ${unpaidTotal} ج.م`,
             `صافي الربح الحقيقي: ${netProfit} ج.م`
         ].join('\n');
     }
@@ -4293,9 +3710,7 @@
         const payload = {
             records: records,
             expenses: expenses,
-            toolsList: toolsList, partialPayments, toolExpenses, cashClosings, auditLog,
-            staffMembers: JSON.parse(localStorage.getItem("amin_staff_v2") || "[]"),
-            cashMovements: JSON.parse(localStorage.getItem("amin_cash_moves_v2") || "[]"),
+            toolsList: toolsList,
             nextTicketNo: nextTicketNo
         };
         const dataStr = JSON.stringify(payload, null, 2);
@@ -4329,14 +3744,6 @@
                 records = normalized.records;
                 expenses = normalized.expenses;
                 toolsList = normalized.toolsList;
-                partialPayments = Array.isArray(parsed.partialPayments) ? parsed.partialPayments : [];
-                toolExpenses = Array.isArray(parsed.toolExpenses) ? parsed.toolExpenses : [];
-                cashClosings = Array.isArray(parsed.cashClosings) ? parsed.cashClosings : [];
-                auditLog = Array.isArray(parsed.auditLog) ? parsed.auditLog : [];
-                if (Array.isArray(parsed.sdIntakes)) localStorage.setItem('sd_intakes_v1', JSON.stringify(parsed.sdIntakes));
-                if (Array.isArray(parsed.sdLoyalty)) localStorage.setItem('sd_loyalty_adjustments_v1', JSON.stringify(parsed.sdLoyalty));
-                if (Array.isArray(parsed.staffMembers)) localStorage.setItem('amin_staff_v2', JSON.stringify(parsed.staffMembers));
-                if (Array.isArray(parsed.cashMovements)) localStorage.setItem('amin_cash_moves_v2', JSON.stringify(parsed.cashMovements));
                 nextTicketNo = normalized.nextTicketNo;
                 saveToStorage();
                 alert('تم استعادة النسخة الاحتياطية ومزامنتها بنجاح.');
@@ -4365,256 +3772,6 @@
     refreshUI();
     pullFromCloud(false, false);
     restartAutoSyncLoop();
-</script>
-
-
-<script>
-// ===== Software Developer: Advanced Features Add-on =====
-const ADV_SETTINGS_KEY = 'amin_advanced_settings';
-let advancedSettings = JSON.parse(localStorage.getItem(ADV_SETTINGS_KEY) || '{"trackActor":true,"actor":""}');
-function writeAdvancedLocal(){
-  localStorage.setItem('amin_partial_payments',JSON.stringify(partialPayments));
-  localStorage.setItem('amin_tool_expenses',JSON.stringify(toolExpenses));
-  localStorage.setItem('amin_cash_closings',JSON.stringify(cashClosings));
-  localStorage.setItem('amin_audit_log',JSON.stringify(auditLog));
-}
-function getCurrentActor(){ return advancedSettings.trackActor ? (advancedSettings.actor||'') : ''; }
-function auditAction(action,details=''){
-  auditLog.unshift({id:Date.now()+Math.random(),date:new Date().toISOString(),action,details,actor:getCurrentActor()});
-  auditLog=auditLog.slice(0,1000);
-}
-function saveAdvancedSettings(){
-  advancedSettings.trackActor=document.getElementById('trackActorToggle').checked;
-  advancedSettings.actor=document.getElementById('currentActorName').value.trim();
-  localStorage.setItem(ADV_SETTINGS_KEY,JSON.stringify(advancedSettings));
-  auditAction('تعديل إعدادات تتبع العمليات'); saveToStorage(); alert('تم حفظ الإعدادات');
-}
-function paidForRecord(id){return partialPayments.filter(p=>String(p.recordId)===String(id)).reduce((s,p)=>s+(Number(p.amount)||0),0)}
-function recordBalance(r){const gross=Math.max(0,(Number(r.price)||0)-(Number(r.refund)||0));const collected=paidForRecord(r.id);if(collected<=0&&!isUnpaidStatus(r))return 0;return Math.max(0,gross-collected)}
-function addPartialPayment(){
-  const ticket=Number(document.getElementById('partialTicketNo').value), amount=Number(document.getElementById('partialPaymentAmount').value);
-  const rec=records.find(r=>Number(r.ticketNo)===ticket);
-  if(!rec){alert('رقم التذكرة غير موجود');return} if(!(amount>0)){alert('أدخل مبلغًا صحيحًا');return}
-  const balance=recordBalance(rec); if(amount>balance+0.001){alert('المبلغ أكبر من المتبقي: '+balance.toFixed(2)+' ج.م');return}
-  partialPayments.unshift({id:Date.now(),recordId:rec.id,ticketNo:rec.ticketNo,clientName:rec.clientName,amount,method:document.getElementById('partialPaymentMethod').value,date:new Date().toISOString(),actor:getCurrentActor()});
-  if(amount>=balance-0.001){rec.paymentStatus='paid';rec.paymentMethod='نقدي'} else {rec.paymentStatus='credit';rec.paymentMethod='عند الاستلام / آجل'}
-  rec.updatedAt=Date.now(); auditAction('تحصيل دفعة جزئية',`تذكرة #${ticket} — ${amount} ج.م`); saveToStorage();
-  document.getElementById('partialPaymentAmount').value=''; renderCustomerProfiles(); alert('تم تسجيل الدفعة. المتبقي: '+recordBalance(rec).toFixed(2)+' ج.م');
-}
-function customerGroups(){
- const map=new Map(); records.forEach(r=>{const key=(r.clientPhone||'').trim()+'|'+(r.clientName||'').trim(); if(!map.has(key))map.set(key,{key,name:r.clientName||'بدون اسم',phone:r.clientPhone||'',records:[],total:0,paid:0,debt:0}); const c=map.get(key);c.records.push(r);c.total+=Math.max(0,(Number(r.price)||0)-(Number(r.refund)||0));c.paid+=Math.min(Math.max(0,(Number(r.price)||0)-(Number(r.refund)||0)),paidForRecord(r.id) || (isUnpaidStatus(r)?0:(Number(r.price)||0)-(Number(r.refund)||0)));c.debt+=recordBalance(r);});
- return [...map.values()].sort((a,b)=>b.records.length-a.records.length||b.total-a.total);
-}
-function renderCustomerProfiles(){
- const select=document.getElementById('profileClientSelect'); if(!select)return;
- const query=(document.getElementById('profileSearch').value||'').toLowerCase();
- const list=customerGroups().filter(c=>(c.name+' '+c.phone).toLowerCase().includes(query)); const prev=select.value;
- select.innerHTML='<option value="">اختر عميلًا</option>'+list.map(c=>`<option value="${escapeHtml(c.key)}">${escapeHtml(c.name)} — ${escapeHtml(c.phone||'بدون هاتف')} (${c.records.length})</option>`).join('');
- if(list.some(c=>c.key===prev))select.value=prev;
- const top=list.slice(0,5);document.getElementById('topCustomersBox').innerHTML=top.length?'<strong>الأكثر تعاملًا:</strong><br>'+top.map((c,i)=>`${i+1}. ${escapeHtml(c.name)} — ${c.records.length} عملية — مديونية ${c.debt.toFixed(2)} ج.م`).join('<br>'):'لا توجد بيانات بعد';
- renderCustomerProfileDetails();
-}
-function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderCustomerProfileDetails(){
- const box=document.getElementById('customerProfileDetails'), key=document.getElementById('profileClientSelect')?.value; if(!box)return;
- const c=customerGroups().find(x=>x.key===key); if(!c){box.innerHTML='<p class="muted">اختر عميلًا لعرض ملفه وسجل أجهزته ومدفوعاته.</p>';return}
- const history=c.records.slice().sort((a,b)=>(b.createdAt||b.id)-(a.createdAt||a.id));
- const pays=partialPayments.filter(p=>history.some(r=>String(r.id)===String(p.recordId)));
- box.innerHTML=`<div class="merchant-summary"><strong>${escapeHtml(c.name)}</strong> ${c.phone?' • '+escapeHtml(c.phone):''}<br>عدد الأجهزة: ${c.records.length} • إجمالي التعاملات: ${c.total.toFixed(2)} ج.م • المحصل: ${c.paid.toFixed(2)} ج.م • <strong style="color:var(--danger)">المديونية: ${c.debt.toFixed(2)} ج.م</strong></div><h4 style="margin:12px 0">سجل الأجهزة السابقة</h4><div style="overflow:auto"><table><thead><tr><th>التذكرة</th><th>التاريخ</th><th>الجهاز</th><th>الخدمة</th><th>القيمة</th><th>المتبقي</th></tr></thead><tbody>${history.map(r=>`<tr><td>#${r.ticketNo}</td><td>${escapeHtml(r.dayKey||'')}</td><td>${escapeHtml(r.deviceModel||'')}</td><td>${escapeHtml(r.serviceType||'')}</td><td>${Number(r.price||0).toFixed(2)}</td><td>${recordBalance(r).toFixed(2)}</td></tr>`).join('')}</tbody></table></div><h4 style="margin:12px 0">سجل الدفعات الجزئية</h4>${pays.length?pays.map(p=>`<div class="expense-item"><span>تذكرة #${p.ticketNo} — ${escapeHtml(p.method)} — ${new Date(p.date).toLocaleString('ar-EG')}</span><strong>${Number(p.amount).toFixed(2)} ج.م</strong></div>`).join(''):'لا توجد دفعات جزئية مسجلة.'}<button class="btn-outline" type="button" onclick="remindCustomerDebt('${escapeHtml(c.phone)}','${escapeHtml(c.name)}',${c.debt.toFixed(2)})">تذكير العميل بالمديونية</button>`;
-}
-function enableDebtNotifications(){if(!('Notification' in window)){alert('المتصفح لا يدعم الإشعارات');return}Notification.requestPermission().then(p=>alert(p==='granted'?'تم تفعيل إشعارات الديون':'لم يتم السماح بالإشعارات'));}
-function remindCustomerDebt(phone,name,debt){if(!debt){alert('لا توجد مديونية على العميل');return}const msg=`مرحبًا ${name}، نذكرك بأن المبلغ المتبقي من حسابك هو ${debt.toFixed(2)} جنيه. شكرًا لتعاملك معنا.`;const num=normalizeEgyptPhone(phone);if(!num){navigator.clipboard?.writeText(msg);alert('لا يوجد رقم هاتف صالح. تم نسخ نص التذكير إن أمكن.');return}window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`,'_blank','noopener');}
-function saveCashClosing(){const day=document.getElementById('cashCloseDate').value||selectedDateISO,actual=Number(document.getElementById('cashCloseActual').value);if(!Number.isFinite(actual)||actual<0){alert('أدخل الكاش الفعلي');return}const expected=calcDayDrawerCash(day),diff=actual-expected;const item={id:Date.now(),day,expected,actual,diff,note:document.getElementById('cashCloseNote').value.trim(),actor:getCurrentActor()};cashClosings=cashClosings.filter(x=>x.day!==day);cashClosings.unshift(item);auditAction('جرد الخزنة',`${day}: فرق ${diff.toFixed(2)} ج.م`);saveToStorage();renderAdvanced();}
-function addToolExpense(){const toolId=Number(document.getElementById('toolExpenseSelect').value),amount=Number(document.getElementById('toolExpenseAmount').value),note=document.getElementById('toolExpenseNote').value.trim();if(!(amount>0)){alert('أدخل قيمة المصروف');return}const t=toolsList.find(x=>Number(x.id)===toolId);if(!t){alert('اختر أداة');return}toolExpenses.unshift({id:Date.now(),toolId,toolName:t.name,amount,note,date:getLocalDateISO(),actor:getCurrentActor()});t.lastRenewalCost=amount;auditAction('مصروف أداة',`${t.name}: ${amount} ج.م`);saveToStorage();document.getElementById('toolExpenseAmount').value='';document.getElementById('toolExpenseNote').value='';renderAdvanced();}
-function renderAdvanced(){
- const toggle=document.getElementById('trackActorToggle');if(!toggle)return;toggle.checked=!!advancedSettings.trackActor;document.getElementById('currentActorName').value=advancedSettings.actor||'';
- const d=document.getElementById('cashCloseDate');if(d&&!d.value)d.value=selectedDateISO;
- const h=document.getElementById('cashClosingHistory');h.innerHTML=cashClosings.slice(0,8).map(x=>`<div class="expense-item"><span>${x.day} — فعلي ${Number(x.actual).toFixed(2)} / متوقع ${Number(x.expected).toFixed(2)} ج.م</span><strong style="color:${x.diff<0?'var(--danger)':'var(--success)'}">${x.diff>0?'+':''}${Number(x.diff).toFixed(2)} ج.م</strong></div>`).join('')||'لا يوجد جرد محفوظ';
- const result=document.getElementById('cashClosingResult');const last=cashClosings[0];result.innerHTML=last?`آخر جرد: ${last.day} — ${last.diff<0?'عجز':'زيادة/مطابقة'} ${Math.abs(last.diff).toFixed(2)} ج.م`:'';
- const ts=document.getElementById('toolExpenseSelect');ts.innerHTML=toolsList.map(t=>`<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('')||'<option value="">لا توجد أدوات مسجلة</option>';
- document.getElementById('toolExpensesList').innerHTML=toolExpenses.slice(0,10).map(x=>`<div class="expense-item"><span>${escapeHtml(x.toolName)} — ${escapeHtml(x.note)} — ${x.date}</span><strong>${Number(x.amount).toFixed(2)} ج.م</strong></div>`).join('')||'لا توجد مصروفات أدوات';
- document.getElementById('auditLogList').innerHTML=auditLog.slice(0,100).map(x=>`<div class="expense-item"><span>${new Date(x.date).toLocaleString('ar-EG')} — ${escapeHtml(x.action)} ${escapeHtml(x.details)}</span><strong>${escapeHtml(x.actor||'بدون تحديد')}</strong></div>`).join('')||'لا توجد عمليات مسجلة';
- renderCustomerProfiles();
- const overdue=records.filter(r=>recordBalance(r)>0&&Math.floor((Date.now()-(r.createdAt||r.id||Date.now()))/86400000)>=2);const notifyDay=getLocalDateISO();if(overdue.length&&('Notification' in window)&&Notification.permission==='granted'&&localStorage.getItem('amin_debt_notify_day')!==notifyDay){new Notification('تذكير بديون العملاء',{body:`يوجد ${overdue.length} عملية متأخرة بإجمالي ${overdue.reduce((a,r)=>a+recordBalance(r),0).toFixed(2)} ج.م`});localStorage.setItem('amin_debt_notify_day',notifyDay);}
-}
-// Track actions at key entry points, without making employee attribution mandatory.
-const _addRecordOriginal=addRecord; addRecord=function(e){_addRecordOriginal(e);auditAction('إضافة جهاز/عملية');writeAdvancedLocal();pushToCloud();};
-const _addExternalOriginal=addExternalRecord; addExternalRecord=function(e){_addExternalOriginal(e);auditAction('إضافة شغل خارجي');writeAdvancedLocal();pushToCloud();};
-const _addExpenseOriginal=addExpense; addExpense=function(e){_addExpenseOriginal(e);auditAction('إضافة مصروف');writeAdvancedLocal();pushToCloud();};
-const _deleteRecordOriginal=deleteRecord; deleteRecord=function(id){const r=records.find(x=>x.id===id);_deleteRecordOriginal(id);if(r)auditAction('حذف سجل',`تذكرة #${r.ticketNo}`);writeAdvancedLocal();pushToCloud();};
-const _deleteExpenseOriginal=deleteExpense; deleteExpense=function(id){_deleteExpenseOriginal(id);auditAction('حذف مصروف');writeAdvancedLocal();pushToCloud();};
-const _saveEditedOriginal=saveEditedRecord; saveEditedRecord=function(e){_saveEditedOriginal(e);auditAction('تعديل سجل');writeAdvancedLocal();pushToCloud();};
-const _updateStatusOriginal=updateStatus; updateStatus=function(id,status){_updateStatusOriginal(id,status);auditAction('تغيير حالة جهاز',`ID ${id} إلى ${status}`);writeAdvancedLocal();pushToCloud();};
-const _togglePaidOriginal=toggleRecordPaidQuick; toggleRecordPaidQuick=function(id){_togglePaidOriginal(id);auditAction('تغيير حالة التحصيل',`ID ${id}`);writeAdvancedLocal();pushToCloud();};
-const _addToolOriginal=addToolItem; addToolItem=function(e){_addToolOriginal(e);auditAction('إضافة أداة / بوكس / سيرفر');writeAdvancedLocal();pushToCloud();};
-const _deleteToolOriginal=deleteToolItem; deleteToolItem=function(id){_deleteToolOriginal(id);auditAction('حذف أداة',`ID ${id}`);writeAdvancedLocal();pushToCloud();};
-const _updateCreditsOriginal=updateToolCredits; updateToolCredits=function(id,delta){_updateCreditsOriginal(id,delta);auditAction('تعديل رصيد أداة',`ID ${id} / ${delta}`);writeAdvancedLocal();pushToCloud();};
-const _refreshOriginal=refreshUI; refreshUI=function(){_refreshOriginal();renderAdvanced();};
-window.addEventListener('load',()=>{renderAdvanced();});
-</script>
-
-
-<script>
-// Additional management tools: staff commissions, cash accounts and reports.
-const STAFF_KEY='amin_staff_v2', MOVES_KEY='amin_cash_moves_v2';
-let staffMembers=JSON.parse(localStorage.getItem(STAFF_KEY)||'[]');
-let cashMovements=JSON.parse(localStorage.getItem(MOVES_KEY)||'[]');
-function persistManagement(){localStorage.setItem(STAFF_KEY,JSON.stringify(staffMembers));localStorage.setItem(MOVES_KEY,JSON.stringify(cashMovements));}
-function addStaff(){const name=document.getElementById('staffName').value.trim(),rate=Number(document.getElementById('staffRate').value);if(!name||rate<0||rate>100){alert('أدخل اسمًا ونسبة عمولة صحيحة من 0 إلى 100');return}if(staffMembers.some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('الموظف مسجل بالفعل');return}staffMembers.push({id:Date.now(),name,rate});persistManagement();document.getElementById('staffName').value='';renderManagementExtras();}
-function removeStaff(id){if(!confirm('حذف الموظف من القائمة؟ لن تُحذف عملياته السابقة.'))return;staffMembers=staffMembers.filter(x=>x.id!==id);persistManagement();renderManagementExtras();}
-function addCashMovement(){const account=document.getElementById('cashAccount').value,type=document.getElementById('cashMoveType').value,amount=Number(document.getElementById('cashMoveAmount').value),note=document.getElementById('cashMoveNote').value.trim();if(!(amount>0)){alert('أدخل مبلغًا صحيحًا');return}cashMovements.unshift({id:Date.now(),account,type,amount,note,date:getLocalDateISO(),actor:getCurrentActor()});auditAction('حركة خزنة',`${type==='in'?'إيداع':'سحب'} ${amount} ج.م — ${account}`);persistManagement();writeAdvancedLocal();saveToStorage();document.getElementById('cashMoveAmount').value='';document.getElementById('cashMoveNote').value='';renderManagementExtras();}
-function managementCashBalances(){const names=['الخزنة النقدية','محفظة إلكترونية','حساب بنكي'];return names.map(name=>({name,total:cashMovements.filter(x=>x.account===name).reduce((s,x)=>s+(x.type==='in'?1:-1)*Number(x.amount||0),0)}));}
-function exportManagementReport(){const rows=[['التقرير','القيمة'],['عدد العمليات',records.length],['إجمالي قيمة العمليات',records.reduce((s,r)=>s+Number(r.price||0),0)],['إجمالي تكلفة العمليات',records.reduce((s,r)=>s+Number(r.cost||0),0)],['إجمالي المصروفات',expenses.reduce((s,e)=>s+Number(e.amount||0),0)],['صافي تقديري',records.reduce((s,r)=>s+Number(r.price||0)-Number(r.cost||0)-Number(r.refund||0),0)-expenses.reduce((s,e)=>s+Number(e.amount||0),0)]];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='software-developer-report-'+getLocalDateISO()+'.csv';a.click();URL.revokeObjectURL(a.href);}
-function renderManagementExtras(){
- const staff=document.getElementById('staffList');if(staff)staff.innerHTML=staffMembers.map(m=>{const total=records.filter(r=>(r.createdBy||'')===m.name).reduce((s,r)=>s+Math.max(0,Number(r.price||0)-Number(r.refund||0)),0);return `<div class="expense-item"><span>${escapeHtml(m.name)} — ${m.rate}% — تعاملات ${total.toFixed(2)} ج.م — عمولة تقديرية ${(total*m.rate/100).toFixed(2)} ج.م</span><button class="btn-danger" onclick="removeStaff(${m.id})">حذف</button></div>`}).join('')||'لم تتم إضافة موظفين بعد';
- const balances=document.getElementById('cashBalances');if(balances)balances.innerHTML=managementCashBalances().map(x=>`<div class="expense-item"><span>${escapeHtml(x.name)}</span><strong>${x.total.toFixed(2)} ج.م</strong></div>`).join('')+'<small class="muted">الأرصدة أعلاه صافي حركات الإيداع والسحب المسجلة هنا فقط، وليست رصيد افتتاحي.</small>';
- const merchants=document.getElementById('topMerchantsBox');if(merchants){const map=new Map();records.filter(r=>r.clientType==='merchant').forEach(r=>{const k=r.clientName||'غير معروف';const x=map.get(k)||{name:k,count:0,total:0};x.count++;x.total+=Number(r.price||0);map.set(k,x)});merchants.innerHTML='<strong>أكثر التجار تعاملًا</strong><br>'+[...map.values()].sort((a,b)=>b.count-a.count).slice(0,10).map((x,i)=>`${i+1}. ${escapeHtml(x.name)} — ${x.count} عملية — ${x.total.toFixed(2)} ج.م`).join('<br>')||'لا توجد تعاملات تجار بعد';}
- const profit=document.getElementById('profitReportBox');if(profit){const keepFrom=document.getElementById('sdReportFrom')?.value||'',keepTo=document.getElementById('sdReportTo')?.value||'';profit.innerHTML=`<div class="sd-report-controls"><label>من <input type="date" id="sdReportFrom"></label><label>إلى <input type="date" id="sdReportTo"></label><button type="button" class="btn-gold" onclick="renderSdProfitReport()">عرض التقرير</button><button type="button" class="btn-outline" onclick="setSdReportPeriod('month')">الشهر الحالي</button><button type="button" class="btn-outline" onclick="setSdReportPeriod('week')">آخر 7 أيام</button><button type="button" class="btn-outline" onclick="setSdReportPeriod('all')">كل المدة</button></div><div id="sdProfitReportResult" class="sd-report-result"></div>`;if(keepFrom)document.getElementById('sdReportFrom').value=keepFrom;if(keepTo)document.getElementById('sdReportTo').value=keepTo;initSdReportDates();renderSdProfitReport();}
-}
-const _renderAdvancedFull=renderAdvanced;renderAdvanced=function(){_renderAdvancedFull();renderManagementExtras();};
-const _exportDataFull=exportData;exportData=function(){persistManagement();_exportDataFull();};
-const _importDataFull=importData;importData=function(e){_importDataFull(e);setTimeout(()=>{staffMembers=JSON.parse(localStorage.getItem(STAFF_KEY)||'[]');cashMovements=JSON.parse(localStorage.getItem(MOVES_KEY)||'[]');renderManagementExtras();},300);};
-window.addEventListener('load',()=>{renderManagementExtras();});
-</script>
-
-
-<script>
-// ===== Software Developer: Smart dashboard, intake, loyalty and communication =====
-const SD_INTAKES_KEY='sd_intakes_v1', SD_LOYALTY_KEY='sd_loyalty_adjustments_v1';
-let sdIntakes=JSON.parse(localStorage.getItem(SD_INTAKES_KEY)||'[]');
-let sdLoyalty=JSON.parse(localStorage.getItem(SD_LOYALTY_KEY)||'[]');
-let sdPendingPhotos=[];
-function sdPersist(){try{localStorage.setItem(SD_INTAKES_KEY,JSON.stringify(sdIntakes));localStorage.setItem(SD_LOYALTY_KEY,JSON.stringify(sdLoyalty));return true}catch(e){alert('مساحة التخزين المحلية غير كافية. قلّل عدد الصور أو حجمها ثم أعد المحاولة.');return false}}
-function sdAudit(action,details){if(typeof auditAction==='function')auditAction(action,details||'');if(typeof writeAdvancedLocal==='function')writeAdvancedLocal()}
-function previewIntakePhotos(ev){sdPendingPhotos=[];const files=[...(ev.target.files||[])].slice(0,3);const box=document.getElementById('intakePhotoPreview');box.innerHTML='';Promise.all(files.map(f=>sdCompressImage(f))).then(arr=>{sdPendingPhotos=arr;box.innerHTML=arr.map(src=>`<img src="${src}" alt="صورة الجهاز">`).join('')}).catch(()=>alert('تعذر تجهيز الصور. جرّب صورًا أخرى.'));if((ev.target.files||[]).length>3)alert('يمكن إرفاق 3 صور كحد أقصى لكل استلام.')}
-function sdCompressImage(file){return new Promise((resolve,reject)=>{if(!file.type.startsWith('image/'))return reject();const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const max=1000,scale=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.68))};im.onerror=reject;im.src=reader.result};reader.onerror=reject;reader.readAsDataURL(file)})}
-function saveIntake(){const ticket=Number(document.getElementById('intakeTicket').value)||null,client=document.getElementById('intakeClient').value.trim(),phone=document.getElementById('intakePhone').value.trim(),device=document.getElementById('intakeDevice').value.trim(),serial=document.getElementById('intakeSerial').value.trim(),condition=document.getElementById('intakeCondition').value.trim();if(!client||!device||!condition){alert('أدخل اسم العميل ونوع الجهاز وحالته عند الاستلام.');return}if(ticket&&!records.some(r=>Number(r.ticketNo)===ticket)){alert('رقم التذكرة غير موجود في العمليات.');return}const item={id:Date.now(),ticketNo:ticket,client,phone,device,serial,condition,photos:sdPendingPhotos.slice(),createdAt:new Date().toISOString(),actor:typeof getCurrentActor==='function'?getCurrentActor():''};sdIntakes.unshift(item);if(!sdPersist()){sdIntakes.shift();return}sdAudit('تسجيل استلام جهاز',`العميل ${client} — ${device}${ticket?' — تذكرة #'+ticket:''}`);['intakeTicket','intakeClient','intakePhone','intakeDevice','intakeSerial','intakeCondition','intakePhotos'].forEach(id=>document.getElementById(id).value='');sdPendingPhotos=[];document.getElementById('intakePhotoPreview').innerHTML='';renderIntakes();sdPrintIntake(item.id)}
-function sdPrintIntake(id){const x=sdIntakes.find(v=>v.id===id);if(!x)return;const w=window.open('','_blank','width=760,height=800');if(!w){alert('اسمح بالنوافذ المنبثقة لطباعة الإيصال.');return}const imgs=x.photos.map(src=>`<img src="${src}" style="width:130px;height:130px;object-fit:cover;margin:5px">`).join('');w.document.write(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>إيصال استلام</title><body style="font-family:Arial;padding:28px"><h2>Software Developer — إيصال استلام جهاز</h2><hr><p><b>رقم الاستلام:</b> ${x.id}</p><p><b>رقم العملية:</b> ${x.ticketNo?'#'+x.ticketNo:'غير مرتبط بعد'}</p><p><b>العميل:</b> ${sdEsc(x.client)} — ${sdEsc(x.phone)}</p><p><b>الجهاز:</b> ${sdEsc(x.device)}</p><p><b>السيريال:</b> ${sdEsc(x.serial)}</p><p><b>حالة الجهاز عند الاستلام:</b><br>${sdEsc(x.condition)}</p><p><b>التاريخ:</b> ${new Date(x.createdAt).toLocaleString('ar-EG')}</p><div>${imgs}</div><hr><p>توقيع العميل: ____________________ &nbsp;&nbsp; توقيع الاستلام: ____________________</p><p style="font-size:12px">يرجى مراجعة حالة الجهاز ومحتوياته قبل مغادرة المحل.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
-function renderIntakes(){const box=document.getElementById('intakeList');if(!box)return;const q=(document.getElementById('intakeSearch')?.value||'').toLowerCase();const list=sdIntakes.filter(x=>[x.client,x.phone,x.device,String(x.ticketNo||'')].join(' ').toLowerCase().includes(q)).slice(0,40);box.innerHTML=list.map(x=>`<div class="smart-line"><div><b>${sdEsc(x.client)}</b> — ${sdEsc(x.device)}<br><small>#${x.ticketNo||'استلام مستقل'} • ${new Date(x.createdAt).toLocaleDateString('ar-EG')} • ${x.photos.length} صور</small><div>${x.photos.map(src=>`<img class="intake-thumb" src="${src}" alt="صورة الجهاز">`).join('')}</div></div><button class="btn-outline" type="button" onclick="sdPrintIntake(${x.id})">طباعة الإيصال</button></div>`).join('')||'لا توجد استلامات مسجلة.'}
-function sdEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function sdCustomerKey(name,phone){return (String(phone||'').replace(/\D/g,'')||String(name||'').trim().toLowerCase())}
-function sdLoyaltyRows(){const map=new Map();(typeof customerGroups==='function'?customerGroups():[]).forEach(c=>{const key=sdCustomerKey(c.name,c.phone);const row=map.get(key)||{key,name:c.name,phone:c.phone,spend:0,earned:0,adjust:0};row.spend+=c.total;row.earned+=Math.floor(c.total/100);map.set(key,row)});sdLoyalty.forEach(a=>{const key=sdCustomerKey(a.name,a.phone),row=map.get(key)||{key,name:a.name,phone:a.phone,spend:0,earned:0,adjust:0};row.adjust+=Number(a.delta)||0;map.set(key,row)});return [...map.values()].map(x=>({...x,balance:Math.max(0,x.earned+x.adjust)})).sort((a,b)=>b.balance-a.balance)}
-function saveLoyaltyAdjustment(){const name=document.getElementById('loyaltyName').value.trim(),phone=document.getElementById('loyaltyPhone').value.trim(),delta=Number(document.getElementById('loyaltyPointsDelta').value),note=document.getElementById('loyaltyNote').value.trim();if(!name&&!phone){alert('أدخل اسم العميل أو رقم هاتفه.');return}if(!Number.isInteger(delta)||delta===0){alert('أدخل عدد نقاط صحيحًا موجبًا أو سالبًا.');return}const old=sdLoyaltyRows().find(x=>x.key===sdCustomerKey(name,phone));if((old?.balance||0)+delta<0){alert('لا يمكن خصم نقاط أكثر من الرصيد الحالي.');return}sdLoyalty.unshift({id:Date.now(),name:name||'عميل',phone,delta,note,date:new Date().toISOString()});if(!sdPersist())return;sdAudit('تعديل نقاط ولاء',`${name||phone}: ${delta} نقطة — ${note}`);document.getElementById('loyaltyPointsDelta').value='0';document.getElementById('loyaltyNote').value='';renderLoyalty()}
-function renderLoyalty(){const box=document.getElementById('loyaltyResults');if(!box)return;const q=(document.getElementById('loyaltySearch').value||'').toLowerCase();const list=sdLoyaltyRows().filter(x=>(x.name+' '+x.phone).toLowerCase().includes(q));box.innerHTML=list.map(x=>`<div class="smart-line"><span><b>${sdEsc(x.name)}</b><br><small>${sdEsc(x.phone)} • مشتريات ${x.spend.toFixed(2)} ج.م</small></span><strong>${x.balance} نقطة</strong></div>`).join('')||'لا توجد حسابات ولاء مطابقة.'}
-function sdTicket(ticket){return records.find(r=>Number(r.ticketNo)===Number(ticket))}
-function sendSmartInvoiceWhatsApp(){const r=sdTicket(document.getElementById('waInvoiceTicket').value);if(!r){alert('رقم التذكرة غير موجود.');return}const due=typeof recordBalance==='function'?recordBalance(r):0;const msg=`فاتورة / بيان خدمة — Software Developer\nرقم العملية: #${r.ticketNo}\nالعميل: ${r.clientName||''}\nالجهاز: ${r.deviceModel||''}\nالخدمة: ${r.serviceType||''}\nالقيمة: ${Number(r.price||0).toFixed(2)} جنيه\nالمتبقي: ${due.toFixed(2)} جنيه\nالحالة: ${r.status==='done'?'تم التسليم':'جاري العمل'}\nشكرًا لثقتكم بنا.`;sdOpenWa(r.clientPhone,msg)}
-function sendSmartReminderWhatsApp(){const r=sdTicket(document.getElementById('waReminderTicket').value);if(!r){alert('رقم التذكرة غير موجود.');return}const type=document.getElementById('waReminderType').value,due=typeof recordBalance==='function'?recordBalance(r):0;let msg='';if(type==='ready')msg=`مرحبًا ${r.clientName}، جهازك رقم #${r.ticketNo} جاهز للاستلام. أهلاً بك.`;else if(type==='warranty')msg=`مرحبًا ${r.clientName}، نذكرك بأن ضمان الخدمة للعملية #${r.ticketNo} قد اقترب من الانتهاء.`;else if(type==='debt')msg=`مرحبًا ${r.clientName}، نذكرك بأن المبلغ المتبقي للعملية #${r.ticketNo} هو ${due.toFixed(2)} جنيه.`;else msg=document.getElementById('waReminderCustom').value.trim();if(!msg){alert('اكتب نص الرسالة المخصصة.');return}sdOpenWa(r.clientPhone,msg)}
-function sdOpenWa(phone,msg){const num=typeof normalizeEgyptPhone==='function'?normalizeEgyptPhone(phone):String(phone||'').replace(/\D/g,'');if(!num){alert('رقم هاتف العميل غير صالح.');return}window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer')}
-function renderSmartDashboard(){const period=document.getElementById('smartPeriod')?.value||'30',now=new Date();let list=records.slice();if(period==='today')list=list.filter(r=>r.dayKey===getLocalDateISO());else if(period!=='all'){const days=Number(period);list=list.filter(r=>new Date(r.createdAt||r.id)>=new Date(now.getTime()-days*86400000))}const rev=list.reduce((s,r)=>s+Math.max(0,Number(r.price||0)-Number(r.refund||0)),0),cost=list.reduce((s,r)=>s+Number(r.cost||0),0),exp=(expenses||[]).filter(e=>period==='all'||(period==='today'?e.date===getLocalDateISO():new Date(e.date)>=new Date(now.getTime()-Number(period)*86400000))).reduce((s,e)=>s+Number(e.amount||0),0),net=rev-cost-exp;const due=list.reduce((s,r)=>s+(typeof recordBalance==='function'?recordBalance(r):0),0);document.getElementById('smartKpis').innerHTML=[['عدد العمليات',list.length],['الإيرادات',rev.toFixed(2)+' ج.م'],['المصروفات والتكاليف',(cost+exp).toFixed(2)+' ج.م'],['صافي تقديري',net.toFixed(2)+' ج.م'],['المديونيات',due.toFixed(2)+' ج.م'],['قيد التنفيذ',list.filter(r=>r.status==='working').length],['تم التسليم',list.filter(r=>r.status==='done').length],['الشغل الخارجي',list.filter(r=>r.workLocation==='external').length]].map(x=>`<div class="smart-kpi"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');const services=new Map();list.forEach(r=>{const k=r.serviceType||'غير محدد',v=services.get(k)||{revenue:0,cost:0,count:0};v.revenue+=Number(r.price||0)-Number(r.refund||0);v.cost+=Number(r.cost||0);v.count++;services.set(k,v)});document.getElementById('smartServiceProfit').innerHTML=[...services].map(([k,v])=>({k,...v,profit:v.revenue-v.cost})).sort((a,b)=>b.profit-a.profit).slice(0,8).map(x=>`<div class="smart-line"><span>${sdEsc(x.k)} <small>(${x.count})</small></span><b>${x.profit.toFixed(2)} ج.م</b></div>`).join('')||'لا توجد بيانات خدمات.';const staff=new Map();list.forEach(r=>{const k=r.createdBy||'غير محدد',v=staff.get(k)||{revenue:0,cost:0,count:0};v.revenue+=Number(r.price||0)-Number(r.refund||0);v.cost+=Number(r.cost||0);v.count++;staff.set(k,v)});document.getElementById('smartStaffProfit').innerHTML=[...staff].map(([k,v])=>`<div class="smart-line"><span>${sdEsc(k)} <small>(${v.count} عملية)</small></span><b>${(v.revenue-v.cost).toFixed(2)} ج.م</b></div>`).join('')||'لا توجد بيانات موظفين.';const ext=list.filter(r=>r.workLocation==='external');document.getElementById('smartExternalSummary').innerHTML=`<div class="smart-kpis"><div class="smart-kpi"><b>${ext.length}</b><span>عمليات خارجية</span></div><div class="smart-kpi"><b>${ext.reduce((s,r)=>s+Number(r.price||0),0).toFixed(2)}</b><span>إيراد خارجي ج.م</span></div><div class="smart-kpi"><b>${ext.reduce((s,r)=>s+Number(r.cost||0),0).toFixed(2)}</b><span>تكلفة خارجية ج.م</span></div><div class="smart-kpi"><b>${new Set(ext.map(r=>r.clientName)).size}</b><span>تجار/عملاء خارجيون</span></div></div><div style="overflow:auto"><table class="smart-table"><thead><tr><th>التاجر / المكان</th><th>التذكرة</th><th>الخدمة</th><th>الإيراد</th><th>التكلفة</th><th>الصافي</th><th>الحالة</th></tr></thead><tbody>${ext.slice(0,30).map(r=>`<tr><td>${sdEsc(r.clientName)}<br>${sdEsc(r.externalPlace)}</td><td>#${r.ticketNo}</td><td>${sdEsc(r.serviceType)}</td><td>${Number(r.price||0).toFixed(2)}</td><td>${Number(r.cost||0).toFixed(2)}</td><td>${(Number(r.price||0)-Number(r.cost||0)-Number(r.refund||0)).toFixed(2)}</td><td>${sdEsc(r.status)}</td></tr>`).join('')}</tbody></table></div>`;const log=(typeof auditLog!=='undefined'?auditLog:[]).slice(0,60);document.getElementById('smartAudit').innerHTML=log.map(x=>`<div class="smart-line"><span>${new Date(x.date).toLocaleString('ar-EG')} — ${sdEsc(x.action)} ${sdEsc(x.details)}</span><b>${sdEsc(x.actor||'غير محدد')}</b></div>`).join('')||'لا توجد أحداث مسجلة.'}
-const sdSwitchMainViewOriginal=switchMainView;switchMainView=function(viewId,btn){sdSwitchMainViewOriginal(viewId,btn);if(viewId==='smartView'){renderSmartDashboard();renderIntakes();renderLoyalty()}};
-const sdExportOriginal=exportData;exportData=function(){try{localStorage.setItem(SD_INTAKES_KEY,JSON.stringify(sdIntakes));localStorage.setItem(SD_LOYALTY_KEY,JSON.stringify(sdLoyalty))}catch(e){}const payload={records,expenses,toolsList,partialPayments,toolExpenses,cashClosings,auditLog,staffMembers,cashMovements,sdIntakes,sdLoyalty,nextTicketNo};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`software-developer-backup-${getLocalDateISO()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-const sdImportOriginal=importData;importData=function(ev){const file=ev.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const p=JSON.parse(reader.result);if(Array.isArray(p.sdIntakes))sdIntakes=p.sdIntakes;if(Array.isArray(p.sdLoyalty))sdLoyalty=p.sdLoyalty;sdPersist();}catch(e){}};reader.readAsText(file);sdImportOriginal(ev)};
-window.addEventListener('load',()=>{renderSmartDashboard();renderIntakes();renderLoyalty()});
-</script>
-
-
-<style>
-/* Paid records are shown only after the user asks to open the filter. */
-#aiHelperLauncher{position:fixed;bottom:22px;left:22px;z-index:1200;border:0;border-radius:999px;padding:13px 18px;background:var(--gold);color:#151515;font-weight:800;box-shadow:0 8px 28px #0006;cursor:pointer}
-#aiHelperPanel{display:none;position:fixed;left:22px;bottom:82px;width:min(390px,calc(100vw - 28px));height:min(540px,calc(100vh - 120px));z-index:1201;background:var(--bg-card,var(--panel));border:1px solid var(--border);border-radius:16px;box-shadow:0 16px 48px #0009;overflow:hidden;flex-direction:column}
-#aiHelperPanel.open{display:flex}.ai-head{padding:13px 15px;background:var(--panel);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}.ai-head strong{color:var(--gold)}.ai-body{padding:12px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:9px}.ai-msg{padding:10px 12px;border-radius:12px;max-width:95%;white-space:pre-wrap;line-height:1.6;font-size:13px}.ai-msg.bot{background:var(--panel);align-self:flex-start}.ai-msg.user{background:rgba(212,175,55,.18);align-self:flex-end}.ai-compose{padding:10px;display:flex;gap:7px;border-top:1px solid var(--border)}.ai-compose input{flex:1;min-width:0}.ai-hints{display:flex;gap:6px;flex-wrap:wrap}.ai-hints button{font-size:11px;padding:6px 8px}
-@media(max-width:520px){#aiHelperLauncher{left:12px;bottom:12px}#aiHelperPanel{left:8px;bottom:68px;width:calc(100vw - 16px);height:min(520px,calc(100vh - 90px))}}
-</style>
-<button id="aiHelperLauncher" type="button" onclick="toggleAiHelper()">✦ المساعد الذكي</button>
-<section id="aiHelperPanel" aria-label="المساعد الذكي">
-  <div class="ai-head"><strong>✦ مساعد Software Developer</strong><button class="btn-outline" type="button" onclick="toggleAiHelper(false)">إغلاق ✕</button></div>
-  <div class="ai-body" id="aiHelperMessages">
-    <div class="ai-msg bot">أهلًا بيك. أنا مساعد تحليلي داخل البرنامج، أقرأ بيانات المحل المحفوظة وأساعدك في الأرباح والكريديت والخدمات والموظفين والعمليات المتأخرة. (الإصدار الحالي يعمل محليًا ولا يتصل بعد بخدمة ذكاء اصطناعي سحابية.)</div>
-    <div class="ai-hints"><button class="btn-outline" onclick="askAiHelper('ملخص شغل اليوم')">ملخص اليوم</button><button class="btn-outline" onclick="askAiHelper('مين عليه كريديت؟')">الكريديت</button><button class="btn-outline" onclick="askAiHelper('أكثر خدمة ربحًا')">أكثر خدمة ربحًا</button><button class="btn-outline" onclick="askAiHelper('الأجهزة المتأخرة')">المتأخر</button></div>
-  </div>
-  <form class="ai-compose" onsubmit="event.preventDefault();askAiHelper(document.getElementById('aiHelperInput').value)">
-    <input id="aiHelperInput" type="text" placeholder="اكتب سؤالك عن شغل المحل..." autocomplete="off">
-    <button class="btn-gold" type="submit">إرسال</button>
-  </form>
-</section>
-<script>
-// Paid filter is a toggle: a second click returns to the previous scope.
-let sdPreviousScopeBeforePaid = 'day';
-const sdSetScopeOriginal = setScope;
-setScope = function(scope, btn){ sdSetScopeOriginal(scope, btn); const paidToggle=document.getElementById('togglePaidViewBtn'); if(paidToggle) paidToggle.textContent = scope==='paid' ? 'إخفاء المدفوع' : 'عرض المدفوع'; };
-function togglePaidView(){
-  const btn=document.getElementById('togglePaidViewBtn');
-  if(currentScope==='paid'){
-    const back=sdPreviousScopeBeforePaid==='paid'?'day':sdPreviousScopeBeforePaid;
-    setScope(back,null);
-    if(btn)btn.textContent='عرض المدفوع';
-  }else{
-    sdPreviousScopeBeforePaid=currentScope||'day';
-    setScope('paid',null);
-    if(btn)btn.textContent='إخفاء المدفوع';
-  }
-}
-function toggleAiHelper(force){const panel=document.getElementById('aiHelperPanel');if(!panel)return;const open=typeof force==='boolean'?force:!panel.classList.contains('open');panel.classList.toggle('open',open);if(open)setTimeout(()=>document.getElementById('aiHelperInput')?.focus(),50)}
-function aiMoney(v){return (Number(v)||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م'}
-function aiAppendMessage(text,who){const box=document.getElementById('aiHelperMessages'),div=document.createElement('div');div.className='ai-msg '+(who==='user'?'user':'bot');div.textContent=text;box.appendChild(div);box.scrollTop=box.scrollHeight}
-function askAiHelper(raw){const q=String(raw||'').trim();if(!q)return;const input=document.getElementById('aiHelperInput');if(input)input.value='';aiAppendMessage(q,'user');const lower=q.toLowerCase();const today=getLocalDateISO();const todayRows=records.filter(r=>r.dayKey===today);const unpaid=records.filter(r=>isUnpaidStatus(r));const due=unpaid.reduce((sum,r)=>sum+(typeof recordBalance==='function'?recordBalance(r):Math.max(0,Number(r.price||0)-Number(r.refund||0))),0);let answer='';
-  if(/مساعد|تقدر|تعمل|تساعد|مميزات|ماذا/.test(lower)){answer='أقدر أحلل بيانات العمليات المسجلة داخل البرنامج. اسألني عن ملخص اليوم أو الأرباح أو الكريديت أو أكثر الخدمات والموظفين نشاطًا أو الأجهزة المتأخرة.';}
-  else if(/كريديت|مديون|مادفع|لم يدفع|متبقي/.test(lower)){const top=unpaid.slice(0,12).map(r=>`#${r.ticketNo} — ${r.clientName||'بدون اسم'} — ${aiMoney(typeof recordBalance==='function'?recordBalance(r):r.price)}`).join('\n');answer=`عدد العمليات غير المدفوعة: ${unpaid.length}\nإجمالي المستحق: ${aiMoney(due)}\n${top||'لا توجد عمليات كريديت حاليًا.'}`;}
-  else if(/اليوم|ملخص|نهارده|النهاردة/.test(lower)){const revenue=todayRows.reduce((a,r)=>a+Math.max(0,Number(r.price||0)-Number(r.refund||0)),0),cost=todayRows.reduce((a,r)=>a+Number(r.cost||0),0),credit=todayRows.filter(isUnpaidStatus).length,working=todayRows.filter(r=>r.status==='working').length;answer=`ملخص اليوم (${todayRows.length} عملية)\nالإيرادات المسجلة: ${aiMoney(revenue)}\nتكلفة العمليات: ${aiMoney(cost)}\nصافي قبل المصروفات العامة: ${aiMoney(revenue-cost)}\nعمليات كريديت: ${credit}\nقيد التنفيذ: ${working}`;}
-  else if(/أكثر خدمة|الخدمات|خدمة ربح|الخدمة/.test(lower)){const m=new Map();records.forEach(r=>{const k=r.serviceType||'غير محدد',v=m.get(k)||{count:0,profit:0};v.count++;v.profit+=Number(r.price||0)-Number(r.cost||0)-Number(r.refund||0);m.set(k,v)});answer='ترتيب الخدمات حسب صافي العملية قبل المصروفات العامة:\n'+[...m].sort((a,b)=>b[1].profit-a[1].profit).slice(0,8).map(([k,v],i)=>`${i+1}. ${k}: ${aiMoney(v.profit)} — ${v.count} عملية`).join('\n');if(!m.size)answer='لا توجد بيانات خدمات كافية.';}
-  else if(/موظف|موظفين|عامل|عمال/.test(lower)){const m=new Map();records.forEach(r=>{const k=r.createdBy||'غير محدد',v=m.get(k)||{count:0,profit:0};v.count++;v.profit+=Number(r.price||0)-Number(r.cost||0)-Number(r.refund||0);m.set(k,v)});answer='ملخص الموظفين حسب العمليات المسجلة باسمهم:\n'+[...m].sort((a,b)=>b[1].profit-a[1].profit).map(([k,v])=>`${k}: ${v.count} عملية — ${aiMoney(v.profit)}`).join('\n');if(!m.size)answer='لا توجد بيانات موظفين مسجلة.';}
-  else if(/متأخر|تأخير|قديم|معلق/.test(lower)){const late=records.filter(r=>r.status==='working'&&Math.floor((Date.now()-(r.createdAt||r.id||Date.now()))/86400000)>=2);answer=`عمليات قيد التنفيذ مرّ عليها يومان أو أكثر: ${late.length}\n`+late.slice(0,15).map(r=>`#${r.ticketNo} — ${r.clientName||'بدون اسم'} — ${Math.floor((Date.now()-(r.createdAt||r.id||Date.now()))/86400000)} يوم`).join('\n');}
-  else if(/ربح|أرباح|صافي|دخل/.test(lower)){const revenue=records.reduce((a,r)=>a+Number(r.price||0)-Number(r.refund||0),0),cost=records.reduce((a,r)=>a+Number(r.cost||0),0),expense=expenses.reduce((a,e)=>a+Number(e.amount||0),0);answer=`ملخص كل السجلات الحالية:\nالإيرادات بعد المرتجعات: ${aiMoney(revenue)}\nتكلفة العمليات: ${aiMoney(cost)}\nالمصروفات المسجلة: ${aiMoney(expense)}\nصافي تقديري: ${aiMoney(revenue-cost-expense)}\nملاحظة: الحساب تقديري حسب البيانات المسجلة فقط.`;}
-  else {answer='مش قادر أحدد المقصود من السؤال. جرّب: ملخص شغل اليوم، مين عليه كريديت، أكثر خدمة ربحًا، أرباح المحل، أداء الموظفين، أو الأجهزة المتأخرة.';}
-  aiAppendMessage(answer,'bot');
-}
-</script>
-
-
-<style id="sdEnhancementStyles">
-/* Theme tokens and responsive refinements */
-:root{color-scheme:dark;--panel:var(--bg-card);--card-soft:var(--bg-input);--sd-surface:#131822;--sd-surface-2:#19202d;--sd-page:#0b0e14;--sd-ink:#eef2f6;--sd-muted:#94a3b8;--sd-line:#232c3d}
-html[data-sd-theme="light"]{color-scheme:light;--bg-dark:#f3f5f8;--bg-card:#ffffff;--bg-input:#eef2f7;--panel:#ffffff;--card-soft:#f8fafc;--text-main:#172033;--text-muted:#64748b;--border:#d9e0ea;--sd-surface:#fff;--sd-surface-2:#eef2f7;--sd-page:#f3f5f8;--sd-ink:#172033;--sd-muted:#64748b;--sd-line:#d9e0ea}
-html[data-sd-theme="light"] body{background:var(--bg-dark);color:var(--text-main)}
-html[data-sd-theme="light"] header,html[data-sd-theme="light"] .panel,html[data-sd-theme="light"] .stat-card,html[data-sd-theme="light"] .profit-plan-card,html[data-sd-theme="light"] .modal-content{background:var(--bg-card);color:var(--text-main);border-color:var(--border)}
-html[data-sd-theme="light"] input,html[data-sd-theme="light"] select,html[data-sd-theme="light"] textarea{background:#fff;color:#172033;border-color:var(--border)}
-html[data-sd-theme="light"] table th,html[data-sd-theme="light"] table td{border-color:var(--border)}
-html[data-sd-theme="light"] .view-nav,html[data-sd-theme="light"] .toolbar,html[data-sd-theme="light"] .day-bar{background:#fff;border-color:var(--border)}
-.sd-report-controls{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:12px 0}.sd-report-controls label{display:grid;gap:4px;font-size:12px;color:var(--text-muted)}.sd-report-controls input{padding:7px;border:1px solid var(--border);border-radius:8px;background:var(--bg-input);color:var(--text-main)}
-.sd-report-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}.sd-report-kpi{padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--bg-input)}.sd-report-kpi span{display:block;font-size:12px;color:var(--text-muted)}.sd-report-kpi strong{display:block;margin-top:4px;font-size:17px}.sd-debt-summary{margin:10px 0;padding:12px;border:1px solid rgba(239,68,68,.35);border-radius:12px;background:rgba(239,68,68,.07)}.sd-debt-summary strong{color:var(--danger)}
-@media(max-width:650px){.sd-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sd-report-controls>*{flex:1 1 130px}.header-actions{gap:6px}header{padding:10px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style>
-<script>
-// Coalesce rapid search keystrokes into one table render per animation frame.
-let sdSearchFrame=0;function scheduleSdTableRender(){if(sdSearchFrame)return;sdSearchFrame=requestAnimationFrame(()=>{sdSearchFrame=0;renderTable();});}
-// Persistent light/dark appearance; does not alter business data.
-function applyAppTheme(theme){const t=theme==='light'?'light':'dark';document.documentElement.dataset.sdTheme=t;localStorage.setItem('sd_theme_v1',t);const b=document.getElementById('themeToggleBtn');if(b){b.textContent=t==='dark'?'☀️ الوضع النهاري':'🌙 الوضع الليلي';b.setAttribute('aria-pressed',String(t==='light'));}}
-function toggleAppTheme(){applyAppTheme(document.documentElement.dataset.sdTheme==='light'?'dark':'light');}
-(function(){const saved=localStorage.getItem('sd_theme_v1')||'dark';applyAppTheme(saved)})();
-
-// Debt overview: amount remaining is calculated with the existing partial-payment logic.
-function renderSdDebtSummary(){
- const banner=document.getElementById('unpaidWarningBanner');if(!banner)return;
- const rows=records.filter(r=>isUnpaidStatus(r));
- const due=rows.reduce((sum,r)=>sum+(typeof recordBalance==='function'?Math.max(0,Number(recordBalance(r))||0):Math.max(0,Number(r.price||0)-Number(r.refund||0))),0);
- const customers=new Set(rows.map(r=>String(r.clientName||'بدون اسم').trim()));
- let box=document.getElementById('sdDebtSummary');if(!box){box=document.createElement('div');box.id='sdDebtSummary';box.className='sd-debt-summary';banner.parentNode.insertBefore(box,banner.nextSibling);}
- box.innerHTML=`<div><strong>ملخص المديونيات الحالي</strong></div><div>إجمالي المستحق: <strong>${due.toLocaleString('ar-EG',{maximumFractionDigits:2})} ج.م</strong> • عمليات غير مسددة: <strong>${rows.length}</strong> • عملاء/محلات: <strong>${customers.size}</strong></div><small>يشمل المتبقي بعد الدفعات الجزئية المسجلة.</small>`;
-}
-
-// Date-filtered profit report. Values follow the app's existing accounting model.
-function sdDateOf(item){return String(item.dayKey||item.date||item.createdAt||'').slice(0,10)}
-function sdMoney(n){return (Number(n)||0).toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م'}
-function initSdReportDates(){const from=document.getElementById('sdReportFrom'),to=document.getElementById('sdReportTo');if(!from||!to)return;const today=getLocalDateISO();if(!from.value)from.value=today.slice(0,8)+'01';if(!to.value)to.value=today;}
-function setSdReportPeriod(period){const from=document.getElementById('sdReportFrom'),to=document.getElementById('sdReportTo');if(!from||!to)return;const now=new Date(),end=getLocalDateISO();to.value=end;if(period==='all'){const dates=[...records.map(sdDateOf),...expenses.map(sdDateOf),...toolExpenses.map(sdDateOf)].filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();from.value=dates[0]||end;}else if(period==='week'){const d=new Date(now);d.setDate(d.getDate()-6);from.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}else{from.value=end.slice(0,8)+'01';}renderSdProfitReport();}
-function renderSdProfitReport(){
- const from=document.getElementById('sdReportFrom')?.value,to=document.getElementById('sdReportTo')?.value,box=document.getElementById('sdProfitReportResult');if(!box||!from||!to)return;
- if(from>to){box.textContent='تاريخ البداية يجب أن يكون قبل تاريخ النهاية.';return;}
- const inRange=x=>{const d=sdDateOf(x);return d>=from&&d<=to};
- const rr=records.filter(inRange),ee=expenses.filter(inRange),tt=toolExpenses.filter(inRange);
- const revenue=rr.reduce((s,r)=>s+Math.max(0,Number(r.price||0)-Number(r.refund||0)),0);
- const collected=rr.reduce((s,r)=>s+Math.max(0,(Number(r.price||0)-Number(r.refund||0))-(typeof recordBalance==='function'?Number(recordBalance(r)||0):(isUnpaidStatus(r)?Number(r.price||0)-Number(r.refund||0):0))),0);
- const credit=rr.reduce((s,r)=>s+(typeof recordBalance==='function'?Math.max(0,Number(recordBalance(r)||0)):(isUnpaidStatus(r)?Math.max(0,Number(r.price||0)-Number(r.refund||0)):0)),0);
- const cost=rr.reduce((s,r)=>s+Number(r.cost||0),0),expenseTotal=ee.reduce((s,e)=>s+Number(e.amount||0),0)+tt.reduce((s,e)=>s+Number(e.amount||0),0);
- const net=revenue-cost-expenseTotal;
- box.innerHTML=`<div class="sd-report-kpis"><div class="sd-report-kpi"><span>قيمة الخدمات بعد المرتجع</span><strong>${sdMoney(revenue)}</strong></div><div class="sd-report-kpi"><span>المبلغ المحصل</span><strong>${sdMoney(collected)}</strong></div><div class="sd-report-kpi"><span>المديونيات المتبقية</span><strong>${sdMoney(credit)}</strong></div><div class="sd-report-kpi"><span>تكلفة العمليات</span><strong>${sdMoney(cost)}</strong></div><div class="sd-report-kpi"><span>المصروفات والأدوات</span><strong>${sdMoney(expenseTotal)}</strong></div><div class="sd-report-kpi"><span>صافي الربح التقديري</span><strong style="color:${net>=0?'var(--success)':'var(--danger)'}">${sdMoney(net)}</strong></div></div><small>الفترة: ${from} إلى ${to} • عدد العمليات: ${rr.length}. صافي الربح محسوب على قيمة الخدمات المسجلة بعد المرتجع، مطروحًا منها تكلفة العمليات والمصروفات المسجلة، وليس على التحصيل النقدي فقط.</small>`;
-}
-
-// Keep debt figures fresh after normal UI updates without changing the existing workflow.
-const sdOldUpdateStats=updateStats;updateStats=function(){sdOldUpdateStats();renderSdDebtSummary();};
-const sdOldRenderManagement=renderManagementExtras;renderManagementExtras=function(){sdOldRenderManagement();initSdReportDates();renderSdProfitReport();renderSdDebtSummary();};
-window.addEventListener('load',()=>{applyAppTheme(localStorage.getItem('sd_theme_v1')||'dark');renderSdDebtSummary();initSdReportDates();renderSdProfitReport();});
 </script>
 
 </body>
