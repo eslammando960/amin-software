@@ -103,6 +103,10 @@
             border: 1px solid var(--border);
             color: var(--text-muted);
             transition: transform 0.2s, box-shadow 0.2s;
+            max-width: 260px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .sync-pill.online {
@@ -298,7 +302,6 @@
             display: flex;
         }
 
-        /* لوحة النواقص المالية السريعة */
         .money-shortage-panel {
             background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(19, 24, 34, 0.96));
             border: 1px solid rgba(239, 68, 68, 0.35);
@@ -540,7 +543,6 @@
             color: var(--gold);
         }
 
-        /* آلة حاسبة مطورة */
         .calc-screen {
             background: var(--bg-dark);
             border: 1px solid var(--border);
@@ -1294,6 +1296,7 @@
         <button type="button" class="btn-wa" onclick="openQuickWaSummaryModal()">ملخص واتساب</button>
         <button type="button" class="btn-gold" onclick="openClosingModal()">تقفيل اليوم</button>
         <button type="button" class="btn-outline" onclick="pullFromCloud(true)">تحديث</button>
+        <button type="button" class="btn-outline" onclick="diagnoseCloudConnection()">فحص السحابة</button>
         <button type="button" class="btn-outline" onclick="openRecoveryModal()">استعادة تلقائية</button>
         <button type="button" class="btn-outline" id="privacyBtn" onclick="togglePrivacyMode()">إخفاء</button>
         <button type="button" class="btn-outline active-toggle" id="autoSyncBtn" onclick="toggleAutoSync()">تلقائي</button>
@@ -1317,7 +1320,6 @@
     </div>
 
     <div id="operationsView" class="view-panel active">
-        <!-- لوحة النواقص في الفلوس والدرج -->
         <div class="money-shortage-panel" id="moneyShortagePanel">
             <div class="shortage-top">
                 <div class="shortage-title">لوحة النواقص والفلوس المستحقة — عشان تبقى عارف إيه اللي ناقصك بالظبط</div>
@@ -1532,7 +1534,6 @@
                     </form>
                 </div>
 
-                <!-- آلة حاسبة مطورة -->
                 <div class="panel">
                     <div class="panel-title">
                         <span>آلة حاسبة سريعة</span>
@@ -1816,7 +1817,6 @@
     </div>
 </div>
 
-<!-- نافذة استعادة النسخ التلقائية -->
 <div class="modal-backdrop" id="recoveryModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -2028,7 +2028,7 @@
     const SUPABASE_URL = 'https://gzxbycwsditjnxjhwouo.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_KtvuB96Z7p2igoqK5fHEsA_cLJXYHC2';
     const STATE_ROW_ID = 'main_shop_state';
-    const AUTO_SYNC_INTERVAL_MS = 60000;
+    const AUTO_SYNC_INTERVAL_MS = 45000;
     const WARRANTY_DAYS = 7;
     const MAX_AUTO_BACKUPS = 8;
 
@@ -2045,6 +2045,16 @@
     let toastTimer = null;
     let hasUnsavedFormChanges = false;
     let isCloudSyncing = false;
+
+    function getSupabaseHeaders(extra = {}) {
+        return {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            ...extra
+        };
+    }
 
     function normalizePaymentMethodLabel(rawMethod, isUnpaid) {
         if (isUnpaid) return 'لم يتم الدفع';
@@ -2194,7 +2204,6 @@
         document.getElementById('editReturnReasonGroup').style.display = st === 'returned' ? 'block' : 'none';
     }
 
-    /* ==================== آلة حاسبة مطورة ==================== */
     let calcExpression = '';
     let calcResultValue = '0';
     let calcHistory = JSON.parse(localStorage.getItem('amin_calc_history') || '[]');
@@ -2365,7 +2374,6 @@
         }
     });
 
-    /* ==================== لوحة النواقص المالية ==================== */
     function renderMoneyShortagePanel() {
         const grid = document.getElementById('shortageCardsGrid');
         if (!grid) return;
@@ -2411,7 +2419,7 @@
             </div>
             <div class="shortage-item">
                 <span>مرتجع اليوم + مصاريف العمال</span>
-                <strong style="color: #fda4af;">${maskNum(dayRefund + dayWorkersExp)} ج.م</strong>
+                <strong style="color: #fda4af;">${maskNum(dayRefundAmount + dayWorkersExp)} ج.م</strong>
             </div>
             <div class="shortage-item">
                 <span>حالة نقص/زيادة الدرج الآن</span>
@@ -2866,6 +2874,7 @@
         const hasError = el.classList.contains('pulse-error');
         el.className = `sync-pill ${mode}` + (hasSuccess ? ' pulse-success' : '') + (hasError ? ' pulse-error' : '');
         el.innerText = text;
+        el.title = text;
     }
 
     function getLocalDateISO(dateObj = new Date()) {
@@ -3142,40 +3151,80 @@
         }
     }
 
+    async function writeStateRowToSupabase(rowObj) {
+        const upsertUrl = `${SUPABASE_URL}/rest/v1/app_state?on_conflict=id`;
+        let res = await fetch(upsertUrl, {
+            method: 'POST',
+            headers: getSupabaseHeaders({
+                'Prefer': 'resolution=merge-duplicates,return=representation'
+            }),
+            body: JSON.stringify([rowObj])
+        });
+
+        if (res.ok) return res;
+
+        const errText = await res.text().catch(() => '');
+
+        // تجربة PATCH في حال وجود الصف مسبقاً وعدم قبول merge-duplicates
+        const patchUrl = `${SUPABASE_URL}/rest/v1/app_state?id=eq.${encodeURIComponent(STATE_ROW_ID)}`;
+        const patchRes = await fetch(patchUrl, {
+            method: 'PATCH',
+            headers: getSupabaseHeaders({
+                'Prefer': 'return=representation'
+            }),
+            body: JSON.stringify({
+                payload: rowObj.payload,
+                updated_at: rowObj.updated_at
+            })
+        });
+
+        if (patchRes.ok) {
+            const patchedRows = await patchRes.json().catch(() => []);
+            if (Array.isArray(patchedRows) && patchedRows.length > 0) {
+                return patchRes;
+            }
+        }
+
+        // تجربة POST عادي في حال عدم وجود الصف
+        const insertRes = await fetch(`${SUPABASE_URL}/rest/v1/app_state`, {
+            method: 'POST',
+            headers: getSupabaseHeaders({
+                'Prefer': 'return=representation'
+            }),
+            body: JSON.stringify([rowObj])
+        });
+
+        if (insertRes.ok) return insertRes;
+
+        const finalErr = await insertRes.text().catch(() => errText);
+        throw new Error(`HTTP ${insertRes.status}: ${finalErr || errText}`);
+    }
+
     async function pushToCloud() {
         isCloudSyncing = true;
         updateNetworkStatusUI();
         setSyncStatus('syncing', 'جاري الحفظ...');
         const stamp = Date.now();
         lastUpdatedAt = Math.max(lastUpdatedAt, stamp);
-        try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/app_state?on_conflict=id`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'apikey': SUPABASE_KEY,
-                    'Prefer': 'resolution=merge-duplicates,return=minimal'
-                },
-                body: JSON.stringify([{
-                    id: STATE_ROW_ID,
-                    payload: {
-                        records: records,
-                        expenses: expenses,
-                        toolsList: toolsList,
-                        deletedIds: deletedIdsMap,
-                        nextTicketNo: nextTicketNo,
-                        clientUpdatedAt: lastUpdatedAt
-                    },
-                    updated_at: new Date(lastUpdatedAt).toISOString()
-                }])
-            });
+        const rowObj = {
+            id: STATE_ROW_ID,
+            payload: {
+                records: records,
+                expenses: expenses,
+                toolsList: toolsList,
+                deletedIds: deletedIdsMap,
+                nextTicketNo: nextTicketNo,
+                clientUpdatedAt: lastUpdatedAt
+            },
+            updated_at: new Date(lastUpdatedAt).toISOString()
+        };
 
-            if (!res.ok) {
-                throw new Error(`HTTP ${res.status}`);
-            }
+        try {
+            await writeStateRowToSupabase(rowObj);
             notifySyncResult(true, 'متزامن مع السحابة');
         } catch (err) {
-            notifySyncResult(false, 'محفوظ محلياً');
+            const msg = String(err && err.message ? err.message : err);
+            notifySyncResult(false, `خطأ سحابة (${msg.slice(0, 38)})`);
         } finally {
             isCloudSyncing = false;
         }
@@ -3187,16 +3236,14 @@
             setSyncStatus('syncing', 'جاري الجلب...');
         }
         try {
-            const res = await fetch(
-                `${SUPABASE_URL}/rest/v1/app_state?id=eq.${encodeURIComponent(STATE_ROW_ID)}&select=payload,updated_at`,
-                {
-                    headers: {
-                        'apikey': SUPABASE_KEY
-                    }
-                }
-            );
+            const url = `${SUPABASE_URL}/rest/v1/app_state?id=eq.${encodeURIComponent(STATE_ROW_ID)}&select=id,payload,updated_at`;
+            const res = await fetch(url, {
+                method: 'GET',
+                headers: getSupabaseHeaders()
+            });
             if (!res.ok) {
-                throw new Error(`HTTP ${res.status}`);
+                const bodyErr = await res.text().catch(() => '');
+                throw new Error(`HTTP ${res.status}: ${bodyErr}`);
             }
             const rows = await res.json();
             if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
@@ -3233,23 +3280,48 @@
                     setSyncStatus('online', 'متزامن مع السحابة');
                 }
                 if (showAlertOnSuccess) {
-                    alert('تم تحديث ودمج البيانات مع السحابة بنجاح دون فقدان أي سجلات.');
+                    alert(`تم تحديث ودمج البيانات مع السحابة بنجاح (${records.length} جهاز).`);
                 }
             } else {
                 await pushToCloud();
                 if (showAlertOnSuccess) {
-                    alert('تم ربط السحابة وتهيئة الحالة بنجاح.');
+                    alert('تم ربط السحابة وتهيئة الصف الرئيسي بنجاح.');
                 }
             }
         } catch (err) {
+            const msg = String(err && err.message ? err.message : err);
             if (!silent) {
-                notifySyncResult(false, 'محفوظ محلياً');
+                notifySyncResult(false, `خطأ سحابة (${msg.slice(0, 38)})`);
             } else {
-                setSyncStatus('offline', 'محفوظ محلياً');
+                setSyncStatus('offline', `محفوظ محلياً (${msg.slice(0, 28)})`);
             }
             if (showAlertOnSuccess) {
-                alert('تعذر الاتصال بالسحابة حالياً، البيانات المحلية والنسخ التلقائية متاحة.');
+                alert(`تعذر الاتصال بالسحابة:\n${msg}\n\nالبيانات المحلية والنسخ التلقائية محفوظة بالكامل.`);
             }
+        }
+    }
+
+    async function diagnoseCloudConnection() {
+        setSyncStatus('syncing', 'جاري الفحص...');
+        try {
+            const url = `${SUPABASE_URL}/rest/v1/app_state?id=eq.${encodeURIComponent(STATE_ROW_ID)}&select=id,updated_at`;
+            const res = await fetch(url, {
+                method: 'GET',
+                headers: getSupabaseHeaders()
+            });
+            const text = await res.text();
+            if (!res.ok) {
+                notifySyncResult(false, `فحص السحابة: HTTP ${res.status}`);
+                alert(`نتيجة فحص السحابة:\nالحالة: فشل (HTTP ${res.status})\nالرد: ${text}\n\nتأكد من وجود جدول app_state وأن صلاحيات RLS تسمح بالقراءة والكتابة.`);
+                return;
+            }
+            const parsed = JSON.parse(text || '[]');
+            await pushToCloud();
+            alert(`نتيجة فحص السحابة:\nالاتصال بـ Supabase سليم (HTTP 200).\nعدد الصفوف المطابقة: ${Array.isArray(parsed) ? parsed.length : 0}\nتمت محاولة مزامنة الحالة الحالية.`);
+        } catch (err) {
+            const msg = String(err && err.message ? err.message : err);
+            notifySyncResult(false, 'فحص السحابة: فشل الاتصال');
+            alert(`تعذر الوصول إلى Supabase:\n${msg}\n\nتأكد من اتصال الإنترنت أو وجود مانع إعلانات/شبكة يحجب supabase.co.`);
         }
     }
 
@@ -4329,7 +4401,6 @@
         setSyncStatus('offline', 'محفوظ محلياً');
     });
 
-    // Initialize
     recordSnapshot('بدء الجلسة');
     renderCalcHistory();
     syncCalcUI();
