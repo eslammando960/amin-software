@@ -22,14 +22,14 @@
             --border: #242424;
             --border-strong: #383838;
             --success: #22c55e;
-            --success-dim: rgba(34, 197, 94, 0.14);
+            --success-dim: rgba(34, 197, 94, 0.16);
             --warning: #f59e0b;
             --warning-dim: rgba(245, 158, 11, 0.14);
             --danger: #ef4444;
-            --danger-dim: rgba(239, 68, 68, 0.16);
+            --danger-dim: rgba(239, 68, 68, 0.18);
             --whatsapp: #25d366;
             --info: #38bdf8;
-            --info-dim: rgba(56, 189, 248, 0.14);
+            --info-dim: rgba(56, 189, 248, 0.16);
         }
 
         * {
@@ -48,7 +48,6 @@
             font-size: 15px;
         }
 
-        /* ==================== الهيدر الفخم ==================== */
         header {
             background: linear-gradient(180deg, #0c0c0c 0%, #050505 100%);
             border-bottom: 2px solid var(--border);
@@ -88,7 +87,6 @@
             font-size: 20px;
             color: var(--text-white);
             font-weight: 900;
-            letter-spacing: -0.2px;
         }
 
         .brand-sub-row {
@@ -195,11 +193,83 @@
         .btn-settle {
             background-color: var(--success-dim);
             color: #4ade80;
-            border: 1px solid rgba(34, 197, 94, 0.5);
+            border: 1px solid rgba(34, 197, 94, 0.55);
             padding: 6px 12px;
             font-size: 12px;
         }
         .btn-settle:hover { background-color: var(--success); color: #000000; }
+
+        .quick-collect-row {
+            display: inline-flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .btn-collect-cash {
+            background: rgba(34, 197, 94, 0.22);
+            color: #4ade80;
+            border: 1px solid var(--success);
+            padding: 3px 9px;
+            border-radius: 7px;
+            font-size: 11.5px;
+            font-weight: 900;
+        }
+        .btn-collect-cash:hover {
+            background: var(--success);
+            color: #000000;
+        }
+
+        .btn-collect-wallet {
+            background: rgba(56, 189, 248, 0.2);
+            color: #7dd3fc;
+            border: 1px solid var(--info);
+            padding: 3px 9px;
+            border-radius: 7px;
+            font-size: 11.5px;
+            font-weight: 900;
+        }
+        .btn-collect-wallet:hover {
+            background: var(--info);
+            color: #000000;
+        }
+
+        /* أزرار التبديل السريع لحالة الدفع في الفورم */
+        .pay-toggle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+        }
+
+        .pay-toggle-btn {
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-strong);
+            color: var(--text-soft);
+            padding: 9px 6px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .pay-toggle-btn.active-cash {
+            background: var(--success-dim);
+            border-color: var(--success);
+            color: #4ade80;
+        }
+
+        .pay-toggle-btn.active-wallet {
+            background: var(--info-dim);
+            border-color: var(--info);
+            color: #7dd3fc;
+        }
+
+        .pay-toggle-btn.active-credit {
+            background: var(--danger-dim);
+            border-color: var(--danger);
+            color: #ff9999;
+        }
 
         .container {
             max-width: 1420px;
@@ -207,7 +277,6 @@
             padding: 0 18px;
         }
 
-        /* ==================== شريط ملخص الوردية السريع ==================== */
         .shift-ribbon {
             background: linear-gradient(90deg, #0d0d0d 0%, #14120a 50%, #0d0d0d 100%);
             border: 1.5px solid var(--gold-border);
@@ -253,7 +322,6 @@
             font-weight: 900;
         }
 
-        /* ==================== التبويبات الرئيسية ==================== */
         .view-nav {
             display: flex;
             gap: 10px;
@@ -303,7 +371,6 @@
 
         .toast-banner.show { display: flex; }
 
-        /* ==================== شريط اليوم ==================== */
         .day-bar {
             background-color: var(--bg-card);
             border: 1.5px solid var(--border);
@@ -340,7 +407,6 @@
 
         .day-badge strong { color: var(--gold); font-size: 16px; }
 
-        /* ==================== كروت الإحصائيات المطورة ==================== */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -424,7 +490,6 @@
         .stat-card.unpaid-card .stat-value { color: var(--danger); }
         .stat-card.expense-card .stat-value { color: var(--warning); }
 
-        /* ==================== الشبكة الرئيسية والفورم ==================== */
         .main-grid {
             display: grid;
             grid-template-columns: 405px 1fr;
@@ -492,14 +557,6 @@
             margin-bottom: 5px;
         }
 
-        .label-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 5px;
-        }
-
         .mini-action-link {
             background: var(--bg-input);
             color: var(--gold);
@@ -515,7 +572,6 @@
             color: #000000;
         }
 
-        /* بطاقة استدعاء الزبون الفورية أثناء الكتابة */
         .instant-customer-card {
             display: none;
             background: linear-gradient(135deg, #17140a 0%, #111111 100%);
@@ -526,9 +582,7 @@
             font-size: 12.5px;
         }
 
-        .instant-customer-card.show {
-            display: block;
-        }
+        .instant-customer-card.show { display: block; }
 
         .instant-cust-top {
             display: flex;
@@ -589,7 +643,6 @@
 
         .chip-btn:hover { background: var(--gold); color: #000000; }
 
-        /* ==================== شريط الفلترة والبحث ==================== */
         .toolbar {
             display: flex;
             flex-direction: column;
@@ -625,7 +678,6 @@
             border-color: var(--danger);
         }
 
-        /* ==================== الجداول ==================== */
         .table-wrapper { overflow-x: auto; }
 
         table {
@@ -686,6 +738,12 @@
             padding: 2px 8px;
             font-size: 12px;
             font-weight: 800;
+            cursor: pointer;
+        }
+
+        .tag-paid:hover {
+            background: var(--success);
+            color: #000000;
         }
 
         .tag-type {
@@ -756,7 +814,6 @@
             white-space: nowrap;
         }
 
-        /* ==================== كروت ملفات الزبائن المطورة ==================== */
         .customers-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -845,7 +902,6 @@
             flex-wrap: wrap;
         }
 
-        /* ==================== الآلة الحاسبة ==================== */
         .calc-screen {
             background: #000000;
             border: 1.5px solid var(--border-strong);
@@ -886,7 +942,6 @@
             margin-top: 8px;
         }
 
-        /* ==================== المصاريف ==================== */
         .expense-item {
             display: flex;
             justify-content: space-between;
@@ -907,7 +962,6 @@
             margin-left: 10px;
         }
 
-        /* ==================== النوافذ المنبثقة ==================== */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -987,7 +1041,6 @@
 </header>
 
 <div class="container">
-    <!-- شريط ملخص الوردية الفوري -->
     <div class="shift-ribbon">
         <div class="shift-ribbon-title">
             <span class="shift-pulse-dot"></span>
@@ -1078,7 +1131,6 @@
                     </div>
 
                     <form id="deviceForm" onsubmit="addRecord(event)">
-                        <!-- القسم 1: بيانات الزبون -->
                         <div class="form-section-box">
                             <div class="form-section-label">
                                 <span>1. بيانات الزبون</span>
@@ -1088,7 +1140,6 @@
                                 <input type="text" id="clientName" list="existingClientsList" required oninput="onClientNameTyped()" placeholder="اكتب اسم الزبون...">
                                 <datalist id="existingClientsList"></datalist>
 
-                                <!-- بطاقة استدعاء فوري عند تطابق اسم زبون -->
                                 <div class="instant-customer-card" id="instantCustomerCard"></div>
                             </div>
 
@@ -1107,7 +1158,6 @@
                             </div>
                         </div>
 
-                        <!-- القسم 2: بيانات الجهاز والخدمة -->
                         <div class="form-section-box">
                             <div class="form-section-label">
                                 <span>2. الجهاز والخدمة</span>
@@ -1152,10 +1202,9 @@
                             </div>
                         </div>
 
-                        <!-- القسم 3: الحساب والدفع -->
                         <div class="form-section-box">
                             <div class="form-section-label">
-                                <span>3. الحساب والدفع</span>
+                                <span>3. الحساب والدفع السريع</span>
                             </div>
                             <div class="row-2">
                                 <div class="form-group">
@@ -1168,21 +1217,14 @@
                                 </div>
                             </div>
 
-                            <div class="row-2">
-                                <div class="form-group">
-                                    <label>حالة الدفع *</label>
-                                    <select id="paymentStatus" onchange="syncPaymentMethodDefault()">
-                                        <option value="paid">تم الدفع</option>
-                                        <option value="credit">آجل - لم يتم الدفع</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label>طريقة الدفع</label>
-                                    <select id="paymentMethod" onchange="onPaymentMethodChange('paymentStatus', 'paymentMethod')">
-                                        <option value="نقدي">نقدي (كاش)</option>
-                                        <option value="محفظة إلكترونية">محفظة إلكترونية</option>
-                                        <option value="لم يتم الدفع">لم يتم الدفع (آجل)</option>
-                                    </select>
+                            <div class="form-group">
+                                <label>حالة وطريقة الدفع (ضغطة واحدة) *</label>
+                                <input type="hidden" id="paymentStatus" value="paid">
+                                <input type="hidden" id="paymentMethod" value="نقدي">
+                                <div class="pay-toggle-grid" id="addPayToggleGroup">
+                                    <button type="button" class="pay-toggle-btn active-cash" data-mode="cash" onclick="setFormPayMode('add', 'cash')">كاش (تم الدفع)</button>
+                                    <button type="button" class="pay-toggle-btn" data-mode="wallet" onclick="setFormPayMode('add', 'wallet')">محفظة (تم الدفع)</button>
+                                    <button type="button" class="pay-toggle-btn" data-mode="credit" onclick="setFormPayMode('add', 'credit')">آجل (لم يدفع)</button>
                                 </div>
                             </div>
 
@@ -1272,7 +1314,7 @@
         </div>
     </div>
 
-    <!-- ==================== 2. صفحة ملفات الزبائن (كل زبون لوحده) ==================== -->
+    <!-- ==================== 2. صفحة ملفات الزبائن ==================== -->
     <div id="customersView" class="view-panel">
         <div class="panel" style="margin-bottom: 18px;">
             <div class="panel-title">
@@ -1424,21 +1466,14 @@
                     <input type="number" id="editCost" min="0">
                 </div>
             </div>
-            <div class="row-2">
-                <div class="form-group">
-                    <label>حالة الدفع</label>
-                    <select id="editPaymentStatus" onchange="onEditPaymentStatusChange()">
-                        <option value="paid">تم الدفع</option>
-                        <option value="credit">آجل - لم يتم الدفع</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>طريقة الدفع</label>
-                    <select id="editPaymentMethod" onchange="onPaymentMethodChange('editPaymentStatus', 'editPaymentMethod')">
-                        <option value="نقدي">نقدي (كاش)</option>
-                        <option value="محفظة إلكترونية">محفظة إلكترونية</option>
-                        <option value="لم يتم الدفع">لم يتم الدفع (آجل)</option>
-                    </select>
+            <div class="form-group">
+                <label>حالة وطريقة الدفع (ضغطة واحدة)</label>
+                <input type="hidden" id="editPaymentStatus" value="paid">
+                <input type="hidden" id="editPaymentMethod" value="نقدي">
+                <div class="pay-toggle-grid" id="editPayToggleGroup">
+                    <button type="button" class="pay-toggle-btn active-cash" data-mode="cash" onclick="setFormPayMode('edit', 'cash')">كاش (تم الدفع)</button>
+                    <button type="button" class="pay-toggle-btn" data-mode="wallet" onclick="setFormPayMode('edit', 'wallet')">محفظة (تم الدفع)</button>
+                    <button type="button" class="pay-toggle-btn" data-mode="credit" onclick="setFormPayMode('edit', 'credit')">آجل (لم يدفع)</button>
                 </div>
             </div>
             <div class="row-2">
@@ -1554,6 +1589,69 @@
             return 'محفظة إلكترونية';
         }
         return 'نقدي';
+    }
+
+    function setFormPayMode(prefix, mode) {
+        const statusId = prefix === 'add' ? 'paymentStatus' : 'editPaymentStatus';
+        const methodId = prefix === 'add' ? 'paymentMethod' : 'editPaymentMethod';
+        const groupId = prefix === 'add' ? 'addPayToggleGroup' : 'editPayToggleGroup';
+
+        const statusEl = document.getElementById(statusId);
+        const methodEl = document.getElementById(methodId);
+        const groupEl = document.getElementById(groupId);
+
+        if (statusEl) statusEl.value = mode === 'credit' ? 'credit' : 'paid';
+        if (methodEl) {
+            methodEl.value = mode === 'credit' ? 'لم يتم الدفع' : (mode === 'wallet' ? 'محفظة إلكترونية' : 'نقدي');
+        }
+        if (groupEl) {
+            groupEl.querySelectorAll('.pay-toggle-btn').forEach(btn => {
+                btn.classList.remove('active-cash', 'active-wallet', 'active-credit');
+                if (btn.dataset.mode === mode) {
+                    btn.classList.add(
+                        mode === 'cash' ? 'active-cash' :
+                        mode === 'wallet' ? 'active-wallet' : 'active-credit'
+                    );
+                }
+            });
+        }
+    }
+
+    function quickCollectRecord(id, methodLabel, refreshModalClient = '') {
+        const item = records.find(r => r.id === id);
+        if (!item) return;
+        item.paymentStatus = 'paid';
+        item.paymentMethod = methodLabel;
+        item.updatedAt = Date.now();
+        saveToStorage();
+        onClientNameTyped();
+        showSaveToast(`تم تحصيل الجهاز #${item.ticketNo} (${item.clientName}) — ${methodLabel}`);
+        if (refreshModalClient && document.getElementById('customerDetailModal').classList.contains('show')) {
+            openCustomerDetailModal(refreshModalClient);
+        }
+    }
+
+    function cycleRecordPaymentQuick(id) {
+        const item = records.find(r => r.id === id);
+        if (!item) return;
+        const unpaid = isUnpaidStatus(item);
+        const curMethod = normalizePaymentMethodLabel(item.paymentMethod, unpaid);
+
+        if (unpaid) {
+            item.paymentStatus = 'paid';
+            item.paymentMethod = 'نقدي';
+        } else if (curMethod === 'نقدي') {
+            item.paymentStatus = 'paid';
+            item.paymentMethod = 'محفظة إلكترونية';
+        } else {
+            item.paymentStatus = 'credit';
+            item.paymentMethod = 'لم يتم الدفع';
+        }
+        item.updatedAt = Date.now();
+        saveToStorage();
+        onClientNameTyped();
+        const label = isUnpaidStatus(item) ? 'آجل - لم يتم الدفع' : `تم الدفع (${item.paymentMethod})`;
+        showSaveToast(`تم تغيير الدفع للجهاز #${item.ticketNo} إلى: ${label}`);
     }
 
     function detectBrandFromModel(modelStr, brandStr) {
@@ -1785,8 +1883,7 @@
         document.getElementById('serviceType').value = '';
         document.getElementById('price').value = '0';
         document.getElementById('cost').value = '0';
-        document.getElementById('paymentStatus').value = 'paid';
-        document.getElementById('paymentMethod').value = 'نقدي';
+        setFormPayMode('add', 'cash');
         document.getElementById('secretNote').value = '';
         onClientNameTyped();
 
@@ -1832,6 +1929,7 @@
 
         document.getElementById('custModalTitle').innerText = `ملف الزبون: ${cust.name}`;
         const paidPct = cust.totalAmount > 0 ? Math.min(100, Math.round((cust.paidAmount / cust.totalAmount) * 100)) : 100;
+        const escapedName = cust.name.replace(/'/g, "\\'");
 
         const rowsHtml = cust.items.map(r => {
             const unpaid = isUnpaidStatus(r);
@@ -1846,14 +1944,16 @@
                     <div style="text-align:left;">
                         <div style="font-weight:900; color:var(--gold);">${maskNum(r.price)} ج.م</div>
                         ${unpaid
-                            ? `<span class="tag-unpaid">آجل - لم يتم الدفع</span>`
+                            ? `<span class="tag-unpaid">آجل</span>
+                               <div class="quick-collect-row">
+                                   <button type="button" class="btn-collect-cash" onclick="quickCollectRecord(${r.id}, 'نقدي', '${escapedName}')">كاش ✓</button>
+                                   <button type="button" class="btn-collect-wallet" onclick="quickCollectRecord(${r.id}, 'محفظة إلكترونية', '${escapedName}')">محفظة ✓</button>
+                               </div>`
                             : `<span class="tag-paid">تم الدفع (${r.paymentMethod})</span>`}
                     </div>
                 </div>
             `;
         }).join('');
-
-        const escapedName = cust.name.replace(/'/g, "\\'");
 
         document.getElementById('custModalBody').innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom: 12px; font-size: 14px; color: var(--text-soft);">
@@ -1889,7 +1989,7 @@
                 </button>
                 ${cust.unpaidAmount > 0 ? `
                     <button type="button" class="btn-settle" style="flex:1; justify-content:center; padding:10px; font-size:14px;" onclick="settleSingleCustomer('${escapedName}')">
-                        تحصيل وتسوية الآجل (${maskNum(cust.unpaidAmount)} ج.م)
+                        تحصيل وتسوية الكل (${maskNum(cust.unpaidAmount)} ج.م)
                     </button>
                 ` : ''}
             </div>
@@ -2003,33 +2103,6 @@
         if (viewId === 'expensesView') {
             document.getElementById('expenseDateInput').value = selectedDateISO;
             renderExpenses();
-        }
-    }
-
-    function syncPaymentMethodDefault() {
-        const payStatus = document.getElementById('paymentStatus').value;
-        const payMethod = document.getElementById('paymentMethod');
-        if (payStatus === 'credit') {
-            payMethod.value = 'لم يتم الدفع';
-        } else if (payMethod.value === 'لم يتم الدفع') {
-            payMethod.value = 'نقدي';
-        }
-    }
-
-    function onPaymentMethodChange(statusId, methodId) {
-        const stEl = document.getElementById(statusId);
-        const mEl = document.getElementById(methodId);
-        if (!stEl || !mEl) return;
-        stEl.value = mEl.value === 'لم يتم الدفع' ? 'credit' : 'paid';
-    }
-
-    function onEditPaymentStatusChange() {
-        const st = document.getElementById('editPaymentStatus').value;
-        const methodSel = document.getElementById('editPaymentMethod');
-        if (st === 'paid' && methodSel.value === 'لم يتم الدفع') {
-            methodSel.value = 'نقدي';
-        } else if (st === 'credit') {
-            methodSel.value = 'لم يتم الدفع';
         }
     }
 
@@ -2353,6 +2426,7 @@
         showSaveToast(`تم حفظ الجهاز #${newRecord.ticketNo} (${finalModel}) في ملف الزبون "${clientName}"`);
         document.getElementById('deviceForm').reset();
         document.getElementById('deviceBrand').value = 'غير معروف';
+        setFormPayMode('add', 'cash');
         document.getElementById('instantCustomerCard').classList.remove('show');
     }
 
@@ -2407,7 +2481,6 @@
         document.getElementById('stat-day-petty').innerText = maskNum(dayPetty);
         document.getElementById('stat-day-profit').innerText = maskNum(dayProfit);
 
-        // تحديث شريط الوردية العلوي
         document.getElementById('rib-devices').innerText = dayRecords.length;
         document.getElementById('rib-drawer').innerText = `${maskNum(dayDrawer)} ج.م`;
         document.getElementById('rib-unpaid').innerText = `${maskNum(allUnpaid)} ج.م`;
@@ -2469,13 +2542,21 @@
                 r.status === 'ready' ? 'status-ready' :
                 r.status === 'returned' ? 'status-returned' : 'status-done';
 
+            const payBadgeHtml = unpaid
+                ? `<span class="tag-unpaid">آجل - لم يتم الدفع</span>
+                   <div class="quick-collect-row">
+                       <button type="button" class="btn-collect-cash" onclick="quickCollectRecord(${r.id}, 'نقدي')">تحصيل كاش ✓</button>
+                       <button type="button" class="btn-collect-wallet" onclick="quickCollectRecord(${r.id}, 'محفظة إلكترونية')">محفظة ✓</button>
+                   </div>`
+                : `<span class="tag-paid" title="اضغط للتبديل السريع بين كاش / محفظة / آجل" onclick="cycleRecordPaymentQuick(${r.id})">تم الدفع (${r.paymentMethod}) ↻</span>`;
+
             const tr = document.createElement('tr');
             if (unpaid) tr.classList.add('unpaid-row');
 
             tr.innerHTML = `
                 <td>
                     <span class="ticket-badge">#${r.ticketNo}</span>
-                    ${unpaid ? `<span class="tag-unpaid">آجل - لم يتم الدفع</span>` : `<span class="tag-paid">تم الدفع</span>`}<br>
+                    ${payBadgeHtml}<br>
                     <button type="button" class="client-link-btn" onclick="openCustomerDetailModal('${(r.clientName || '').replace(/'/g, "\\'")}')">${r.clientName}</button><br>
                     <span style="font-size:12px; color:var(--text-muted);">${r.clientPhone || 'بدون رقم'} • ${r.date}</span>
                 </td>
@@ -2490,7 +2571,7 @@
                 </td>
                 <td style="white-space:nowrap;">
                     <div>السعر: <strong style="color:var(--text-white);">${maskNum(r.price)} ج.م</strong></div>
-                    <div style="font-size:12px; color:var(--text-muted);">صافي: <strong style="color:var(--gold);">${maskNum(net)} ج.م</strong> (${r.paymentMethod})</div>
+                    <div style="font-size:12px; color:var(--text-muted);">صافي: <strong style="color:var(--gold);">${maskNum(net)} ج.م</strong></div>
                 </td>
                 <td>
                     <select class="status-select ${statusClass}" onchange="updateStatus(${r.id}, this.value)">
@@ -2562,6 +2643,9 @@
         const r = records.find(item => item.id === id);
         if (!r) return;
         const unpaid = isUnpaidStatus(r);
+        const normMethod = normalizePaymentMethodLabel(r.paymentMethod, unpaid);
+        const mode = unpaid ? 'credit' : (normMethod === 'محفظة إلكترونية' ? 'wallet' : 'cash');
+
         document.getElementById('editId').value = r.id;
         document.getElementById('editTicketBadge').innerText = `#${r.ticketNo}`;
         document.getElementById('editClientName').value = r.clientName;
@@ -2572,8 +2656,7 @@
         document.getElementById('editServiceType').value = r.serviceType;
         document.getElementById('editPrice').value = r.price || 0;
         document.getElementById('editCost').value = r.cost || 0;
-        document.getElementById('editPaymentStatus').value = unpaid ? 'credit' : 'paid';
-        document.getElementById('editPaymentMethod').value = normalizePaymentMethodLabel(r.paymentMethod, unpaid);
+        setFormPayMode('edit', mode);
         document.getElementById('editStatus').value = r.status;
         document.getElementById('editRefund').value = r.refund || 0;
         document.getElementById('editSecretNote').value = r.secretNote || '';
