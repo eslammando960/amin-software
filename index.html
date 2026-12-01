@@ -20,6 +20,7 @@
             --warning: #f59e0b;
             --danger: #ef4444;
             --whatsapp: #25d366;
+            --info: #38bdf8;
         }
 
         * {
@@ -33,12 +34,12 @@
             background-color: var(--bg-dark);
             color: var(--text-main);
             min-height: 100vh;
-            padding-bottom: 48px;
+            padding-bottom: 56px;
             line-height: 1.5;
         }
 
         header {
-            background: rgba(19, 24, 34, 0.92);
+            background: rgba(19, 24, 34, 0.94);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border);
             padding: 14px 28px;
@@ -242,8 +243,8 @@
         }
 
         .container {
-            max-width: 1380px;
-            margin: 22px auto;
+            max-width: 1400px;
+            margin: 20px auto;
             padding: 0 20px;
         }
 
@@ -295,6 +296,75 @@
 
         .toast-banner.show {
             display: flex;
+        }
+
+        /* لوحة النواقص المالية السريعة */
+        .money-shortage-panel {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(19, 24, 34, 0.96));
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: 14px;
+            padding: 15px 18px;
+            margin-bottom: 16px;
+        }
+
+        .shortage-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .shortage-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #fca5a5;
+        }
+
+        .shortage-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+        }
+
+        .shortage-item {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 11px 13px;
+            font-size: 12px;
+        }
+
+        .shortage-item span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 11px;
+            margin-bottom: 3px;
+        }
+
+        .shortage-item strong {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .shortage-quick-check {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .shortage-quick-check input {
+            width: 170px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 800;
         }
 
         .quick-recognition-grid {
@@ -352,18 +422,19 @@
         }
 
         .deficit-result-box {
-            margin-top: 12px;
-            padding: 12px 14px;
+            margin-top: 10px;
+            padding: 11px 13px;
             border-radius: 10px;
             background: var(--bg-input);
             border: 1px solid var(--border);
             font-size: 12px;
             line-height: 1.7;
+            width: 100%;
         }
 
         .deficit-result-box.has-deficit {
-            background: rgba(239, 68, 68, 0.12);
-            border-color: rgba(239, 68, 68, 0.55);
+            background: rgba(239, 68, 68, 0.14);
+            border-color: rgba(239, 68, 68, 0.6);
             color: #fecaca;
         }
 
@@ -445,7 +516,7 @@
 
         .wallets-strip {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
             gap: 10px;
             margin-bottom: 16px;
         }
@@ -469,12 +540,13 @@
             color: var(--gold);
         }
 
+        /* آلة حاسبة مطورة */
         .calc-screen {
             background: var(--bg-dark);
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 10px 12px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             text-align: left;
             direction: ltr;
         }
@@ -489,12 +561,34 @@
         }
 
         .calc-val {
-            font-size: 21px;
+            font-size: 22px;
             font-weight: 800;
             color: var(--gold);
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+        }
+
+        .calc-tools-row {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .calc-mini-btn {
+            background: var(--bg-input);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 4px 8px;
+            border-radius: 7px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        .calc-mini-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
         }
 
         .calc-grid {
@@ -535,9 +629,33 @@
 
         .calc-actions {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
             margin-top: 8px;
+        }
+
+        .calc-history {
+            margin-top: 8px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 7px 10px;
+            max-height: 85px;
+            overflow-y: auto;
+            font-size: 11px;
+            color: var(--text-muted);
+            direction: ltr;
+            text-align: left;
+        }
+
+        .calc-history div {
+            padding: 2px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+        }
+
+        .calc-history div:last-child {
+            border-bottom: none;
         }
 
         .radar-strip {
@@ -681,7 +799,7 @@
 
         .main-grid {
             display: grid;
-            grid-template-columns: 375px 1fr;
+            grid-template-columns: 385px 1fr;
             gap: 20px;
             align-items: start;
         }
@@ -920,6 +1038,24 @@
             margin-bottom: 4px;
         }
 
+        .brand-pill {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.12);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 6px;
+            padding: 1px 6px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-left: 4px;
+        }
+
+        .brand-pill.unknown-brand {
+            background: rgba(148, 163, 184, 0.14);
+            color: #cbd5e1;
+            border-color: rgba(148, 163, 184, 0.3);
+        }
+
         .serial-badge {
             display: inline-block;
             background: var(--bg-input);
@@ -1091,7 +1227,7 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             width: 100%;
-            max-width: 520px;
+            max-width: 540px;
             padding: 22px;
             max-height: 90vh;
             overflow-y: auto;
@@ -1124,6 +1260,20 @@
             gap: 8px;
             flex-wrap: wrap;
         }
+
+        .backup-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            flex-wrap: wrap;
+        }
     </style>
 </head>
 <body>
@@ -1144,6 +1294,7 @@
         <button type="button" class="btn-wa" onclick="openQuickWaSummaryModal()">ملخص واتساب</button>
         <button type="button" class="btn-gold" onclick="openClosingModal()">تقفيل اليوم</button>
         <button type="button" class="btn-outline" onclick="pullFromCloud(true)">تحديث</button>
+        <button type="button" class="btn-outline" onclick="openRecoveryModal()">استعادة تلقائية</button>
         <button type="button" class="btn-outline" id="privacyBtn" onclick="togglePrivacyMode()">إخفاء</button>
         <button type="button" class="btn-outline active-toggle" id="autoSyncBtn" onclick="toggleAutoSync()">تلقائي</button>
         <button type="button" class="btn-outline active-toggle" id="soundAlertBtn" onclick="toggleSoundAlert()">صوت</button>
@@ -1166,6 +1317,24 @@
     </div>
 
     <div id="operationsView" class="view-panel active">
+        <!-- لوحة النواقص في الفلوس والدرج -->
+        <div class="money-shortage-panel" id="moneyShortagePanel">
+            <div class="shortage-top">
+                <div class="shortage-title">لوحة النواقص والفلوس المستحقة — عشان تبقى عارف إيه اللي ناقصك بالظبط</div>
+                <button type="button" class="btn-danger" onclick="focusUnpaidTab()">عرض الفلوس اللي لسه مادفعتش</button>
+            </div>
+            <div class="shortage-cards" id="shortageCardsGrid"></div>
+            <div class="shortage-quick-check">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span><strong>كاش الدرج الفعلي دلوقتي:</strong></span>
+                    <input type="number" id="quickDrawerActualInput" oninput="syncDeficitInputs(this.value)" placeholder="اكتب الفلوس اللي في إيدك">
+                </div>
+                <div class="deficit-result-box balanced" id="quickDeficitBox" style="margin-top:0;">
+                    اكتب المبلغ الفعلي اللي في الدرج أو في إيدك عشان نحسب لو في نقص أو زيادة.
+                </div>
+            </div>
+        </div>
+
         <div class="profit-plan-card" id="quickProfitPlan">
             <div class="profit-plan-top">
                 <div class="profit-plan-title">خطة الربح السريع وتزويد الدخل</div>
@@ -1290,15 +1459,33 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="row-2">
-                            <div class="form-group express-optional">
+                        <div class="row-2 express-optional">
+                            <div class="form-group">
                                 <label>رقم الهاتف / واتساب</label>
                                 <input type="text" id="clientPhone" oninput="checkSmartAlerts(); markFormDirty()" placeholder="01xxxxxxxxx">
                             </div>
                             <div class="form-group">
-                                <label>نوع الجهاز / الموديل *</label>
-                                <input type="text" id="deviceModel" required oninput="checkSmartAlerts(); markFormDirty()" placeholder="مثال: Samsung A13">
+                                <label>براند الموبايل</label>
+                                <select id="deviceBrand" onchange="onBrandSelectChange(); checkSmartAlerts(); markFormDirty()">
+                                    <option value="غير معروف">غير معروف</option>
+                                    <option value="Samsung">Samsung</option>
+                                    <option value="iPhone">iPhone / Apple</option>
+                                    <option value="Redmi / Xiaomi">Redmi / Xiaomi</option>
+                                    <option value="Realme">Realme</option>
+                                    <option value="Oppo">Oppo</option>
+                                    <option value="Vivo">Vivo</option>
+                                    <option value="Infinix">Infinix</option>
+                                    <option value="Tecno">Tecno</option>
+                                    <option value="Huawei">Huawei</option>
+                                    <option value="Honor">Honor</option>
+                                    <option value="Nokia">Nokia</option>
+                                    <option value="Motorola">Motorola</option>
+                                </select>
                             </div>
+                        </div>
+                        <div class="form-group">
+                            <label>نوع الجهاز / الموديل *</label>
+                            <input type="text" id="deviceModel" required oninput="checkSmartAlerts(); markFormDirty()" placeholder="مثال: A13 أو غير معروف / شكل الجهاز">
                         </div>
                         <div class="form-group express-optional">
                             <label>الرقم التسلسلي / IMEI (اختياري)</label>
@@ -1345,11 +1532,20 @@
                     </form>
                 </div>
 
+                <!-- آلة حاسبة مطورة -->
                 <div class="panel">
-                    <div class="panel-title">آلة حاسبة سريعة</div>
+                    <div class="panel-title">
+                        <span>آلة حاسبة سريعة</span>
+                        <button type="button" class="btn-outline" style="padding: 3px 8px; font-size: 10.5px;" onclick="calcClearHistory()">مسح السجل</button>
+                    </div>
                     <div class="calc-screen">
                         <div class="calc-expr" id="calcExpr">0</div>
                         <div class="calc-val" id="calcDisplay">0</div>
+                    </div>
+                    <div class="calc-tools-row">
+                        <button type="button" class="calc-mini-btn" onclick="calcFromDayDrawer()">رصيد الدرج</button>
+                        <button type="button" class="calc-mini-btn" onclick="calcFromDayProfit()">صافي اليوم</button>
+                        <button type="button" class="calc-mini-btn" onclick="calcFromDayUnpaid()">الآجل / غير مدفوع</button>
                     </div>
                     <div class="calc-grid">
                         <button type="button" class="calc-btn op" onclick="calcClear()">C</button>
@@ -1380,9 +1576,11 @@
                         <button type="button" class="calc-btn eq" style="width: 100%; padding: 9px;" onclick="calcEvaluate()">=</button>
                     </div>
                     <div class="calc-actions">
-                        <button type="button" class="btn-outline" style="justify-content: center;" onclick="calcCopyResult()">نسخ الناتج</button>
-                        <button type="button" class="btn-edit" style="justify-content: center;" onclick="calcApplyToPrice()">وضعه في السعر</button>
+                        <button type="button" class="btn-outline" style="justify-content: center; padding: 6px;" onclick="calcCopyResult()">نسخ</button>
+                        <button type="button" class="btn-edit" style="justify-content: center; padding: 6px;" onclick="calcApplyToPrice()">للسعر</button>
+                        <button type="button" class="btn-outline" style="justify-content: center; padding: 6px;" onclick="calcApplyToCost()">للتكلفة</button>
                     </div>
+                    <div class="calc-history" id="calcHistoryList">لا توجد عمليات سابقة</div>
                 </div>
             </div>
 
@@ -1418,7 +1616,7 @@
 
                 <div class="toolbar">
                     <div class="search-box">
-                        <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="ابحث بالكود (#101)، السيريال / IMEI، الاسم، المحل، المكان الخارجي، الموديل، أو الهاتف...">
+                        <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="ابحث بالكود (#101)، البراند أو الموديل أو غير معروف، السيريال، الاسم، المحل، أو الهاتف...">
                     </div>
                     <div class="filter-tabs">
                         <button type="button" class="tab-btn active" onclick="setScope('day', this)">أجهزة اليوم</button>
@@ -1480,7 +1678,7 @@
                         <thead>
                             <tr>
                                 <th>الكود والعميل</th>
-                                <th>الجهاز والسيريال</th>
+                                <th>البراند والجهاز</th>
                                 <th>الخدمة والملاحظات</th>
                                 <th>المدة واليوم</th>
                                 <th>الحساب والمحفظة</th>
@@ -1595,7 +1793,7 @@
                     <div class="panel-title">كاشف العجز ومصدر العجز</div>
                     <div class="form-group">
                         <label>الكاش الفعلي الموجود في يدك / الدرج (ج.م)</label>
-                        <input type="number" id="actualCashForDeficit" oninput="renderDeficitAnalysis()" placeholder="أدخل المبلغ الفعلي لحساب العجز">
+                        <input type="number" id="actualCashForDeficit" oninput="syncDeficitInputs(this.value)" placeholder="أدخل المبلغ الفعلي لحساب العجز">
                     </div>
                     <div class="form-group">
                         <label>ملاحظة / سبب عجز معروف (اختياري)</label>
@@ -1614,6 +1812,24 @@
                 </div>
                 <div id="expensesList"></div>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة استعادة النسخ التلقائية -->
+<div class="modal-backdrop" id="recoveryModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>النسخ الاحتياطية التلقائية (حماية من المسح)</h3>
+            <button type="button" class="btn-outline" style="padding: 4px 10px;" onclick="closeRecoveryModal()">✕</button>
+        </div>
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+            النظام يحفظ تلقائياً آخر نسخ من سجلاتك ومصاريفك وأدواتك قبل أي تعديل أو مزامنة. يمكنك استعادة أي نسخة في أي وقت.
+        </p>
+        <div id="autoBackupsList"></div>
+        <div class="modal-footer">
+            <button type="button" class="btn-outline" onclick="createManualSnapshot()">حفظ لقطة الآن</button>
+            <button type="button" class="btn-gold" onclick="closeRecoveryModal()">إغلاق</button>
         </div>
     </div>
 </div>
@@ -1706,9 +1922,27 @@
                     <input type="text" id="editClientPhone">
                 </div>
                 <div class="form-group">
-                    <label>نوع الجهاز / الموديل *</label>
-                    <input type="text" id="editDeviceModel" required>
+                    <label>براند الموبايل</label>
+                    <select id="editDeviceBrand">
+                        <option value="غير معروف">غير معروف</option>
+                        <option value="Samsung">Samsung</option>
+                        <option value="iPhone">iPhone / Apple</option>
+                        <option value="Redmi / Xiaomi">Redmi / Xiaomi</option>
+                        <option value="Realme">Realme</option>
+                        <option value="Oppo">Oppo</option>
+                        <option value="Vivo">Vivo</option>
+                        <option value="Infinix">Infinix</option>
+                        <option value="Tecno">Tecno</option>
+                        <option value="Huawei">Huawei</option>
+                        <option value="Honor">Honor</option>
+                        <option value="Nokia">Nokia</option>
+                        <option value="Motorola">Motorola</option>
+                    </select>
                 </div>
+            </div>
+            <div class="form-group">
+                <label>نوع الجهاز / الموديل *</label>
+                <input type="text" id="editDeviceModel" required>
             </div>
             <div class="form-group">
                 <label>الرقم التسلسلي / IMEI</label>
@@ -1796,6 +2030,7 @@
     const STATE_ROW_ID = 'main_shop_state';
     const AUTO_SYNC_INTERVAL_MS = 60000;
     const WARRANTY_DAYS = 7;
+    const MAX_AUTO_BACKUPS = 8;
 
     let activeWaPhone = '';
     let lastUpdatedAt = 0;
@@ -1805,6 +2040,7 @@
     let expressMode = localStorage.getItem('amin_express_mode') === 'true';
     let dailyProfitTarget = Math.max(0, parseFloat(localStorage.getItem('amin_daily_profit_target') || '500') || 500);
     let deficitNotesByDay = JSON.parse(localStorage.getItem('amin_deficit_notes') || '{}');
+    let deletedIdsMap = JSON.parse(localStorage.getItem('amin_deleted_ids') || '{}');
     let autoSyncTimer = null;
     let toastTimer = null;
     let hasUnsavedFormChanges = false;
@@ -1821,6 +2057,36 @@
             return 'نقدي';
         }
         return val;
+    }
+
+    function detectBrandFromModel(modelStr, brandStr) {
+        if (brandStr && brandStr.trim()) return brandStr.trim();
+        const m = String(modelStr || '').toLowerCase();
+        if (!m || m.includes('غير معروف') || m.includes('unknown')) return 'غير معروف';
+        if (m.includes('iphone') || m.includes('ipad') || m.includes('apple')) return 'iPhone';
+        if (m.includes('samsung') || m.includes('galaxy') || /\ba[0-9]{2}\b/.test(m) || /\bs[0-9]{2}\b/.test(m)) return 'Samsung';
+        if (m.includes('redmi') || m.includes('xiaomi') || m.includes('poco')) return 'Redmi / Xiaomi';
+        if (m.includes('realme')) return 'Realme';
+        if (m.includes('oppo')) return 'Oppo';
+        if (m.includes('vivo')) return 'Vivo';
+        if (m.includes('infinix')) return 'Infinix';
+        if (m.includes('tecno')) return 'Tecno';
+        if (m.includes('huawei')) return 'Huawei';
+        if (m.includes('honor')) return 'Honor';
+        if (m.includes('nokia')) return 'Nokia';
+        if (m.includes('motorola') || m.includes('moto')) return 'Motorola';
+        return 'غير معروف';
+    }
+
+    function onBrandSelectChange() {
+        const brandSel = document.getElementById('deviceBrand');
+        const modelInput = document.getElementById('deviceModel');
+        if (!brandSel || !modelInput) return;
+        if (brandSel.value === 'غير معروف' && !modelInput.value.trim()) {
+            modelInput.placeholder = 'اكتب أي وصف أو اتركه غير معروف (مثال: جهاز شاشة 6.5)';
+        } else if (brandSel.value !== 'غير معروف' && !modelInput.value.trim()) {
+            modelInput.placeholder = `مثال: ${brandSel.value} ...`;
+        }
     }
 
     function getPaymentStatusTextForMessage(r) {
@@ -1883,6 +2149,8 @@
         switchMainView('operationsView', document.querySelector('.view-btn'));
         const unpaidBtn = document.getElementById('unpaidTabBtn');
         setScope('unpaid', unpaidBtn);
+        const tbl = document.querySelector('.table-wrapper');
+        if (tbl) tbl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function toggleExternalPlaceInput() {
@@ -1926,8 +2194,34 @@
         document.getElementById('editReturnReasonGroup').style.display = st === 'returned' ? 'block' : 'none';
     }
 
+    /* ==================== آلة حاسبة مطورة ==================== */
     let calcExpression = '';
     let calcResultValue = '0';
+    let calcHistory = JSON.parse(localStorage.getItem('amin_calc_history') || '[]');
+
+    function renderCalcHistory() {
+        const el = document.getElementById('calcHistoryList');
+        if (!el) return;
+        if (!calcHistory.length) {
+            el.innerHTML = 'لا توجد عمليات سابقة';
+            return;
+        }
+        el.innerHTML = calcHistory.slice(0, 8).map(item =>
+            `<div onclick="calcLoadHistoryValue('${String(item.res).replace(/'/g, '')}')">${item.expr} = <strong>${item.res}</strong></div>`
+        ).join('');
+    }
+
+    function calcLoadHistoryValue(val) {
+        calcExpression = String(val);
+        calcResultValue = String(val);
+        syncCalcUI();
+    }
+
+    function calcClearHistory() {
+        calcHistory = [];
+        localStorage.removeItem('amin_calc_history');
+        renderCalcHistory();
+    }
 
     function syncCalcUI() {
         const exprEl = document.getElementById('calcExpr');
@@ -1948,9 +2242,28 @@
     }
 
     function calcAppend(token) {
+        if (calcExpression.includes('=')) {
+            if (['+', '-', '*', '/', '%'].includes(token)) {
+                calcExpression = `${calcResultValue}${token}`;
+            } else {
+                calcExpression = '';
+            }
+        }
         if (token === '%') {
             if (!calcExpression) return;
-            calcExpression = `(${calcExpression})/100`;
+            const match = calcExpression.match(/^(.*?)([+-/*])(\d+(?:\.\d+)?)$/);
+            if (match) {
+                const basePart = match[1];
+                const op = match[2];
+                const pctVal = parseFloat(match[3]);
+                if (op === '+' || op === '-') {
+                    calcExpression = `${basePart}${op}(${basePart}*${pctVal}/100)`;
+                } else {
+                    calcExpression = `${basePart}${op}(${pctVal}/100)`;
+                }
+            } else {
+                calcExpression = `(${calcExpression})/100`;
+            }
             calcEvaluate();
             return;
         }
@@ -1959,25 +2272,50 @@
     }
 
     function calcEvaluate() {
-        const expr = calcExpression.trim();
-        if (!expr) return;
-        if (!/^[0-9+\-*/().%\s]+$/.test(expr)) {
+        let rawExpr = calcExpression.includes('=') ? calcExpression.split('=')[1].trim() : calcExpression.trim();
+        if (!rawExpr) return;
+        if (!/^[0-9+\-*/().%\s]+$/.test(rawExpr)) {
             calcResultValue = 'خطأ';
             syncCalcUI();
             return;
         }
         try {
-            const val = Function(`"use strict"; return (${expr});`)();
+            const val = Function(`"use strict"; return (${rawExpr});`)();
             if (typeof val === 'number' && Number.isFinite(val)) {
                 const rounded = Math.round((val + Number.EPSILON) * 100) / 100;
                 calcResultValue = String(rounded);
-                calcExpression = `${expr} = ${rounded}`;
+                calcExpression = `${rawExpr} = ${rounded}`;
+                calcHistory.unshift({ expr: rawExpr, res: rounded });
+                calcHistory = calcHistory.slice(0, 20);
+                localStorage.setItem('amin_calc_history', JSON.stringify(calcHistory));
+                renderCalcHistory();
             } else {
                 calcResultValue = '0';
             }
         } catch (err) {
             calcResultValue = 'خطأ';
         }
+        syncCalcUI();
+    }
+
+    function calcFromDayDrawer() {
+        const v = calcDayDrawerCash(selectedDateISO);
+        calcExpression = String(v);
+        calcResultValue = String(v);
+        syncCalcUI();
+    }
+
+    function calcFromDayProfit() {
+        const v = calcDayRealProfit(selectedDateISO);
+        calcExpression = String(v);
+        calcResultValue = String(v);
+        syncCalcUI();
+    }
+
+    function calcFromDayUnpaid() {
+        const v = calcDayCreditTotal(selectedDateISO);
+        calcExpression = String(v);
+        calcResultValue = String(v);
         syncCalcUI();
     }
 
@@ -1998,6 +2336,97 @@
             markFormDirty();
             showSaveToast(`تم وضع القيمة (${Math.max(0, num)} ج.م) في خانة السعر`);
         }
+    }
+
+    function calcApplyToCost() {
+        const num = parseFloat(calcResultValue);
+        const costInput = document.getElementById('cost');
+        if (!Number.isNaN(num) && Number.isFinite(num) && costInput) {
+            costInput.value = Math.max(0, num);
+            markFormDirty();
+            showSaveToast(`تم وضع القيمة (${Math.max(0, num)} ج.م) في خانة التكلفة`);
+        }
+    }
+
+    document.addEventListener('keydown', function (e) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (/^[0-9+\-*/().]$/.test(e.key)) {
+            calcAppend(e.key);
+        } else if (e.key === '%') {
+            calcAppend('%');
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            calcEvaluate();
+        } else if (e.key === 'Backspace') {
+            calcBackspace();
+        } else if (e.key === 'Escape') {
+            calcClear();
+        }
+    });
+
+    /* ==================== لوحة النواقص المالية ==================== */
+    function renderMoneyShortagePanel() {
+        const grid = document.getElementById('shortageCardsGrid');
+        if (!grid) return;
+
+        const allUnpaidRecords = records.filter(r => isUnpaidStatus(r));
+        const allUnpaidAmount = allUnpaidRecords.reduce(
+            (s, r) => s + Math.max(0, (parseFloat(r.price) || 0) - (parseFloat(r.refund) || 0)),
+            0
+        );
+        const dayUnpaidAmount = calcDayCreditTotal(selectedDateISO);
+        const dayRefundAmount = records
+            .filter(r => r.dayKey === selectedDateISO)
+            .reduce((s, r) => s + (parseFloat(r.refund) || 0), 0);
+        const dayWorkersExp = getDayExpensesTotal(selectedDateISO);
+        const expectedDrawer = calcDayDrawerCash(selectedDateISO);
+
+        const actualInputVal = (document.getElementById('quickDrawerActualInput')?.value ?? '').trim();
+        let drawerShortageText = 'لم يُدخل بعد';
+        let drawerShortageColor = 'var(--text-muted)';
+        if (actualInputVal !== '') {
+            const actualNum = parseFloat(actualInputVal) || 0;
+            const diff = actualNum - expectedDrawer;
+            if (diff < 0) {
+                drawerShortageText = `نقص ${maskNum(Math.abs(diff))} ج.م`;
+                drawerShortageColor = 'var(--danger)';
+            } else if (diff > 0) {
+                drawerShortageText = `زيادة +${maskNum(diff)} ج.م`;
+                drawerShortageColor = 'var(--success)';
+            } else {
+                drawerShortageText = 'مطابق (0 ج.م)';
+                drawerShortageColor = 'var(--success)';
+            }
+        }
+
+        grid.innerHTML = `
+            <div class="shortage-item">
+                <span>فلوس لم يتم دفعها (إجمالي كل الأيام)</span>
+                <strong style="color: var(--danger);">${maskNum(allUnpaidAmount)} ج.م (${allUnpaidRecords.length} جهاز)</strong>
+            </div>
+            <div class="shortage-item">
+                <span>فلوس لم يتم دفعها (اليوم المختار)</span>
+                <strong style="color: var(--warning);">${maskNum(dayUnpaidAmount)} ج.م</strong>
+            </div>
+            <div class="shortage-item">
+                <span>مرتجع اليوم + مصاريف العمال</span>
+                <strong style="color: #fda4af;">${maskNum(dayRefund + dayWorkersExp)} ج.م</strong>
+            </div>
+            <div class="shortage-item">
+                <span>حالة نقص/زيادة الدرج الآن</span>
+                <strong style="color: ${drawerShortageColor};">${drawerShortageText}</strong>
+            </div>
+        `;
+    }
+
+    function syncDeficitInputs(val) {
+        const quickEl = document.getElementById('quickDrawerActualInput');
+        const expEl = document.getElementById('actualCashForDeficit');
+        if (quickEl && quickEl.value !== val) quickEl.value = val;
+        if (expEl && expEl.value !== val) expEl.value = val;
+        renderDeficitAnalysis();
+        renderMoneyShortagePanel();
     }
 
     function updateDailyProfitTarget(val) {
@@ -2252,6 +2681,7 @@
 
         const serialVal = (document.getElementById('serialNumber')?.value || '').trim().toLowerCase();
         const phoneVal = (document.getElementById('clientPhone')?.value || '').replace(/\D/g, '');
+        const brandVal = (document.getElementById('deviceBrand')?.value || '').trim();
         const modelVal = (document.getElementById('deviceModel')?.value || '').trim().toLowerCase();
         const serviceVal = (document.getElementById('serviceType')?.value || '').trim().toLowerCase();
         const condEl = document.querySelector('input[name="condition"]:checked');
@@ -2287,11 +2717,15 @@
         if (condVal === 'فاصل باور') {
             riskMessages.push('تنبيه مرتجع/عطل: الجهاز "فاصل باور" — يُنصح بتوضيح شرط الفحص بدون ضمان التشغيل.');
         }
-        if (modelVal && modelVal.length >= 2) {
-            const sameModel = records.filter(r => (r.deviceModel || '').toLowerCase().includes(modelVal));
+        const searchModelKey = modelVal || (brandVal && brandVal !== 'غير معروف' ? brandVal.toLowerCase() : '');
+        if (searchModelKey && searchModelKey.length >= 2) {
+            const sameModel = records.filter(r =>
+                (r.deviceModel || '').toLowerCase().includes(searchModelKey) ||
+                (r.deviceBrand || '').toLowerCase().includes(searchModelKey)
+            );
             const modelReturns = sameModel.filter(r => getRecordAgeInfo(r).isReturnedItem);
             if (modelReturns.length > 0) {
-                riskMessages.push(`تنبيه مخاطر الموديل (${modelVal}): سُجل ${modelReturns.length} مرتجع سابق من أصل ${sameModel.length} عملية.`);
+                riskMessages.push(`تنبيه مخاطر الجهاز (${searchModelKey}): سُجل ${modelReturns.length} مرتجع سابق من أصل ${sameModel.length} عملية.`);
             }
         }
         if (serviceVal && serviceVal.length >= 3) {
@@ -2550,12 +2984,16 @@
             const payStatus = r.paymentStatus || 'paid';
             const unpaid = payStatus === 'credit' || payStatus === 'unpaid' || r.paymentMethod === 'لم يتم الدفع';
             const payMethod = normalizePaymentMethodLabel(r.paymentMethod, unpaid);
+            const modelVal = r.deviceModel || '';
+            const brandVal = detectBrandFromModel(modelVal, r.deviceBrand);
             return {
                 ...r,
                 ticketNo: ticketNo,
                 dayKey: dayKey,
                 createdAt: createdAt,
                 updatedAt: r.updatedAt || createdAt,
+                deviceBrand: brandVal,
+                deviceModel: modelVal || 'غير معروف',
                 serialNumber: r.serialNumber || '',
                 clientType: r.clientType || 'cash',
                 workLocation: r.workLocation || 'shop',
@@ -2585,10 +3023,18 @@
     function mergeItemsById(localArr, cloudArr) {
         const map = new Map();
         (cloudArr || []).forEach(item => {
-            if (item && item.id != null) map.set(item.id, item);
+            if (!item || item.id == null) return;
+            const delInfo = deletedIdsMap[item.id];
+            if (delInfo && delInfo.deletedAt >= (item.updatedAt || item.id || 0)) return;
+            map.set(item.id, item);
         });
         (localArr || []).forEach(item => {
             if (!item || item.id == null) return;
+            const delInfo = deletedIdsMap[item.id];
+            if (delInfo && delInfo.deletedAt >= (item.updatedAt || item.id || 0)) {
+                map.delete(item.id);
+                return;
+            }
             const existing = map.get(item.id);
             if (!existing || (item.updatedAt || item.id) >= (existing.updatedAt || existing.id)) {
                 map.set(item.id, item);
@@ -2603,7 +3049,79 @@
     toolsList = initialNormalized.toolsList;
     nextTicketNo = initialNormalized.nextTicketNo;
 
-    function writeLocalOnly() {
+    function recordSnapshot(label = 'تلقائي') {
+        try {
+            const list = JSON.parse(localStorage.getItem('amin_auto_backups') || '[]');
+            const snap = {
+                id: Date.now(),
+                label: label,
+                savedAtText: new Date().toLocaleString('ar-EG'),
+                countRecords: records.length,
+                countExpenses: expenses.length,
+                records: records,
+                expenses: expenses,
+                toolsList: toolsList,
+                nextTicketNo: nextTicketNo
+            };
+            const updated = [snap, ...list].slice(0, MAX_AUTO_BACKUPS);
+            localStorage.setItem('amin_auto_backups', JSON.stringify(updated));
+        } catch (e) {}
+    }
+
+    function createManualSnapshot() {
+        recordSnapshot('لقطة يدوية');
+        renderRecoveryModalList();
+        showSaveToast('تم حفظ لقطة احتياطية جديدة بنجاح.');
+    }
+
+    function openRecoveryModal() {
+        renderRecoveryModalList();
+        document.getElementById('recoveryModal').classList.add('show');
+    }
+
+    function closeRecoveryModal() {
+        document.getElementById('recoveryModal').classList.remove('show');
+    }
+
+    function renderRecoveryModalList() {
+        const box = document.getElementById('autoBackupsList');
+        if (!box) return;
+        const list = JSON.parse(localStorage.getItem('amin_auto_backups') || '[]');
+        if (!list.length) {
+            box.innerHTML = `<p style="font-size:12px; color:var(--text-muted);">لا توجد نسخ تلقائية محفوظة بعد.</p>`;
+            return;
+        }
+        box.innerHTML = list.map((b, idx) => `
+            <div class="backup-row">
+                <div>
+                    <strong>${b.label} #${idx + 1}</strong> — <span style="color:var(--gold);">${b.savedAtText}</span><br>
+                    <small style="color:var(--text-muted);">أجهزة: ${b.countRecords} • مصاريف عمال: ${b.countExpenses}</small>
+                </div>
+                <button type="button" class="btn-gold" onclick="restoreAutoBackup(${b.id})">استعادة هذه النسخة</button>
+            </div>
+        `).join('');
+    }
+
+    function restoreAutoBackup(snapId) {
+        const list = JSON.parse(localStorage.getItem('amin_auto_backups') || '[]');
+        const snap = list.find(item => item.id === snapId);
+        if (!snap) return;
+        if (!confirm(`استعادة النسخة بتاريخ ${snap.savedAtText}؟`)) return;
+        const norm = normalizeState(snap.records || [], snap.expenses || [], snap.nextTicketNo || 101, snap.toolsList || []);
+        records = norm.records;
+        expenses = norm.expenses;
+        toolsList = norm.toolsList;
+        nextTicketNo = norm.nextTicketNo;
+        deletedIdsMap = {};
+        localStorage.setItem('amin_deleted_ids', JSON.stringify(deletedIdsMap));
+        writeLocalOnly(false);
+        refreshUI();
+        pushToCloud();
+        closeRecoveryModal();
+        showSaveToast(`تم استعادة النسخة بتاريخ ${snap.savedAtText} ومزامنتها.`);
+    }
+
+    function writeLocalOnly(shouldSnapshot = true) {
         const payloadStr = JSON.stringify(records);
         localStorage.setItem('amin_software_db', payloadStr);
         if (records.length > 0) {
@@ -2618,6 +3136,10 @@
         localStorage.setItem('amin_software_expenses', JSON.stringify(expenses));
         localStorage.setItem('amin_tools_db', JSON.stringify(toolsList));
         localStorage.setItem('amin_next_ticket', String(nextTicketNo));
+        localStorage.setItem('amin_deleted_ids', JSON.stringify(deletedIdsMap));
+        if (shouldSnapshot) {
+            recordSnapshot('حفظ تلقائي');
+        }
     }
 
     async function pushToCloud() {
@@ -2640,6 +3162,7 @@
                         records: records,
                         expenses: expenses,
                         toolsList: toolsList,
+                        deletedIds: deletedIdsMap,
                         nextTicketNo: nextTicketNo,
                         clientUpdatedAt: lastUpdatedAt
                     },
@@ -2679,6 +3202,17 @@
             if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
                 const cloudPayload = rows[0].payload;
                 const cloudStamp = cloudPayload.clientUpdatedAt || new Date(rows[0].updated_at || 0).getTime() || 0;
+
+                if (cloudPayload.deletedIds && typeof cloudPayload.deletedIds === 'object') {
+                    Object.keys(cloudPayload.deletedIds).forEach(k => {
+                        const prev = deletedIdsMap[k]?.deletedAt || 0;
+                        const next = cloudPayload.deletedIds[k]?.deletedAt || 0;
+                        if (next > prev) {
+                            deletedIdsMap[k] = cloudPayload.deletedIds[k];
+                        }
+                    });
+                }
+
                 const mergedRecs = mergeItemsById(records, cloudPayload.records || []);
                 const mergedExps = mergeItemsById(expenses, cloudPayload.expenses || []);
                 const mergedTools = mergeItemsById(toolsList, cloudPayload.toolsList || []);
@@ -2690,7 +3224,7 @@
                 toolsList = normalized.toolsList;
                 nextTicketNo = normalized.nextTicketNo;
                 lastUpdatedAt = Math.max(lastUpdatedAt, cloudStamp);
-                writeLocalOnly();
+                writeLocalOnly(true);
                 refreshUI();
 
                 if (!silent) {
@@ -2699,7 +3233,7 @@
                     setSyncStatus('online', 'متزامن مع السحابة');
                 }
                 if (showAlertOnSuccess) {
-                    alert('تم تحديث ودمج البيانات مع السحابة بنجاح.');
+                    alert('تم تحديث ودمج البيانات مع السحابة بنجاح دون فقدان أي سجلات.');
                 }
             } else {
                 await pushToCloud();
@@ -2714,13 +3248,13 @@
                 setSyncStatus('offline', 'محفوظ محلياً');
             }
             if (showAlertOnSuccess) {
-                alert('تعذر الاتصال بالسحابة حالياً، البيانات المحلية متاحة.');
+                alert('تعذر الاتصال بالسحابة حالياً، البيانات المحلية والنسخ التلقائية متاحة.');
             }
         }
     }
 
     function saveToStorage() {
-        writeLocalOnly();
+        writeLocalOnly(true);
         refreshUI();
         pushToCloud();
     }
@@ -2784,6 +3318,7 @@
     function refreshUI() {
         updateNetworkStatusUI();
         updateOverdueTabBadge();
+        renderMoneyShortagePanel();
         renderQuickProfitPlan();
         renderQuickRecognitionBar();
         renderUnpaidWarningBanner();
@@ -2821,6 +3356,10 @@
         const unpaid = payMethod === 'لم يتم الدفع' || document.getElementById('paymentStatus').value === 'credit';
         const cleanMethod = normalizePaymentMethodLabel(payMethod, unpaid);
 
+        const brandVal = document.getElementById('deviceBrand').value || 'غير معروف';
+        const rawModel = document.getElementById('deviceModel').value.trim();
+        const finalModel = rawModel || 'غير معروف';
+
         const newRecord = {
             id: nowMs,
             createdAt: createdAt,
@@ -2834,7 +3373,8 @@
             paymentStatus: unpaid ? 'credit' : 'paid',
             paymentMethod: cleanMethod,
             clientPhone: document.getElementById('clientPhone').value.trim(),
-            deviceModel: document.getElementById('deviceModel').value.trim(),
+            deviceBrand: brandVal,
+            deviceModel: finalModel,
             serialNumber: document.getElementById('serialNumber').value.trim(),
             condition: condition,
             serviceType: finalService,
@@ -2852,8 +3392,9 @@
         saveToStorage();
         const ageInfo = getRecordAgeInfo(newRecord);
         const serialPart = newRecord.serialNumber ? ` | سيريال: ${newRecord.serialNumber}` : '';
-        showSaveToast(`تم حفظ الجهاز #${newRecord.ticketNo} (${newRecord.deviceModel}${serialPart}) — ${ageInfo.label} (${newRecord.date})`);
+        showSaveToast(`تم حفظ الجهاز #${newRecord.ticketNo} [${newRecord.deviceBrand} - ${newRecord.deviceModel}]${serialPart} — ${ageInfo.label} (${newRecord.date})`);
         document.getElementById('deviceForm').reset();
+        document.getElementById('deviceBrand').value = 'غير معروف';
         toggleExternalPlaceInput();
         applyExpressModeUI();
     }
@@ -2882,6 +3423,7 @@
 
     function deleteExpense(id) {
         if (!confirm('هل أنت متأكد من حذف هذا المصروف؟')) return;
+        deletedIdsMap[id] = { deletedAt: Date.now() };
         expenses = expenses.filter(item => item.id !== id);
         saveToStorage();
     }
@@ -2896,6 +3438,7 @@
         const noteInput = document.getElementById('deficitNoteInput');
         const cashInput = document.getElementById('actualCashForDeficit');
         const box = document.getElementById('deficitResultBox');
+        const quickBox = document.getElementById('quickDeficitBox');
         if (!box) return;
 
         const savedNote = deficitNotesByDay[selectedDateISO] || '';
@@ -2917,6 +3460,11 @@
                 `الكاش المفروض في الدرج اليوم: <strong>${maskNum(expectedCash)} ج.م</strong> • ` +
                 `مصاريف العمال اليوم: <strong>${maskNum(dayExpenses)} ج.م</strong>` +
                 (savedNote ? `<br>ملاحظة العجز: <strong>${savedNote}</strong>` : '');
+            if (quickBox) {
+                quickBox.className = 'deficit-result-box balanced';
+                quickBox.style.marginTop = '0';
+                quickBox.innerHTML = `المفروض في الدرج اليوم: <strong>${maskNum(expectedCash)} ج.م</strong> — اكتب الكاش الفعلي لمعرفة النقص أو الزيادة.`;
+            }
             return;
         }
 
@@ -2936,16 +3484,34 @@
             box.innerHTML =
                 `يوجد عجز بقيمة: <strong>${maskNum(deficitAmt)} ج.م</strong> (الفعلي: ${maskNum(actualCash)} ج.م مقابل المفروض: ${maskNum(expectedCash)} ج.م)<br>` +
                 `<strong>مصدر العجز المحتمل:</strong> ${sources.join(' • ')}`;
+
+            if (quickBox) {
+                quickBox.className = 'deficit-result-box has-deficit';
+                quickBox.style.marginTop = '0';
+                quickBox.innerHTML = `نقص في الدرج: <strong>${maskNum(deficitAmt)} ج.م</strong> (فعلي ${maskNum(actualCash)} / مفروض ${maskNum(expectedCash)})`;
+            }
         } else if (diff > 0) {
             box.className = 'deficit-result-box balanced';
             box.innerHTML =
                 `زيادة في الدرج بقيمة: <strong>${maskNum(diff)} ج.م</strong> (الفعلي: ${maskNum(actualCash)} ج.م مقابل المفروض: ${maskNum(expectedCash)} ج.م)` +
                 (savedNote ? `<br>ملاحظة: <strong>${savedNote}</strong>` : '');
+
+            if (quickBox) {
+                quickBox.className = 'deficit-result-box balanced';
+                quickBox.style.marginTop = '0';
+                quickBox.innerHTML = `زيادة في الدرج: <strong>+${maskNum(diff)} ج.م</strong> (فعلي ${maskNum(actualCash)} / مفروض ${maskNum(expectedCash)})`;
+            }
         } else {
             box.className = 'deficit-result-box balanced';
             box.innerHTML =
                 `لا يوجد عجز — الدرج مطابق (${maskNum(actualCash)} ج.م)` +
                 (savedNote ? `<br>ملاحظة: <strong>${savedNote}</strong>` : '');
+
+            if (quickBox) {
+                quickBox.className = 'deficit-result-box balanced';
+                quickBox.style.marginTop = '0';
+                quickBox.innerHTML = `الدرج مطابق تماماً: <strong>${maskNum(actualCash)} ج.م</strong> (لا يوجد نقص)`;
+            }
         }
     }
 
@@ -3011,6 +3577,7 @@
 
     function deleteToolItem(id) {
         if (!confirm('حذف هذه الأداة من القائمة؟')) return;
+        deletedIdsMap[id] = { deletedAt: Date.now() };
         toolsList = toolsList.filter(item => item.id !== id);
         saveToStorage();
     }
@@ -3090,7 +3657,8 @@
     }
 
     function deleteRecord(id) {
-        if (confirm('هل أنت متأكد من حذف هذا السجل؟')) {
+        if (confirm('هل أنت متأكد من حذف هذا السجل؟ (تم حفظ نسخة تلقائية قبل الحذف)')) {
+            deletedIdsMap[id] = { deletedAt: Date.now() };
             records = records.filter(r => r.id !== id);
             saveToStorage();
         }
@@ -3348,9 +3916,11 @@
                 matchesScope = r.status === 'returned' || (parseFloat(r.refund) || 0) > 0;
             }
 
+            const brandName = detectBrandFromModel(r.deviceModel, r.deviceBrand);
             const matchesQuery =
                 String(r.ticketNo).includes(query) ||
                 r.clientName.toLowerCase().includes(query) ||
+                brandName.toLowerCase().includes(query) ||
                 r.deviceModel.toLowerCase().includes(query) ||
                 (r.serialNumber || '').toLowerCase().includes(query) ||
                 (r.externalPlace || '').toLowerCase().includes(query) ||
@@ -3372,6 +3942,8 @@
             const methodLabel = normalizePaymentMethodLabel(r.paymentMethod, unpaid);
             const missReasons = getMissingReasons(r);
             const hasPhone = Boolean(normalizeEgyptPhone(r.clientPhone));
+            const brandLabel = detectBrandFromModel(r.deviceModel, r.deviceBrand);
+            const isUnknownBrand = brandLabel === 'غير معروف';
             const statusClass =
                 r.status === 'working' ? 'status-working' :
                 r.status === 'ready' ? 'status-ready' :
@@ -3408,6 +3980,7 @@
                     ${missingBadge}
                 </td>
                 <td>
+                    <span class="brand-pill ${isUnknownBrand ? 'unknown-brand' : ''}">${brandLabel}</span>
                     <strong>${r.deviceModel}</strong><br>
                     <span style="font-size:11px; color:var(--gold);">${r.condition}</span>
                     ${serialBadge}
@@ -3507,6 +4080,7 @@
         document.getElementById('editPaymentStatus').value = unpaid ? 'credit' : 'paid';
         document.getElementById('editPaymentMethod').value = normalizePaymentMethodLabel(r.paymentMethod, unpaid);
         document.getElementById('editClientPhone').value = r.clientPhone || '';
+        document.getElementById('editDeviceBrand').value = detectBrandFromModel(r.deviceModel, r.deviceBrand);
         document.getElementById('editDeviceModel').value = r.deviceModel;
         document.getElementById('editSerialNumber').value = r.serialNumber || '';
         document.getElementById('editCondition').value = r.condition;
@@ -3542,7 +4116,8 @@
         item.paymentStatus = unpaid ? 'credit' : 'paid';
         item.paymentMethod = nextPayMethod;
         item.clientPhone = document.getElementById('editClientPhone').value.trim();
-        item.deviceModel = document.getElementById('editDeviceModel').value.trim();
+        item.deviceBrand = document.getElementById('editDeviceBrand').value || 'غير معروف';
+        item.deviceModel = document.getElementById('editDeviceModel').value.trim() || 'غير معروف';
         item.serialNumber = document.getElementById('editSerialNumber').value.trim();
         item.condition = document.getElementById('editCondition').value;
         item.status = document.getElementById('editStatus').value;
@@ -3562,21 +4137,24 @@
 
     function buildDefaultWaMessage(r) {
         const paySummary = getPaymentStatusTextForMessage(r);
+        const deviceDesc = r.deviceBrand && r.deviceBrand !== 'غير معروف'
+            ? `${r.deviceBrand} ${r.deviceModel}`
+            : r.deviceModel;
         const lines = [`أهلاً بك يا ${r.clientName}`];
         if (r.status === 'ready') {
-            lines.push(`نحيطك علماً بأن جهازك (${r.deviceModel}) جاهز للاستلام.`);
+            lines.push(`نحيطك علماً بأن جهازك (${deviceDesc}) جاهز للاستلام.`);
             lines.push(`التكلفة: ${r.price} ج.م — ${paySummary}`);
         } else if (r.status === 'done') {
-            lines.push(`تم تسليم جهازك (${r.deviceModel}) بنجاح.`);
+            lines.push(`تم تسليم جهازك (${deviceDesc}) بنجاح.`);
             lines.push(`الحساب: ${r.price} ج.م — ${paySummary}`);
             lines.push(`نسعد دائماً بخدمتك.`);
         } else if (r.status === 'returned') {
-            lines.push(`بخصوص جهازك (${r.deviceModel})، تم تسجيل مرتجع بقيمة (${r.refund || r.price} ج.م).`);
+            lines.push(`بخصوص جهازك (${deviceDesc})، تم تسجيل مرتجع بقيمة (${r.refund || r.price} ج.م).`);
             if (r.returnReason) {
                 lines.push(`سبب المرتجع: ${r.returnReason}`);
             }
         } else {
-            lines.push(`تم استلام جهازك (${r.deviceModel}) بخصوص (${r.serviceType}).`);
+            lines.push(`تم استلام جهازك (${deviceDesc}) بخصوص (${r.serviceType}).`);
             lines.push(`التكلفة: ${r.price} ج.م — ${paySummary}`);
         }
         lines.push(`كود المتابعة: #${r.ticketNo}`);
@@ -3721,6 +4299,7 @@
                     alert('ملف النسخة الاحتياطية غير صالح.');
                     return;
                 }
+                recordSnapshot('قبل الاستيراد');
                 const mergedRecs = mergeItemsById(records, rawRecords);
                 const mergedExps = mergeItemsById(expenses, Array.isArray(parsed.expenses) ? parsed.expenses : []);
                 const mergedTools = mergeItemsById(toolsList, Array.isArray(parsed.toolsList) ? parsed.toolsList : []);
@@ -3751,6 +4330,8 @@
     });
 
     // Initialize
+    recordSnapshot('بدء الجلسة');
+    renderCalcHistory();
     syncCalcUI();
     updateNetworkStatusUI();
     updateHeaderTogglesUI();
