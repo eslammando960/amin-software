@@ -2,9 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="المدينة المنورة">
     <title>المدينة المنورة - محمد أمين | نظام إدارة السوفت وير</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050505'/%3E%3Cpath d='M32 8L50 15V31C50 43.5 42.2 52.8 32 56C21.8 52.8 14 43.5 14 31V15L32 8Z' fill='%23111111' stroke='%23f5c542' stroke-width='3'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23f5c542' font-family='Arial,sans-serif' font-size='20' font-weight='900'%3EMA%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23050505'/%3E%3Cpath d='M90 22L142 42V88C142 123 120 149 90 158C60 149 38 123 38 88V42L90 22Z' fill='%23111111' stroke='%23f5c542' stroke-width='7'/%3E%3Ctext x='90' y='108' text-anchor='middle' fill='%23f5c542' font-family='Arial,sans-serif' font-size='54' font-weight='900'%3EMA%3C/text%3E%3C/svg%3E">
+    <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9%20-%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A3%D9%85%D9%8A%D9%86%22%2C%22short_name%22%3A%22%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20MA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23000000%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%252064%252064%27%253E%253Crect%2520width%3D%2764%27%2520height%3D%2764%27%2520rx%3D%2716%27%2520fill%3D%27%2523050505%27%2F%253E%253Cpath%2520d%3D%27M32%25208L50%252015V31C50%252043.5%252042.2%252052.8%252032%252056C21.8%252052.8%252014%252043.5%252014%252031V15L32%25208Z%27%2520fill%3D%27%2523111111%27%2520stroke%3D%27%2523f5c542%27%2520stroke-width%3D%273%27%2F%253E%253Ctext%2520x%3D%2732%27%2520y%3D%2739%27%2520text-anchor%3D%27middle%27%2520fill%3D%27%2523f5c542%27%2520font-family%3D%27Arial%2Csans-serif%27%2520font-size%3D%2720%27%2520font-weight%3D%27900%27%3EMA%3C%2Ftext%3E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -1016,6 +1022,74 @@
             gap: 8px;
             flex-wrap: wrap;
         }
+
+        /* ==================== وضع التطبيق المستقل (Standalone) للموبايل فقط ==================== */
+        .mobile-app-dock {
+            display: none;
+        }
+
+        body.standalone-app-mode {
+            padding-bottom: calc(82px + env(safe-area-inset-bottom));
+        }
+
+        body.standalone-app-mode header {
+            padding: 10px 14px;
+        }
+
+        body.standalone-app-mode .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+        }
+
+        body.standalone-app-mode .brand-text h1 {
+            font-size: 17px;
+        }
+
+        body.standalone-app-mode .header-actions button:not(.btn-gold),
+        body.standalone-app-mode .header-actions label {
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+
+        body.standalone-app-mode .mobile-app-dock {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(8, 8, 8, 0.96);
+            border-top: 1.5px solid var(--gold-border);
+            padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+            z-index: 250;
+            backdrop-filter: blur(8px);
+        }
+
+        .dock-btn {
+            background: var(--bg-input);
+            border: 1px solid var(--border-strong);
+            color: var(--text-soft);
+            border-radius: 11px;
+            padding: 7px 4px;
+            font-size: 11.5px;
+            font-weight: 800;
+            justify-content: center;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .dock-btn.active {
+            background: var(--gold);
+            color: #000000;
+            border-color: var(--gold);
+        }
+
+        .dock-btn.dock-unpaid-alert {
+            border-color: rgba(239, 68, 68, 0.65);
+            color: #ff9999;
+        }
     </style>
 </head>
 <body>
@@ -1154,7 +1228,7 @@
 
         <div class="main-grid">
             <div class="left-stack">
-                <div class="panel">
+                <div class="panel" id="addDevicePanelCard">
                     <div class="panel-title">
                         <span>+ تسجيل جهاز جديد</span>
                         <button type="button" class="mini-action-link" onclick="fillLastRecordData()">تكرار آخر عملية</button>
@@ -1311,11 +1385,11 @@
                 </div>
             </div>
 
-            <div class="panel">
+            <div class="panel" id="recordsTableCard">
                 <div class="toolbar">
                     <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="ابحث باسم الزبون، الموديل الغريب، الكود (#101)، أو رقم التليفون...">
                     <div class="filter-tabs">
-                        <button type="button" class="tab-btn active" onclick="setScope('day', this)">أجهزة اليوم</button>
+                        <button type="button" class="tab-btn active" id="scopeDayBtn" onclick="setScope('day', this)">أجهزة اليوم</button>
                         <button type="button" class="tab-btn" onclick="setScope('all', this)">كل الأيام</button>
                         <button type="button" class="tab-btn unpaid-tab" id="unpaidTabBtn" onclick="setScope('unpaid', this)">آجل - لم يتم الدفع</button>
                         <button type="button" class="tab-btn" onclick="setScope('paid', this)">تم الدفع</button>
@@ -1398,6 +1472,22 @@
         </div>
     </div>
 </div>
+
+<!-- شريط تنقل سفلي يظهر فقط في وضع التطبيق المستقل على الهاتف -->
+<nav class="mobile-app-dock" aria-label="تنقل سريع في التطبيق">
+    <button type="button" class="dock-btn active" id="dockAddBtn" onclick="dockJumpToForm()">
+        <span>+ جهاز</span>
+    </button>
+    <button type="button" class="dock-btn" id="dockTableBtn" onclick="dockJumpToTable()">
+        <span>الجدول</span>
+    </button>
+    <button type="button" class="dock-btn" id="dockCustomersBtn" onclick="dockJumpToCustomers()">
+        <span>الزبائن</span>
+    </button>
+    <button type="button" class="dock-btn dock-unpaid-alert" id="dockUnpaidBtn" onclick="dockJumpToUnpaid()">
+        <span>الآجل</span>
+    </button>
+</nav>
 
 <!-- نافذة تفاصيل زبون واحد بالكامل -->
 <div class="modal-backdrop" id="customerDetailModal">
@@ -1569,6 +1659,56 @@
     let expenses = JSON.parse(localStorage.getItem('amin_software_expenses')) || [];
     let toolsList = JSON.parse(localStorage.getItem('amin_tools_db')) || [];
     let nextTicketNo = parseInt(localStorage.getItem('amin_next_ticket'), 10) || 101;
+
+    function detectStandaloneMode() {
+        const isStandaloneDisplay =
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.matchMedia('(display-mode: fullscreen)').matches ||
+            window.navigator.standalone === true;
+        if (isStandaloneDisplay) {
+            document.body.classList.add('standalone-app-mode');
+        } else {
+            document.body.classList.remove('standalone-app-mode');
+        }
+    }
+
+    function setActiveDockButton(btnId) {
+        document.querySelectorAll('.mobile-app-dock .dock-btn').forEach(b => b.classList.remove('active'));
+        const el = document.getElementById(btnId);
+        if (el) el.classList.add('active');
+    }
+
+    function dockJumpToForm() {
+        switchMainView('operationsView', document.getElementById('navOpsBtn'));
+        setActiveDockButton('dockAddBtn');
+        const card = document.getElementById('addDevicePanelCard');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => document.getElementById('clientName')?.focus(), 250);
+    }
+
+    function dockJumpToTable() {
+        switchMainView('operationsView', document.getElementById('navOpsBtn'));
+        const dayBtn = document.getElementById('scopeDayBtn');
+        setScope('day', dayBtn);
+        setActiveDockButton('dockTableBtn');
+        const tableCard = document.getElementById('recordsTableCard');
+        if (tableCard) tableCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function dockJumpToCustomers() {
+        switchMainView('customersView', document.getElementById('navCustomersBtn'));
+        setActiveDockButton('dockCustomersBtn');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function dockJumpToUnpaid() {
+        switchMainView('operationsView', document.getElementById('navOpsBtn'));
+        const unpaidBtn = document.getElementById('unpaidTabBtn');
+        setScope('unpaid', unpaidBtn);
+        setActiveDockButton('dockUnpaidBtn');
+        const tableCard = document.getElementById('recordsTableCard');
+        if (tableCard) tableCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
     function updateLiveHeaderClock() {
         const el = document.getElementById('liveHeaderClock');
@@ -2035,6 +2175,7 @@
         const grid = document.getElementById('customersCardsGrid');
         const badge = document.getElementById('customersSummaryBadge');
         const navBtn = document.getElementById('navCustomersBtn');
+        const dockUnpaidBtn = document.getElementById('dockUnpaidBtn');
         if (!grid) return;
 
         const allCustomers = buildCustomersDirectory();
@@ -2048,6 +2189,11 @@
             navBtn.innerText = debtCustomers.length > 0
                 ? `ملفات الزبائن (${debtCustomers.length} آجل)`
                 : `ملفات الزبائن (${allCustomers.length})`;
+        }
+        if (dockUnpaidBtn) {
+            dockUnpaidBtn.innerHTML = debtCustomers.length > 0
+                ? `<span>الآجل (${debtCustomers.length})</span>`
+                : `<span>الآجل</span>`;
         }
 
         const q = (document.getElementById('customerSearchInput')?.value || '').trim().toLowerCase();
@@ -2868,6 +3014,8 @@
         renderExpenses();
     }
 
+    detectStandaloneMode();
+    window.matchMedia('(display-mode: standalone)').addEventListener('change', detectStandaloneMode);
     window.addEventListener('online', () => pullFromCloud(false));
     window.addEventListener('offline', refreshUI);
 
