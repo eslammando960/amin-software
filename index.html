@@ -104,20 +104,9 @@
             color: var(--text-soft);
         }
 
-        .sync-pill.online {
-            border-color: var(--success);
-            color: var(--success);
-        }
-
-        .sync-pill.syncing {
-            border-color: var(--warning);
-            color: var(--warning);
-        }
-
-        .sync-pill.offline {
-            border-color: var(--danger);
-            color: var(--danger);
-        }
+        .sync-pill.online { border-color: var(--success); color: var(--success); }
+        .sync-pill.syncing { border-color: var(--warning); color: var(--warning); }
+        .sync-pill.offline { border-color: var(--danger); color: var(--danger); }
 
         .header-actions {
             display: flex;
@@ -139,25 +128,15 @@
             gap: 6px;
         }
 
-        .btn-gold {
-            background-color: var(--gold);
-            color: #000000;
-        }
-
-        .btn-gold:hover {
-            background-color: var(--gold-hover);
-        }
+        .btn-gold { background-color: var(--gold); color: #000000; }
+        .btn-gold:hover { background-color: var(--gold-hover); }
 
         .btn-outline {
             background-color: var(--bg-input);
             border: 1px solid var(--border-strong);
             color: var(--text-white);
         }
-
-        .btn-outline:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
 
         .btn-danger {
             background-color: rgba(239, 68, 68, 0.18);
@@ -166,11 +145,7 @@
             padding: 6px 10px;
             font-size: 12px;
         }
-
-        .btn-danger:hover {
-            background-color: var(--danger);
-            color: #ffffff;
-        }
+        .btn-danger:hover { background-color: var(--danger); color: #ffffff; }
 
         .btn-edit {
             background-color: var(--gold-dim);
@@ -179,11 +154,7 @@
             padding: 6px 10px;
             font-size: 12px;
         }
-
-        .btn-edit:hover {
-            background-color: var(--gold);
-            color: #000000;
-        }
+        .btn-edit:hover { background-color: var(--gold); color: #000000; }
 
         .btn-wa {
             background-color: rgba(37, 211, 102, 0.16);
@@ -192,11 +163,7 @@
             padding: 6px 10px;
             font-size: 12px;
         }
-
-        .btn-wa:hover {
-            background-color: var(--whatsapp);
-            color: #000000;
-        }
+        .btn-wa:hover { background-color: var(--whatsapp); color: #000000; }
 
         .btn-settle {
             background-color: rgba(34, 197, 94, 0.2);
@@ -205,11 +172,7 @@
             padding: 6px 12px;
             font-size: 12px;
         }
-
-        .btn-settle:hover {
-            background-color: var(--success);
-            color: #000000;
-        }
+        .btn-settle:hover { background-color: var(--success); color: #000000; }
 
         .container {
             max-width: 1400px;
@@ -240,13 +203,8 @@
             border-color: var(--gold);
         }
 
-        .view-panel {
-            display: none;
-        }
-
-        .view-panel.active {
-            display: block;
-        }
+        .view-panel { display: none; }
+        .view-panel.active { display: block; }
 
         .toast-banner {
             display: none;
@@ -263,9 +221,7 @@
             gap: 10px;
         }
 
-        .toast-banner.show {
-            display: flex;
-        }
+        .toast-banner.show { display: flex; }
 
         .day-bar {
             background-color: var(--bg-card);
@@ -301,10 +257,7 @@
             font-weight: 700;
         }
 
-        .day-badge strong {
-            color: var(--gold);
-            font-size: 16px;
-        }
+        .day-badge strong { color: var(--gold); font-size: 16px; }
 
         .stats-grid {
             display: grid;
@@ -320,25 +273,9 @@
             padding: 16px 18px;
         }
 
-        .stat-title {
-            color: var(--text-soft);
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .stat-value {
-            font-size: 26px;
-            font-weight: 900;
-            color: var(--text-white);
-        }
-
-        .stat-sub {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 6px;
-            font-weight: 600;
-        }
+        .stat-title { color: var(--text-soft); font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+        .stat-value { font-size: 26px; font-weight: 900; color: var(--text-white); }
+        .stat-sub { font-size: 13px; color: var(--text-muted); margin-top: 6px; font-weight: 600; }
 
         .stat-card.profit .stat-value { color: var(--gold); }
         .stat-card.drawer-card .stat-value { color: var(--success); }
@@ -347,15 +284,13 @@
 
         .main-grid {
             display: grid;
-            grid-template-columns: 390px 1fr;
+            grid-template-columns: 395px 1fr;
             gap: 20px;
             align-items: start;
         }
 
         @media (max-width: 1020px) {
-            .main-grid {
-                grid-template-columns: 1fr;
-            }
+            .main-grid { grid-template-columns: 1fr; }
         }
 
         .left-stack {
@@ -385,9 +320,7 @@
             flex-wrap: wrap;
         }
 
-        .form-group {
-            margin-bottom: 13px;
-        }
+        .form-group { margin-bottom: 13px; }
 
         label {
             display: block;
@@ -395,6 +328,29 @@
             font-weight: 700;
             color: var(--text-soft);
             margin-bottom: 5px;
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+
+        .mini-action-link {
+            background: var(--bg-input);
+            color: var(--gold);
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .mini-action-link:hover {
+            background: var(--gold);
+            color: #000000;
         }
 
         input, select, textarea {
@@ -409,9 +365,7 @@
             outline: none;
         }
 
-        input::placeholder, textarea::placeholder {
-            color: #737373;
-        }
+        input::placeholder, textarea::placeholder { color: #737373; }
 
         input:focus, select:focus, textarea:focus {
             border-color: var(--gold);
@@ -441,10 +395,7 @@
             font-weight: 700;
         }
 
-        .chip-btn:hover {
-            background: var(--gold);
-            color: #000000;
-        }
+        .chip-btn:hover { background: var(--gold); color: #000000; }
 
         .toolbar {
             display: flex;
@@ -481,9 +432,7 @@
             border-color: var(--danger);
         }
 
-        .table-wrapper {
-            overflow-x: auto;
-        }
+        .table-wrapper { overflow-x: auto; }
 
         table {
             width: 100%;
@@ -508,13 +457,8 @@
             color: var(--text-white);
         }
 
-        tr:hover {
-            background-color: var(--bg-hover);
-        }
-
-        tr.unpaid-row {
-            background-color: rgba(239, 68, 68, 0.06);
-        }
+        tr:hover { background-color: var(--bg-hover); }
+        tr.unpaid-row { background-color: rgba(239, 68, 68, 0.06); }
 
         .ticket-badge {
             display: inline-block;
@@ -562,6 +506,18 @@
             margin-left: 4px;
         }
 
+        .weird-model-pill {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.16);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 6px;
+            padding: 1px 6px;
+            font-size: 10.5px;
+            font-weight: 800;
+            margin-top: 3px;
+        }
+
         .client-link-btn {
             background: none;
             border: none;
@@ -574,9 +530,7 @@
             cursor: pointer;
         }
 
-        .client-link-btn:hover {
-            color: var(--gold);
-        }
+        .client-link-btn:hover { color: var(--gold); }
 
         .status-select {
             padding: 6px 10px;
@@ -627,17 +581,8 @@
             padding-bottom: 10px;
         }
 
-        .customer-card-name {
-            font-size: 18px;
-            font-weight: 900;
-            color: var(--text-white);
-        }
-
-        .customer-card-phone {
-            font-size: 13px;
-            color: var(--text-soft);
-            margin-top: 2px;
-        }
+        .customer-card-name { font-size: 18px; font-weight: 900; color: var(--text-white); }
+        .customer-card-phone { font-size: 13px; color: var(--text-soft); margin-top: 2px; }
 
         .customer-money-row {
             display: grid;
@@ -649,16 +594,8 @@
             text-align: center;
         }
 
-        .customer-money-row span {
-            display: block;
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-
-        .customer-money-row strong {
-            font-size: 15px;
-            font-weight: 900;
-        }
+        .customer-money-row span { display: block; font-size: 11px; color: var(--text-muted); }
+        .customer-money-row strong { font-size: 15px; font-weight: 900; }
 
         .customer-devices-mini {
             background: #080808;
@@ -679,9 +616,7 @@
             gap: 8px;
         }
 
-        .customer-device-line:last-child {
-            border-bottom: none;
-        }
+        .customer-device-line:last-child { border-bottom: none; }
 
         .customer-card-actions {
             display: flex;
@@ -699,17 +634,8 @@
             direction: ltr;
         }
 
-        .calc-expr {
-            font-size: 12px;
-            color: var(--text-muted);
-            min-height: 18px;
-        }
-
-        .calc-val {
-            font-size: 24px;
-            font-weight: 900;
-            color: var(--gold);
-        }
+        .calc-expr { font-size: 12px; color: var(--text-muted); min-height: 18px; }
+        .calc-val { font-size: 24px; font-weight: 900; color: var(--gold); }
 
         .calc-grid {
             display: grid;
@@ -727,21 +653,9 @@
             justify-content: center;
         }
 
-        .calc-btn:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-
-        .calc-btn.op {
-            color: var(--gold);
-            background: var(--gold-dim);
-        }
-
-        .calc-btn.eq {
-            background: var(--gold);
-            color: #000000;
-            border-color: var(--gold);
-        }
+        .calc-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .calc-btn.op { color: var(--gold); background: var(--gold-dim); }
+        .calc-btn.eq { background: var(--gold); color: #000000; border-color: var(--gold); }
 
         .calc-actions {
             display: grid;
@@ -781,9 +695,7 @@
             padding: 16px;
         }
 
-        .modal-backdrop.show {
-            display: flex;
-        }
+        .modal-backdrop.show { display: flex; }
 
         .modal-box {
             background: var(--bg-card);
@@ -805,11 +717,7 @@
             border-bottom: 1.5px solid var(--border);
         }
 
-        .modal-header h3 {
-            color: var(--gold);
-            font-size: 17px;
-            font-weight: 900;
-        }
+        .modal-header h3 { color: var(--gold); font-size: 17px; font-weight: 900; }
 
         .modal-textarea {
             min-height: 190px;
@@ -863,7 +771,6 @@
         <button type="button" class="btn-outline" style="padding: 4px 10px;" onclick="hideSaveToast()">✕</button>
     </div>
 
-    <!-- ==================== 1. صفحة العمليات والحسابات ==================== -->
     <div id="operationsView" class="view-panel active">
         <div class="day-bar">
             <div class="day-controls">
@@ -914,7 +821,10 @@
 
                     <form id="deviceForm" onsubmit="addRecord(event)">
                         <div class="form-group">
-                            <label>اسم الزبون أو المحل * (يتعمله خانة لوحده باسمه)</label>
+                            <div class="label-row">
+                                <label style="margin-bottom:0;">اسم الزبون أو المحل *</label>
+                                <button type="button" class="mini-action-link" onclick="fillLastRecordData()">تكرار آخر عملية</button>
+                            </div>
                             <input type="text" id="clientName" list="existingClientsList" required oninput="onClientNameTyped()" placeholder="اكتب اسم الزبون...">
                             <datalist id="existingClientsList"></datalist>
                         </div>
@@ -953,8 +863,12 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>الموديل / وصف الجهاز *</label>
-                                <input type="text" id="deviceModel" required placeholder="مثال: A13 أو غير معروف">
+                                <div class="label-row">
+                                    <label style="margin-bottom:0;">الموديل / موديل غريب *</label>
+                                    <button type="button" class="mini-action-link" onclick="saveCurrentModelToPreset()">+ حفظ الموديل</button>
+                                </div>
+                                <input type="text" id="deviceModel" list="customModelsList" required placeholder="اكتب أي موديل غريب أو غير معروف">
+                                <datalist id="customModelsList"></datalist>
                             </div>
                         </div>
 
@@ -1053,7 +967,7 @@
 
             <div class="panel">
                 <div class="toolbar">
-                    <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="ابحث باسم الزبون، الموديل، الكود (#101)، أو رقم التليفون...">
+                    <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="ابحث باسم الزبون، الموديل الغريب، الكود (#101)، أو رقم التليفون...">
                     <div class="filter-tabs">
                         <button type="button" class="tab-btn active" onclick="setScope('day', this)">أجهزة اليوم</button>
                         <button type="button" class="tab-btn" onclick="setScope('all', this)">كل الأيام</button>
@@ -1084,7 +998,6 @@
         </div>
     </div>
 
-    <!-- ==================== 2. صفحة ملفات الزبائن (كل زبون لوحده) ==================== -->
     <div id="customersView" class="view-panel">
         <div class="panel" style="margin-bottom: 18px;">
             <div class="panel-title">
@@ -1104,7 +1017,6 @@
         <div class="customers-grid" id="customersCardsGrid"></div>
     </div>
 
-    <!-- ==================== 3. صفحة مصاريف العمال ==================== -->
     <div id="expensesView" class="view-panel">
         <div class="main-grid">
             <div class="panel">
@@ -1139,7 +1051,6 @@
     </div>
 </div>
 
-<!-- نافذة تفاصيل زبون واحد بالكامل -->
 <div class="modal-backdrop" id="customerDetailModal">
     <div class="modal-box" style="max-width: 680px;">
         <div class="modal-header">
@@ -1153,7 +1064,6 @@
     </div>
 </div>
 
-<!-- نافذة واتساب -->
 <div class="modal-backdrop" id="waModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1172,7 +1082,6 @@
     </div>
 </div>
 
-<!-- نافذة تعديل سجل -->
 <div class="modal-backdrop" id="editModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1219,7 +1128,7 @@
                 </div>
                 <div class="form-group">
                     <label>الموديل *</label>
-                    <input type="text" id="editDeviceModel" required>
+                    <input type="text" id="editDeviceModel" list="customModelsList" required>
                 </div>
             </div>
             <div class="form-group">
@@ -1280,7 +1189,6 @@
     </div>
 </div>
 
-<!-- نافذة تقفيل اليوم -->
 <div class="modal-backdrop" id="closingModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1306,6 +1214,7 @@
     let lastUpdatedAt = 0;
     let privacyHidden = localStorage.getItem('amin_privacy_hidden') === 'true';
     let deletedIdsMap = JSON.parse(localStorage.getItem('amin_deleted_ids') || '{}');
+    let savedModelsList = JSON.parse(localStorage.getItem('amin_saved_models') || '[]');
     let selectedDateISO = getLocalDateISO();
     let currentScope = 'day';
     let customerFilterMode = 'all';
@@ -1377,6 +1286,59 @@
         if (m.includes('nokia')) return 'Nokia';
         if (m.includes('motorola') || m.includes('moto')) return 'Motorola';
         return 'غير معروف';
+    }
+
+    function isWeirdOrCustomModel(r) {
+        const brand = detectBrandFromModel(r.deviceModel, r.deviceBrand);
+        const model = String(r.deviceModel || '').trim().toLowerCase();
+        return brand === 'غير معروف' || model === 'غير معروف' || savedModelsList.some(m => m.toLowerCase() === model);
+    }
+
+    function registerModelToList(modelText) {
+        const clean = String(modelText || '').trim();
+        if (!clean || clean === 'غير معروف') return;
+        if (!savedModelsList.some(m => m.toLowerCase() === clean.toLowerCase())) {
+            savedModelsList.unshift(clean);
+            savedModelsList = savedModelsList.slice(0, 120);
+            localStorage.setItem('amin_saved_models', JSON.stringify(savedModelsList));
+        }
+        updateModelsDatalist();
+    }
+
+    function saveCurrentModelToPreset() {
+        const val = (document.getElementById('deviceModel').value || '').trim();
+        if (!val) {
+            alert('اكتب اسم الموديل الأول عشان يتحفظ في القائمة.');
+            return;
+        }
+        registerModelToList(val);
+        showSaveToast(`تم حفظ الموديل "${val}" في قائمة الاقتراحات للمرات الجاية.`);
+    }
+
+    function updateModelsDatalist() {
+        const dl = document.getElementById('customModelsList');
+        if (!dl) return;
+        const fromRecords = records.map(r => (r.deviceModel || '').trim()).filter(Boolean);
+        const merged = Array.from(new Set([...savedModelsList, ...fromRecords]));
+        dl.innerHTML = merged.map(m => `<option value="${m.replace(/"/g, '&quot;')}">`).join('');
+    }
+
+    function fillLastRecordData() {
+        if (!records.length) {
+            alert('لا توجد عملية سابقة لتكرارها.');
+            return;
+        }
+        const last = records[0];
+        document.getElementById('clientName').value = last.clientName || '';
+        document.getElementById('clientPhone').value = last.clientPhone || '';
+        document.getElementById('clientType').value = last.clientType || 'cash';
+        document.getElementById('serviceType').value = last.serviceType || '';
+        document.getElementById('price').value = last.price || 0;
+        document.getElementById('cost').value = last.cost || 0;
+        document.getElementById('deviceBrand').value = 'غير معروف';
+        document.getElementById('deviceModel').value = '';
+        document.getElementById('deviceModel').focus();
+        showSaveToast(`تم نقل بيانات آخر عملية (${last.clientName}) — اكتب الموديل الجديد.`);
     }
 
     function calcRecordNet(r) {
@@ -1890,6 +1852,7 @@
         localStorage.setItem('amin_tools_db', JSON.stringify(toolsList));
         localStorage.setItem('amin_next_ticket', String(nextTicketNo));
         localStorage.setItem('amin_deleted_ids', JSON.stringify(deletedIdsMap));
+        localStorage.setItem('amin_saved_models', JSON.stringify(savedModelsList));
     }
 
     function setSyncStatus(mode, text) {
@@ -1910,6 +1873,7 @@
                 expenses,
                 toolsList,
                 deletedIds: deletedIdsMap,
+                savedModels: savedModelsList,
                 nextTicketNo,
                 clientUpdatedAt: lastUpdatedAt
             },
@@ -1952,6 +1916,9 @@
                             deletedIdsMap[k] = cp.deletedIds[k];
                         }
                     });
+                }
+                if (Array.isArray(cp.savedModels)) {
+                    savedModelsList = Array.from(new Set([...savedModelsList, ...cp.savedModels]));
                 }
                 const norm = normalizeState(
                     mergeItemsById(records, cp.records || []),
@@ -2026,6 +1993,9 @@
         const unpaid = payMethod === 'لم يتم الدفع' || document.getElementById('paymentStatus').value === 'credit';
         const nowMs = Date.now();
         const clientName = document.getElementById('clientName').value.trim();
+        const finalModel = document.getElementById('deviceModel').value.trim() || 'غير معروف';
+
+        registerModelToList(finalModel);
 
         const newRecord = {
             id: nowMs,
@@ -2037,7 +2007,7 @@
             clientType: document.getElementById('clientType').value,
             clientPhone: document.getElementById('clientPhone').value.trim(),
             deviceBrand: document.getElementById('deviceBrand').value || 'غير معروف',
-            deviceModel: document.getElementById('deviceModel').value.trim() || 'غير معروف',
+            deviceModel: finalModel,
             serviceType: document.getElementById('serviceType').value.trim(),
             price: price,
             cost: cost,
@@ -2051,7 +2021,7 @@
 
         records.unshift(newRecord);
         saveToStorage();
-        showSaveToast(`تم حفظ الجهاز #${newRecord.ticketNo} في ملف الزبون "${clientName}" (${unpaid ? 'آجل - لم يتم الدفع' : 'تم الدفع'})`);
+        showSaveToast(`تم حفظ الجهاز #${newRecord.ticketNo} (${finalModel}) في ملف الزبون "${clientName}"`);
         document.getElementById('deviceForm').reset();
         document.getElementById('deviceBrand').value = 'غير معروف';
     }
@@ -2140,6 +2110,7 @@
             const unpaid = isUnpaidStatus(r);
             const net = calcRecordNet(r);
             const brand = detectBrandFromModel(r.deviceModel, r.deviceBrand);
+            const weirdBadge = isWeirdOrCustomModel(r) ? `<br><span class="weird-model-pill">موديل غريب / محفوظ</span>` : '';
             const statusClass =
                 r.status === 'working' ? 'status-working' :
                 r.status === 'ready' ? 'status-ready' :
@@ -2158,6 +2129,7 @@
                 <td>
                     <span class="brand-pill">${brand}</span>
                     <strong>${r.deviceModel}</strong>
+                    ${weirdBadge}
                 </td>
                 <td>
                     <strong>${r.serviceType}</strong>
@@ -2267,12 +2239,15 @@
 
         const methodRaw = document.getElementById('editPaymentMethod').value;
         const unpaid = methodRaw === 'لم يتم الدفع' || document.getElementById('editPaymentStatus').value === 'credit';
+        const finalModel = document.getElementById('editDeviceModel').value.trim() || 'غير معروف';
+
+        registerModelToList(finalModel);
 
         item.clientName = document.getElementById('editClientName').value.trim();
         item.clientPhone = document.getElementById('editClientPhone').value.trim();
         item.clientType = document.getElementById('editClientType').value;
         item.deviceBrand = document.getElementById('editDeviceBrand').value || 'غير معروف';
-        item.deviceModel = document.getElementById('editDeviceModel').value.trim() || 'غير معروف';
+        item.deviceModel = finalModel;
         item.serviceType = document.getElementById('editServiceType').value.trim();
         item.price = Math.max(0, parseFloat(document.getElementById('editPrice').value) || 0);
         item.cost = Math.max(0, parseFloat(document.getElementById('editCost').value) || 0);
@@ -2376,7 +2351,7 @@
     }
 
     function exportData() {
-        const blob = new Blob([JSON.stringify({ records, expenses, toolsList, nextTicketNo }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ records, expenses, toolsList, savedModelsList, nextTicketNo }, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = `backup_amin_${getLocalDateISO()}.json`;
@@ -2392,6 +2367,9 @@
                 const parsed = JSON.parse(e.target.result);
                 const rawRecs = Array.isArray(parsed) ? parsed : (parsed.records || null);
                 if (!rawRecs) return alert('ملف غير صالح.');
+                if (Array.isArray(parsed.savedModelsList)) {
+                    savedModelsList = Array.from(new Set([...savedModelsList, ...parsed.savedModelsList]));
+                }
                 const norm = normalizeState(
                     mergeItemsById(records, rawRecs),
                     mergeItemsById(expenses, parsed.expenses || []),
@@ -2417,6 +2395,7 @@
         document.getElementById('netStatusPill').className = `sync-pill ${navigator.onLine ? 'online' : 'offline'}`;
         document.getElementById('netStatusPill').innerText = navigator.onLine ? 'أونلاين' : 'أوفلاين';
         updateExistingClientsDatalist();
+        updateModelsDatalist();
         updateStats();
         renderTable();
         renderCustomersCards();
