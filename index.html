@@ -8,22 +8,28 @@
     <style>
         :root {
             --bg-black: #000000;
-            --bg-card: #0d0d0d;
+            --bg-card: #0a0a0a;
+            --bg-card-elevated: #111111;
             --bg-input: #161616;
-            --bg-hover: #1c1c1c;
+            --bg-hover: #1b1b1b;
             --gold: #f5c542;
-            --gold-hover: #ffd45e;
+            --gold-hover: #ffd666;
             --gold-dim: rgba(245, 197, 66, 0.14);
+            --gold-border: rgba(245, 197, 66, 0.42);
             --text-white: #ffffff;
-            --text-soft: #d1d5db;
+            --text-soft: #e5e7eb;
             --text-muted: #9ca3af;
-            --border: #2a2a2a;
-            --border-strong: #3d3d3d;
+            --border: #242424;
+            --border-strong: #383838;
             --success: #22c55e;
+            --success-dim: rgba(34, 197, 94, 0.14);
             --warning: #f59e0b;
+            --warning-dim: rgba(245, 158, 11, 0.14);
             --danger: #ef4444;
+            --danger-dim: rgba(239, 68, 68, 0.16);
             --whatsapp: #25d366;
             --info: #38bdf8;
+            --info-dim: rgba(56, 189, 248, 0.14);
         }
 
         * {
@@ -37,20 +43,21 @@
             background-color: var(--bg-black);
             color: var(--text-white);
             min-height: 100vh;
-            padding-bottom: 60px;
+            padding-bottom: 64px;
             line-height: 1.6;
             font-size: 15px;
         }
 
+        /* ==================== الهيدر الفخم ==================== */
         header {
-            background-color: #080808;
+            background: linear-gradient(180deg, #0c0c0c 0%, #050505 100%);
             border-bottom: 2px solid var(--border);
             padding: 14px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 14px;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -59,33 +66,49 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .brand-logo {
-            width: 46px;
-            height: 46px;
+            width: 50px;
+            height: 50px;
             border: 2px solid var(--gold);
-            border-radius: 12px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
             color: var(--gold);
-            font-size: 18px;
-            background: var(--gold-dim);
+            font-size: 19px;
+            background: radial-gradient(circle at top left, rgba(245, 197, 66, 0.25), rgba(245, 197, 66, 0.05));
+            box-shadow: 0 0 18px rgba(245, 197, 66, 0.16);
         }
 
         .brand-text h1 {
             font-size: 20px;
             color: var(--text-white);
             font-weight: 900;
+            letter-spacing: -0.2px;
         }
 
-        .brand-text p {
-            font-size: 13px;
+        .brand-sub-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 12.5px;
             color: var(--text-soft);
-            font-weight: 600;
+            font-weight: 700;
+        }
+
+        .live-clock-pill {
+            background: var(--gold-dim);
+            color: var(--gold);
+            border: 1px solid var(--gold-border);
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
         }
 
         .status-badges {
@@ -104,9 +127,9 @@
             color: var(--text-soft);
         }
 
-        .sync-pill.online { border-color: var(--success); color: var(--success); }
-        .sync-pill.syncing { border-color: var(--warning); color: var(--warning); }
-        .sync-pill.offline { border-color: var(--danger); color: var(--danger); }
+        .sync-pill.online { border-color: var(--success); color: var(--success); background: var(--success-dim); }
+        .sync-pill.syncing { border-color: var(--warning); color: var(--warning); background: var(--warning-dim); }
+        .sync-pill.offline { border-color: var(--danger); color: var(--danger); background: var(--danger-dim); }
 
         .header-actions {
             display: flex;
@@ -122,14 +145,18 @@
             padding: 9px 14px;
             font-size: 13px;
             font-weight: 800;
-            transition: 0.15s ease;
+            transition: 0.16s ease;
             display: inline-flex;
             align-items: center;
             gap: 6px;
         }
 
-        .btn-gold { background-color: var(--gold); color: #000000; }
-        .btn-gold:hover { background-color: var(--gold-hover); }
+        .btn-gold {
+            background: linear-gradient(135deg, #f5c542 0%, #eab308 100%);
+            color: #000000;
+            box-shadow: 0 2px 10px rgba(245, 197, 66, 0.2);
+        }
+        .btn-gold:hover { background: var(--gold-hover); transform: translateY(-1px); }
 
         .btn-outline {
             background-color: var(--bg-input);
@@ -139,8 +166,8 @@
         .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
 
         .btn-danger {
-            background-color: rgba(239, 68, 68, 0.18);
-            color: #ff8080;
+            background-color: var(--danger-dim);
+            color: #ff8a8a;
             border: 1px solid rgba(239, 68, 68, 0.5);
             padding: 6px 10px;
             font-size: 12px;
@@ -150,7 +177,7 @@
         .btn-edit {
             background-color: var(--gold-dim);
             color: var(--gold);
-            border: 1px solid rgba(245, 197, 66, 0.45);
+            border: 1px solid var(--gold-border);
             padding: 6px 10px;
             font-size: 12px;
         }
@@ -166,7 +193,7 @@
         .btn-wa:hover { background-color: var(--whatsapp); color: #000000; }
 
         .btn-settle {
-            background-color: rgba(34, 197, 94, 0.2);
+            background-color: var(--success-dim);
             color: #4ade80;
             border: 1px solid rgba(34, 197, 94, 0.5);
             padding: 6px 12px;
@@ -175,11 +202,58 @@
         .btn-settle:hover { background-color: var(--success); color: #000000; }
 
         .container {
-            max-width: 1400px;
+            max-width: 1420px;
             margin: 20px auto;
             padding: 0 18px;
         }
 
+        /* ==================== شريط ملخص الوردية السريع ==================== */
+        .shift-ribbon {
+            background: linear-gradient(90deg, #0d0d0d 0%, #14120a 50%, #0d0d0d 100%);
+            border: 1.5px solid var(--gold-border);
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .shift-ribbon-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .shift-pulse-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .shift-metrics {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+        }
+
+        .shift-metrics span strong {
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        /* ==================== التبويبات الرئيسية ==================== */
         .view-nav {
             display: flex;
             gap: 10px;
@@ -191,16 +265,22 @@
             background: var(--bg-card);
             border: 2px solid var(--border);
             color: var(--text-soft);
-            padding: 11px 20px;
+            padding: 11px 22px;
             border-radius: 12px;
             font-size: 15px;
             font-weight: 800;
+        }
+
+        .view-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--text-white);
         }
 
         .view-btn.active {
             background: var(--gold);
             color: #000000;
             border-color: var(--gold);
+            box-shadow: 0 4px 14px rgba(245, 197, 66, 0.22);
         }
 
         .view-panel { display: none; }
@@ -208,7 +288,7 @@
 
         .toast-banner {
             display: none;
-            background: #0f2918;
+            background: #0b2414;
             border: 1.5px solid var(--success);
             color: #ffffff;
             border-radius: 12px;
@@ -223,11 +303,12 @@
 
         .toast-banner.show { display: flex; }
 
+        /* ==================== شريط اليوم ==================== */
         .day-bar {
             background-color: var(--bg-card);
             border: 1.5px solid var(--border);
             border-radius: 14px;
-            padding: 14px 18px;
+            padding: 13px 18px;
             margin-bottom: 18px;
             display: flex;
             justify-content: space-between;
@@ -259,37 +340,99 @@
 
         .day-badge strong { color: var(--gold); font-size: 16px; }
 
+        /* ==================== كروت الإحصائيات المطورة ==================== */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 14px;
             margin-bottom: 20px;
         }
 
         .stat-card {
-            background-color: var(--bg-card);
+            background: linear-gradient(180deg, #111111 0%, #090909 100%);
             border: 1.5px solid var(--border);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 16px 18px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .stat-title { color: var(--text-soft); font-size: 14px; font-weight: 700; margin-bottom: 6px; }
-        .stat-value { font-size: 26px; font-weight: 900; color: var(--text-white); }
-        .stat-sub { font-size: 13px; color: var(--text-muted); margin-top: 6px; font-weight: 600; }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--border-strong);
+        }
+
+        .stat-card.devices-card::before { background: var(--info); }
+        .stat-card.drawer-card::before { background: var(--success); }
+        .stat-card.unpaid-card::before { background: var(--danger); }
+        .stat-card.expense-card::before { background: var(--warning); }
+        .stat-card.profit::before { background: var(--gold); }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .stat-title {
+            color: var(--text-soft);
+            font-size: 13.5px;
+            font-weight: 800;
+        }
+
+        .stat-icon-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 900;
+            background: var(--bg-input);
+            color: var(--text-soft);
+        }
+
+        .stat-card.devices-card .stat-icon-badge { background: var(--info-dim); color: var(--info); }
+        .stat-card.drawer-card .stat-icon-badge { background: var(--success-dim); color: var(--success); }
+        .stat-card.unpaid-card .stat-icon-badge { background: var(--danger-dim); color: var(--danger); }
+        .stat-card.expense-card .stat-icon-badge { background: var(--warning-dim); color: var(--warning); }
+        .stat-card.profit .stat-icon-badge { background: var(--gold-dim); color: var(--gold); }
+
+        .stat-value {
+            font-size: 27px;
+            font-weight: 900;
+            color: var(--text-white);
+            line-height: 1.25;
+        }
+
+        .stat-sub {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-weight: 700;
+        }
 
         .stat-card.profit .stat-value { color: var(--gold); }
         .stat-card.drawer-card .stat-value { color: var(--success); }
         .stat-card.unpaid-card .stat-value { color: var(--danger); }
         .stat-card.expense-card .stat-value { color: var(--warning); }
 
+        /* ==================== الشبكة الرئيسية والفورم ==================== */
         .main-grid {
             display: grid;
-            grid-template-columns: 395px 1fr;
+            grid-template-columns: 405px 1fr;
             gap: 20px;
             align-items: start;
         }
 
-        @media (max-width: 1020px) {
+        @media (max-width: 1040px) {
             .main-grid { grid-template-columns: 1fr; }
         }
 
@@ -302,7 +445,7 @@
         .panel {
             background-color: var(--bg-card);
             border: 1.5px solid var(--border);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 20px;
         }
 
@@ -320,7 +463,26 @@
             flex-wrap: wrap;
         }
 
-        .form-group { margin-bottom: 13px; }
+        .form-section-box {
+            background: var(--bg-card-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 13px;
+            margin-bottom: 13px;
+        }
+
+        .form-section-label {
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-group { margin-bottom: 11px; }
+        .form-group:last-child { margin-bottom: 0; }
 
         label {
             display: block;
@@ -341,7 +503,7 @@
         .mini-action-link {
             background: var(--bg-input);
             color: var(--gold);
-            border: 1px solid rgba(245, 197, 66, 0.35);
+            border: 1px solid var(--gold-border);
             padding: 2px 8px;
             border-radius: 6px;
             font-size: 11px;
@@ -351,6 +513,36 @@
         .mini-action-link:hover {
             background: var(--gold);
             color: #000000;
+        }
+
+        /* بطاقة استدعاء الزبون الفورية أثناء الكتابة */
+        .instant-customer-card {
+            display: none;
+            background: linear-gradient(135deg, #17140a 0%, #111111 100%);
+            border: 1.5px solid var(--gold);
+            border-radius: 11px;
+            padding: 10px 12px;
+            margin-top: 8px;
+            font-size: 12.5px;
+        }
+
+        .instant-customer-card.show {
+            display: block;
+        }
+
+        .instant-cust-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .instant-cust-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
         }
 
         input, select, textarea {
@@ -397,6 +589,7 @@
 
         .chip-btn:hover { background: var(--gold); color: #000000; }
 
+        /* ==================== شريط الفلترة والبحث ==================== */
         .toolbar {
             display: flex;
             flex-direction: column;
@@ -432,6 +625,7 @@
             border-color: var(--danger);
         }
 
+        /* ==================== الجداول ==================== */
         .table-wrapper { overflow-x: auto; }
 
         table {
@@ -443,7 +637,7 @@
         th {
             text-align: right;
             padding: 12px;
-            background-color: #141414;
+            background-color: #121212;
             color: var(--gold);
             font-weight: 800;
             border-bottom: 2px solid var(--border-strong);
@@ -464,7 +658,7 @@
             display: inline-block;
             background: var(--gold-dim);
             color: var(--gold);
-            border: 1px solid rgba(245, 197, 66, 0.45);
+            border: 1px solid var(--gold-border);
             border-radius: 7px;
             padding: 2px 8px;
             font-size: 12px;
@@ -474,7 +668,7 @@
 
         .tag-unpaid {
             display: inline-block;
-            background: rgba(239, 68, 68, 0.25);
+            background: rgba(239, 68, 68, 0.24);
             color: #ff9999;
             border: 1px solid var(--danger);
             border-radius: 6px;
@@ -494,6 +688,17 @@
             font-weight: 800;
         }
 
+        .tag-type {
+            display: inline-block;
+            background: var(--info-dim);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+
         .brand-pill {
             display: inline-block;
             background: #1f1f1f;
@@ -508,7 +713,7 @@
 
         .weird-model-pill {
             display: inline-block;
-            background: rgba(245, 158, 11, 0.16);
+            background: var(--warning-dim);
             color: #fcd34d;
             border: 1px solid rgba(245, 158, 11, 0.45);
             border-radius: 6px;
@@ -526,7 +731,7 @@
             font-size: 15px;
             font-weight: 900;
             text-decoration: underline;
-            text-decoration-color: rgba(245, 197, 66, 0.5);
+            text-decoration-color: rgba(245, 197, 66, 0.55);
             cursor: pointer;
         }
 
@@ -551,16 +756,17 @@
             white-space: nowrap;
         }
 
+        /* ==================== كروت ملفات الزبائن المطورة ==================== */
         .customers-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
             gap: 16px;
         }
 
         .customer-card {
-            background: var(--bg-card);
+            background: linear-gradient(180deg, #111111 0%, #090909 100%);
             border: 1.5px solid var(--border-strong);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 18px;
             display: flex;
             flex-direction: column;
@@ -569,7 +775,7 @@
 
         .customer-card.has-debt {
             border-color: var(--danger);
-            background: linear-gradient(180deg, rgba(239, 68, 68, 0.08), var(--bg-card));
+            background: linear-gradient(180deg, rgba(239, 68, 68, 0.09) 0%, #090909 100%);
         }
 
         .customer-card-header {
@@ -582,7 +788,21 @@
         }
 
         .customer-card-name { font-size: 18px; font-weight: 900; color: var(--text-white); }
-        .customer-card-phone { font-size: 13px; color: var(--text-soft); margin-top: 2px; }
+        .customer-card-phone { font-size: 13px; color: var(--text-soft); margin-top: 3px; }
+
+        .pay-progress-wrap {
+            background: var(--bg-input);
+            border-radius: 999px;
+            height: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .pay-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), #4ade80);
+            transition: width 0.25s ease;
+        }
 
         .customer-money-row {
             display: grid;
@@ -592,18 +812,19 @@
             padding: 10px;
             border-radius: 10px;
             text-align: center;
+            border: 1px solid var(--border);
         }
 
         .customer-money-row span { display: block; font-size: 11px; color: var(--text-muted); }
         .customer-money-row strong { font-size: 15px; font-weight: 900; }
 
         .customer-devices-mini {
-            background: #080808;
+            background: #050505;
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 10px;
             font-size: 13px;
-            max-height: 150px;
+            max-height: 155px;
             overflow-y: auto;
         }
 
@@ -611,7 +832,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 5px 0;
+            padding: 6px 0;
             border-bottom: 1px dashed var(--border);
             gap: 8px;
         }
@@ -624,6 +845,7 @@
             flex-wrap: wrap;
         }
 
+        /* ==================== الآلة الحاسبة ==================== */
         .calc-screen {
             background: #000000;
             border: 1.5px solid var(--border-strong);
@@ -664,6 +886,7 @@
             margin-top: 8px;
         }
 
+        /* ==================== المصاريف ==================== */
         .expense-item {
             display: flex;
             justify-content: space-between;
@@ -684,11 +907,12 @@
             margin-left: 10px;
         }
 
+        /* ==================== النوافذ المنبثقة ==================== */
         .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(0, 0, 0, 0.86);
             z-index: 999;
             align-items: center;
             justify-content: center;
@@ -702,7 +926,7 @@
             border: 2px solid var(--border-strong);
             border-radius: 16px;
             width: 100%;
-            max-width: 560px;
+            max-width: 580px;
             padding: 22px;
             max-height: 90vh;
             overflow-y: auto;
@@ -720,7 +944,7 @@
         .modal-header h3 { color: var(--gold); font-size: 17px; font-weight: 900; }
 
         .modal-textarea {
-            min-height: 190px;
+            min-height: 210px;
             resize: vertical;
             line-height: 1.7;
             margin-bottom: 14px;
@@ -742,7 +966,10 @@
         <div class="brand-logo">MA</div>
         <div class="brand-text">
             <h1>المدينة المنورة - محمد أمين</h1>
-            <p>إدارة السوفت وير والحسابات • 01119943360</p>
+            <div class="brand-sub-row">
+                <span>إدارة السوفت وير والحسابات • 01119943360</span>
+                <span class="live-clock-pill" id="liveHeaderClock">--:--</span>
+            </div>
         </div>
     </div>
     <div class="header-actions">
@@ -760,6 +987,20 @@
 </header>
 
 <div class="container">
+    <!-- شريط ملخص الوردية الفوري -->
+    <div class="shift-ribbon">
+        <div class="shift-ribbon-title">
+            <span class="shift-pulse-dot"></span>
+            <span>ملخص الوردية المباشر</span>
+        </div>
+        <div class="shift-metrics">
+            <span>أجهزة اليوم: <strong id="rib-devices" style="color:var(--info);">0</strong></span>
+            <span>كاش الدرج: <strong id="rib-drawer" style="color:var(--success);">0 ج.م</strong></span>
+            <span>الآجل عند الزبائن: <strong id="rib-unpaid" style="color:var(--danger);">0 ج.م</strong></span>
+            <span>صافي الربح: <strong id="rib-profit" style="color:var(--gold);">0 ج.م</strong></span>
+        </div>
+    </div>
+
     <div class="view-nav">
         <button type="button" class="view-btn active" id="navOpsBtn" onclick="switchMainView('operationsView', this)">الشغل والحسابات اليومية</button>
         <button type="button" class="view-btn" id="navCustomersBtn" onclick="switchMainView('customersView', this)">ملفات الزبائن (كل زبون لوحده)</button>
@@ -771,6 +1012,7 @@
         <button type="button" class="btn-outline" style="padding: 4px 10px;" onclick="hideSaveToast()">✕</button>
     </div>
 
+    <!-- ==================== 1. صفحة العمليات والحسابات ==================== -->
     <div id="operationsView" class="view-panel active">
         <div class="day-bar">
             <div class="day-controls">
@@ -785,30 +1027,45 @@
         </div>
 
         <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-title">أجهزة اليوم</div>
+            <div class="stat-card devices-card">
+                <div class="stat-top">
+                    <span class="stat-title">أجهزة اليوم</span>
+                    <span class="stat-icon-badge">📱</span>
+                </div>
                 <div class="stat-value" id="stat-day-total">0</div>
                 <div class="stat-sub">إجمالي الشغل: <span id="stat-day-revenue">0</span> ج.م</div>
             </div>
             <div class="stat-card drawer-card">
-                <div class="stat-title">الكاش في الدرج (اليوم)</div>
+                <div class="stat-top">
+                    <span class="stat-title">الكاش في الدرج (اليوم)</span>
+                    <span class="stat-icon-badge">💵</span>
+                </div>
                 <div class="stat-value" id="stat-day-drawer">0</div>
                 <div class="stat-sub">المدفوع نقدي ناقص المصاريف</div>
             </div>
             <div class="stat-card unpaid-card">
-                <div class="stat-title">آجل / لم يتم الدفع (الكل)</div>
+                <div class="stat-top">
+                    <span class="stat-title">آجل / لم يتم الدفع (الكل)</span>
+                    <span class="stat-icon-badge">⏳</span>
+                </div>
                 <div class="stat-value" id="stat-all-unpaid">0</div>
                 <div class="stat-sub">عند <span id="stat-unpaid-customers">0</span> زبون</div>
             </div>
             <div class="stat-card expense-card">
-                <div class="stat-title">تكلفة السيرفر + مصاريف العمال</div>
+                <div class="stat-top">
+                    <span class="stat-title">التكاليف ومصاريف العمال</span>
+                    <span class="stat-icon-badge">🧾</span>
+                </div>
                 <div class="stat-value" id="stat-day-expenses-all">0</div>
                 <div class="stat-sub">كريدت: <span id="stat-day-cost">0</span> • عمال: <span id="stat-day-petty">0</span></div>
             </div>
             <div class="stat-card profit">
-                <div class="stat-title">صافي ربح اليوم</div>
+                <div class="stat-top">
+                    <span class="stat-title">صافي ربح اليوم</span>
+                    <span class="stat-icon-badge">★</span>
+                </div>
                 <div class="stat-value" id="stat-day-profit">0</div>
-                <div class="stat-sub">الربح الصافي بعد كل التكاليف</div>
+                <div class="stat-sub" id="stat-profit-compare">مقارنة بأمس: —</div>
             </div>
         </div>
 
@@ -817,108 +1074,125 @@
                 <div class="panel">
                     <div class="panel-title">
                         <span>+ تسجيل جهاز جديد</span>
+                        <button type="button" class="mini-action-link" onclick="fillLastRecordData()">تكرار آخر عملية</button>
                     </div>
 
                     <form id="deviceForm" onsubmit="addRecord(event)">
-                        <div class="form-group">
-                            <div class="label-row">
-                                <label style="margin-bottom:0;">اسم الزبون أو المحل *</label>
-                                <button type="button" class="mini-action-link" onclick="fillLastRecordData()">تكرار آخر عملية</button>
+                        <!-- القسم 1: بيانات الزبون -->
+                        <div class="form-section-box">
+                            <div class="form-section-label">
+                                <span>1. بيانات الزبون</span>
                             </div>
-                            <input type="text" id="clientName" list="existingClientsList" required oninput="onClientNameTyped()" placeholder="اكتب اسم الزبون...">
-                            <datalist id="existingClientsList"></datalist>
-                        </div>
+                            <div class="form-group">
+                                <label>اسم الزبون أو المحل * (يتعمله ملف لوحده)</label>
+                                <input type="text" id="clientName" list="existingClientsList" required oninput="onClientNameTyped()" placeholder="اكتب اسم الزبون...">
+                                <datalist id="existingClientsList"></datalist>
 
-                        <div class="row-2">
-                            <div class="form-group">
-                                <label>رقم الهاتف / واتساب</label>
-                                <input type="text" id="clientPhone" placeholder="01xxxxxxxxx">
+                                <!-- بطاقة استدعاء فوري عند تطابق اسم زبون -->
+                                <div class="instant-customer-card" id="instantCustomerCard"></div>
                             </div>
-                            <div class="form-group">
-                                <label>نوع الزبون</label>
-                                <select id="clientType">
-                                    <option value="cash">زبون عادي</option>
-                                    <option value="merchant">تاجر / محل</option>
-                                </select>
-                            </div>
-                        </div>
 
-                        <div class="row-2">
-                            <div class="form-group">
-                                <label>براند الموبايل</label>
-                                <select id="deviceBrand">
-                                    <option value="غير معروف">غير معروف</option>
-                                    <option value="Samsung">Samsung</option>
-                                    <option value="iPhone">iPhone / Apple</option>
-                                    <option value="Redmi / Xiaomi">Redmi / Xiaomi</option>
-                                    <option value="Realme">Realme</option>
-                                    <option value="Oppo">Oppo</option>
-                                    <option value="Vivo">Vivo</option>
-                                    <option value="Infinix">Infinix</option>
-                                    <option value="Tecno">Tecno</option>
-                                    <option value="Huawei">Huawei</option>
-                                    <option value="Honor">Honor</option>
-                                    <option value="Nokia">Nokia</option>
-                                    <option value="Motorola">Motorola</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <div class="label-row">
-                                    <label style="margin-bottom:0;">الموديل / موديل غريب *</label>
-                                    <button type="button" class="mini-action-link" onclick="saveCurrentModelToPreset()">+ حفظ الموديل</button>
+                            <div class="row-2">
+                                <div class="form-group">
+                                    <label>رقم الهاتف / واتساب</label>
+                                    <input type="text" id="clientPhone" placeholder="01xxxxxxxxx">
                                 </div>
-                                <input type="text" id="deviceModel" list="customModelsList" required placeholder="اكتب أي موديل غريب أو غير معروف">
-                                <datalist id="customModelsList"></datalist>
+                                <div class="form-group">
+                                    <label>نوع الزبون</label>
+                                    <select id="clientType">
+                                        <option value="cash">زبون عادي</option>
+                                        <option value="merchant">تاجر / محل</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label>الخدمة المطلوبة *</label>
-                            <input type="text" id="serviceType" required placeholder="مثال: تخطي حساب FRP / سوفت رسمي">
-                            <div class="quick-services">
-                                <button type="button" class="chip-btn" onclick="applyQuickService('FRP Bypass')">FRP Bypass</button>
-                                <button type="button" class="chip-btn" onclick="applyQuickService('سوفت رسمي')">سوفت رسمي</button>
-                                <button type="button" class="chip-btn" onclick="applyQuickService('تخطي حساب')">تخطي حساب</button>
-                                <button type="button" class="chip-btn" onclick="applyQuickService('فك شفرة')">فك شفرة</button>
-                                <button type="button" class="chip-btn" onclick="applyQuickService('تعريب')">تعريب</button>
+                        <!-- القسم 2: بيانات الجهاز والخدمة -->
+                        <div class="form-section-box">
+                            <div class="form-section-label">
+                                <span>2. الجهاز والخدمة</span>
+                                <button type="button" class="mini-action-link" onclick="saveCurrentModelToPreset()">+ حفظ الموديل الغريب</button>
                             </div>
-                        </div>
+                            <div class="row-2">
+                                <div class="form-group">
+                                    <label>براند الموبايل</label>
+                                    <select id="deviceBrand">
+                                        <option value="غير معروف">غير معروف</option>
+                                        <option value="Samsung">Samsung</option>
+                                        <option value="iPhone">iPhone / Apple</option>
+                                        <option value="Redmi / Xiaomi">Redmi / Xiaomi</option>
+                                        <option value="Realme">Realme</option>
+                                        <option value="Oppo">Oppo</option>
+                                        <option value="Vivo">Vivo</option>
+                                        <option value="Infinix">Infinix</option>
+                                        <option value="Tecno">Tecno</option>
+                                        <option value="Huawei">Huawei</option>
+                                        <option value="Honor">Honor</option>
+                                        <option value="Nokia">Nokia</option>
+                                        <option value="Motorola">Motorola</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>الموديل / موديل غريب *</label>
+                                    <input type="text" id="deviceModel" list="customModelsList" required placeholder="اكتب أي موديل غريب أو غير معروف">
+                                    <datalist id="customModelsList"></datalist>
+                                </div>
+                            </div>
 
-                        <div class="row-2">
                             <div class="form-group">
-                                <label>السعر للزبون (ج.م) *</label>
-                                <input type="number" id="price" required min="0" value="0">
-                            </div>
-                            <div class="form-group">
-                                <label>تكلفة كريدت / سيرفر (ج.م)</label>
-                                <input type="number" id="cost" min="0" value="0">
-                            </div>
-                        </div>
-
-                        <div class="row-2">
-                            <div class="form-group">
-                                <label>حالة الدفع *</label>
-                                <select id="paymentStatus" onchange="syncPaymentMethodDefault()">
-                                    <option value="paid">تم الدفع</option>
-                                    <option value="credit">آجل - لم يتم الدفع</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>طريقة الدفع</label>
-                                <select id="paymentMethod" onchange="onPaymentMethodChange('paymentStatus', 'paymentMethod')">
-                                    <option value="نقدي">نقدي (كاش)</option>
-                                    <option value="محفظة إلكترونية">محفظة إلكترونية</option>
-                                    <option value="لم يتم الدفع">لم يتم الدفع (آجل)</option>
-                                </select>
+                                <label>الخدمة المطلوبة *</label>
+                                <input type="text" id="serviceType" required placeholder="مثال: تخطي حساب FRP / سوفت رسمي">
+                                <div class="quick-services">
+                                    <button type="button" class="chip-btn" onclick="applyQuickService('FRP Bypass')">FRP Bypass</button>
+                                    <button type="button" class="chip-btn" onclick="applyQuickService('سوفت رسمي')">سوفت رسمي</button>
+                                    <button type="button" class="chip-btn" onclick="applyQuickService('تخطي حساب')">تخطي حساب</button>
+                                    <button type="button" class="chip-btn" onclick="applyQuickService('فك شفرة')">فك شفرة</button>
+                                    <button type="button" class="chip-btn" onclick="applyQuickService('تعريب')">تعريب</button>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label>ملاحظة سرية / باسورد الجهاز (لا تظهر للزبون)</label>
-                            <input type="text" id="secretNote" placeholder="رمز القفل أو ملحوظة خاصة">
+                        <!-- القسم 3: الحساب والدفع -->
+                        <div class="form-section-box">
+                            <div class="form-section-label">
+                                <span>3. الحساب والدفع</span>
+                            </div>
+                            <div class="row-2">
+                                <div class="form-group">
+                                    <label>السعر للزبون (ج.م) *</label>
+                                    <input type="number" id="price" required min="0" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label>تكلفة كريدت / سيرفر (ج.م)</label>
+                                    <input type="number" id="cost" min="0" value="0">
+                                </div>
+                            </div>
+
+                            <div class="row-2">
+                                <div class="form-group">
+                                    <label>حالة الدفع *</label>
+                                    <select id="paymentStatus" onchange="syncPaymentMethodDefault()">
+                                        <option value="paid">تم الدفع</option>
+                                        <option value="credit">آجل - لم يتم الدفع</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>طريقة الدفع</label>
+                                    <select id="paymentMethod" onchange="onPaymentMethodChange('paymentStatus', 'paymentMethod')">
+                                        <option value="نقدي">نقدي (كاش)</option>
+                                        <option value="محفظة إلكترونية">محفظة إلكترونية</option>
+                                        <option value="لم يتم الدفع">لم يتم الدفع (آجل)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>ملاحظة سرية / باسورد الجهاز (لا تظهر للزبون)</label>
+                                <input type="text" id="secretNote" placeholder="رمز القفل أو ملحوظة خاصة">
+                            </div>
                         </div>
 
-                        <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; padding: 12px; font-size: 15px;">
+                        <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; padding: 13px; font-size: 15px;">
                             حفظ الجهاز في حساب الزبون
                         </button>
                     </form>
@@ -998,10 +1272,11 @@
         </div>
     </div>
 
+    <!-- ==================== 2. صفحة ملفات الزبائن (كل زبون لوحده) ==================== -->
     <div id="customersView" class="view-panel">
         <div class="panel" style="margin-bottom: 18px;">
             <div class="panel-title">
-                <span>ملفات الزبائن — كل زبون ليه خانة وبيانات لوحده</span>
+                <span>ملفات الزبائن — كل زبون ليه بطاقة وبيانات مستقلة</span>
                 <span id="customersSummaryBadge" style="font-size: 14px; color: var(--text-soft);"></span>
             </div>
             <div class="row-2" style="align-items: center;">
@@ -1017,6 +1292,7 @@
         <div class="customers-grid" id="customersCardsGrid"></div>
     </div>
 
+    <!-- ==================== 3. صفحة مصاريف العمال ==================== -->
     <div id="expensesView" class="view-panel">
         <div class="main-grid">
             <div class="panel">
@@ -1051,6 +1327,7 @@
     </div>
 </div>
 
+<!-- نافذة تفاصيل زبون واحد بالكامل -->
 <div class="modal-backdrop" id="customerDetailModal">
     <div class="modal-box" style="max-width: 680px;">
         <div class="modal-header">
@@ -1064,6 +1341,7 @@
     </div>
 </div>
 
+<!-- نافذة واتساب -->
 <div class="modal-backdrop" id="waModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1082,6 +1360,7 @@
     </div>
 </div>
 
+<!-- نافذة تعديل سجل -->
 <div class="modal-backdrop" id="editModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1189,6 +1468,7 @@
     </div>
 </div>
 
+<!-- نافذة تقفيل اليوم -->
 <div class="modal-backdrop" id="closingModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1224,6 +1504,13 @@
     let expenses = JSON.parse(localStorage.getItem('amin_software_expenses')) || [];
     let toolsList = JSON.parse(localStorage.getItem('amin_tools_db')) || [];
     let nextTicketNo = parseInt(localStorage.getItem('amin_next_ticket'), 10) || 101;
+
+    function updateLiveHeaderClock() {
+        const el = document.getElementById('liveHeaderClock');
+        if (!el) return;
+        const now = new Date();
+        el.innerText = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    }
 
     function getSupabaseHeaders(extra = {}) {
         return {
@@ -1337,6 +1624,7 @@
         document.getElementById('cost').value = last.cost || 0;
         document.getElementById('deviceBrand').value = 'غير معروف';
         document.getElementById('deviceModel').value = '';
+        onClientNameTyped();
         document.getElementById('deviceModel').focus();
         showSaveToast(`تم نقل بيانات آخر عملية (${last.clientName}) — اكتب الموديل الجديد.`);
     }
@@ -1438,8 +1726,12 @@
     }
 
     function onClientNameTyped() {
+        const card = document.getElementById('instantCustomerCard');
         const val = (document.getElementById('clientName').value || '').trim().toLowerCase();
-        if (!val) return;
+        if (!val) {
+            if (card) card.classList.remove('show');
+            return;
+        }
         const customers = buildCustomersDirectory();
         const found = customers.find(c => c.key === val);
         if (found) {
@@ -1451,6 +1743,28 @@
             if (typeEl) {
                 typeEl.value = found.clientType || 'cash';
             }
+            if (card) {
+                const lastDev = found.items[0];
+                const escapedName = found.name.replace(/'/g, "\\'");
+                card.innerHTML = `
+                    <div class="instant-cust-top">
+                        <strong style="color:var(--gold);">زبون مسجل (${found.items.length} زيارة)</strong>
+                        ${found.unpaidAmount > 0
+                            ? `<span class="tag-unpaid">عليه آجل: ${maskNum(found.unpaidAmount)} ج.م</span>`
+                            : `<span class="tag-paid">حسابه خالص</span>`}
+                    </div>
+                    <div style="color:var(--text-soft);">
+                        آخر جهاز: <strong>${lastDev ? lastDev.deviceModel : '-'}</strong> (${lastDev ? lastDev.serviceType : '-'})
+                    </div>
+                    <div class="instant-cust-actions">
+                        <button type="button" class="mini-action-link" onclick="openCustomerDetailModal('${escapedName}')">فتح ملف الزبون</button>
+                        ${found.unpaidAmount > 0 ? `<button type="button" class="mini-action-link" style="color:var(--success); border-color:var(--success);" onclick="settleSingleCustomer('${escapedName}')">تحصيل الآجل</button>` : ''}
+                    </div>
+                `;
+                card.classList.add('show');
+            }
+        } else if (card) {
+            card.classList.remove('show');
         }
     }
 
@@ -1474,6 +1788,7 @@
         document.getElementById('paymentStatus').value = 'paid';
         document.getElementById('paymentMethod').value = 'نقدي';
         document.getElementById('secretNote').value = '';
+        onClientNameTyped();
 
         const modelInput = document.getElementById('deviceModel');
         if (modelInput) {
@@ -1502,6 +1817,7 @@
             }
         });
         saveToStorage();
+        onClientNameTyped();
         showSaveToast(`تم تسوية وتحصيل حساب الزبون "${customerName}" بالكامل.`);
         if (document.getElementById('customerDetailModal').classList.contains('show')) {
             openCustomerDetailModal(customerName);
@@ -1515,6 +1831,8 @@
         if (!cust) return;
 
         document.getElementById('custModalTitle').innerText = `ملف الزبون: ${cust.name}`;
+        const paidPct = cust.totalAmount > 0 ? Math.min(100, Math.round((cust.paidAmount / cust.totalAmount) * 100)) : 100;
+
         const rowsHtml = cust.items.map(r => {
             const unpaid = isUnpaidStatus(r);
             const brand = detectBrandFromModel(r.deviceModel, r.deviceBrand);
@@ -1538,9 +1856,16 @@
         const escapedName = cust.name.replace(/'/g, "\\'");
 
         document.getElementById('custModalBody').innerHTML = `
-            <div style="margin-bottom: 12px; font-size: 14px; color: var(--text-soft);">
-                رقم الهاتف: <strong style="color:var(--text-white);">${cust.phone || 'غير مسجل'}</strong> •
-                النوع: <strong style="color:var(--gold);">${cust.clientType === 'merchant' ? 'تاجر / محل' : 'زبون عادي'}</strong>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom: 12px; font-size: 14px; color: var(--text-soft);">
+                <div>رقم الهاتف: <strong style="color:var(--text-white);">${cust.phone || 'غير مسجل'}</strong></div>
+                <span class="tag-type">${cust.clientType === 'merchant' ? 'تاجر / محل' : 'زبون عادي'}</span>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:4px;">
+                    <span>نسبة السداد</span>
+                    <strong style="color:var(--success);">${paidPct}%</strong>
+                </div>
+                <div class="pay-progress-wrap"><div class="pay-progress-fill" style="width:${paidPct}%;"></div></div>
             </div>
             <div class="customer-money-row" style="margin-bottom: 14px;">
                 <div>
@@ -1557,7 +1882,7 @@
                 </div>
             </div>
             <div style="font-weight:800; color:var(--gold); margin-bottom:8px;">سجل أجهزة هذا الزبون (${cust.items.length}):</div>
-            <div class="customer-devices-mini" style="max-height: 280px;">${rowsHtml}</div>
+            <div class="customer-devices-mini" style="max-height: 260px;">${rowsHtml}</div>
             <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
                 <button type="button" class="btn-gold" style="flex:1; justify-content:center; padding:10px; font-size:14px;" onclick="startNewDeviceForCustomer('${escapedName}')">
                     + إضافة جهاز جديد لهذا الزبون
@@ -1611,6 +1936,7 @@
         grid.innerHTML = filtered.map(c => {
             const hasDebt = c.unpaidAmount > 0;
             const escapedName = c.name.replace(/'/g, "\\'");
+            const paidPct = c.totalAmount > 0 ? Math.min(100, Math.round((c.paidAmount / c.totalAmount) * 100)) : 100;
             const miniList = c.items.slice(0, 4).map(r => {
                 const unpaid = isUnpaidStatus(r);
                 return `
@@ -1630,12 +1956,15 @@
                             <div class="customer-card-name">${c.name}</div>
                             <div class="customer-card-phone">${c.phone || 'بدون رقم هاتف'} • ${c.items.length} جهاز</div>
                         </div>
-                        <div>
+                        <div style="text-align:left;">
                             ${hasDebt
                                 ? `<span class="tag-unpaid">آجل - لم يتم الدفع</span>`
                                 : `<span class="tag-paid">تم الدفع</span>`}
+                            <div style="margin-top:4px;"><span class="tag-type">${c.clientType === 'merchant' ? 'تاجر / محل' : 'زبون عادي'}</span></div>
                         </div>
                     </div>
+
+                    <div class="pay-progress-wrap"><div class="pay-progress-fill" style="width:${paidPct}%;"></div></div>
 
                     <div class="customer-money-row">
                         <div>
@@ -2024,6 +2353,7 @@
         showSaveToast(`تم حفظ الجهاز #${newRecord.ticketNo} (${finalModel}) في ملف الزبون "${clientName}"`);
         document.getElementById('deviceForm').reset();
         document.getElementById('deviceBrand').value = 'غير معروف';
+        document.getElementById('instantCustomerCard').classList.remove('show');
     }
 
     function updateStatus(id, newStatus) {
@@ -2059,6 +2389,10 @@
         const dayDrawer = calcDayDrawerCash(selectedDateISO);
         const dayProfit = calcDayRealProfit(selectedDateISO);
 
+        const prevISO = getShiftDateISO(selectedDateISO, -1);
+        const prevProfit = calcDayRealProfit(prevISO);
+        const diff = dayProfit - prevProfit;
+
         const customers = buildCustomersDirectory();
         const debtCustomers = customers.filter(c => c.unpaidAmount > 0);
         const allUnpaid = debtCustomers.reduce((s, c) => s + c.unpaidAmount, 0);
@@ -2072,6 +2406,25 @@
         document.getElementById('stat-day-cost').innerText = maskNum(dayCost);
         document.getElementById('stat-day-petty').innerText = maskNum(dayPetty);
         document.getElementById('stat-day-profit').innerText = maskNum(dayProfit);
+
+        // تحديث شريط الوردية العلوي
+        document.getElementById('rib-devices').innerText = dayRecords.length;
+        document.getElementById('rib-drawer').innerText = `${maskNum(dayDrawer)} ج.م`;
+        document.getElementById('rib-unpaid').innerText = `${maskNum(allUnpaid)} ج.م`;
+        document.getElementById('rib-profit').innerText = `${maskNum(dayProfit)} ج.م`;
+
+        const compEl = document.getElementById('stat-profit-compare');
+        if (compEl) {
+            if (privacyHidden) {
+                compEl.innerText = 'مقارنة بأمس: ••••';
+            } else if (diff > 0) {
+                compEl.innerHTML = `مقارنة بأمس: <span style="color:var(--success);">+${diff.toLocaleString()} ج.م</span>`;
+            } else if (diff < 0) {
+                compEl.innerHTML = `مقارنة بأمس: <span style="color:var(--danger);">${diff.toLocaleString()} ج.م</span>`;
+            } else {
+                compEl.innerText = 'مقارنة بأمس: متساوي';
+            }
+        }
 
         const unpaidCount = records.filter(r => isUnpaidStatus(r)).length;
         document.getElementById('unpaidTabBtn').innerText = unpaidCount > 0 ? `آجل - لم يتم الدفع (${unpaidCount})` : 'آجل - لم يتم الدفع';
@@ -2405,6 +2758,8 @@
     window.addEventListener('online', () => pullFromCloud(false));
     window.addEventListener('offline', refreshUI);
 
+    updateLiveHeaderClock();
+    setInterval(updateLiveHeaderClock, 15000);
     syncCalcUI();
     initDateInput();
     document.getElementById('privacyBtn').innerText = privacyHidden ? 'إظهار الأرقام' : 'إخفاء الأرقام';
