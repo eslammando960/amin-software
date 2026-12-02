@@ -72,21 +72,21 @@
         .brand { display: flex; align-items: center; gap: 14px; }
 
         .brand-logo {
-            width: 58px;
-            height: 58px;
+            width: 56px;
+            height: 56px;
             border: 1.5px solid var(--gold-border);
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: radial-gradient(circle at center, rgba(245, 197, 66, 0.16), rgba(10, 10, 10, 0.96));
-            box-shadow: 0 0 20px rgba(245, 197, 66, 0.18);
+            box-shadow: 0 0 20px rgba(245, 197, 66, 0.16);
             flex-shrink: 0;
             padding: 4px;
         }
 
         .brand-logo svg { width: 100%; height: 100%; display: block; }
-        .brand-text h1 { font-size: 20px; color: var(--text-white); font-weight: 900; }
+        .brand-text h1 { font-size: 19.5px; color: var(--text-white); font-weight: 900; }
 
         .brand-sub-row {
             display: flex;
@@ -233,14 +233,15 @@
         .pay-toggle-btn.active-partial { background: var(--warning-dim); border-color: var(--warning); color: #fcd34d; }
         .pay-toggle-btn.active-credit { background: var(--danger-dim); border-color: var(--danger); color: #ff9999; }
 
-        .container { max-width: 1440px; margin: 20px auto; padding: 0 18px; }
+        .container { max-width: 1400px; margin: 20px auto; padding: 0 18px; }
 
+        /* شريط ملخص علوي نظيف ومختصر */
         .shift-ribbon {
             background: linear-gradient(90deg, #0d0d0d 0%, #14120a 50%, #0d0d0d 100%);
             border: 1.5px solid var(--gold-border);
             border-radius: 14px;
             padding: 12px 18px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -258,15 +259,15 @@
             box-shadow: 0 0 8px var(--success);
         }
 
-        .shift-metrics { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+        .shift-metrics { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; font-weight: 700; color: var(--text-soft); }
         .shift-metrics span strong { font-size: 14.5px; font-weight: 900; }
 
         .daily-target-card {
             background: #0c0c0c;
-            border: 1.5px solid var(--border-strong);
+            border: 1.5px solid var(--border);
             border-radius: 14px;
-            padding: 12px 16px;
-            margin-bottom: 12px;
+            padding: 11px 16px;
+            margin-bottom: 16px;
         }
 
         .daily-target-top {
@@ -277,11 +278,11 @@
             gap: 8px;
             font-size: 13px;
             font-weight: 800;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
         }
 
         .target-bar-bg {
-            height: 11px;
+            height: 10px;
             background: var(--bg-input);
             border-radius: 999px;
             overflow: hidden;
@@ -297,40 +298,15 @@
 
         .target-bar-fill.achieved { background: linear-gradient(90deg, #eab308, #ffe07d); }
 
-        .smart-advisor-bar {
-            background: #0d0d0d;
-            border: 1.5px solid var(--border-strong);
-            border-radius: 14px;
-            padding: 12px 16px;
-            margin-bottom: 18px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 10px;
-        }
-
-        .advisor-chip {
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 8px 12px;
-            font-size: 12.5px;
-            color: var(--text-soft);
-            font-weight: 700;
-        }
-
-        .advisor-chip.warn { border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.08); color: #fde68a; }
-        .advisor-chip.alert { border-color: rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.08); color: #fecaca; }
-        .advisor-chip.good { border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.08); color: #bbf7d0; }
-
         .view-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
 
         .view-btn {
             background: var(--bg-card);
             border: 2px solid var(--border);
             color: var(--text-soft);
-            padding: 11px 20px;
+            padding: 10px 18px;
             border-radius: 12px;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 800;
         }
 
@@ -367,8 +343,8 @@
             background-color: var(--bg-card);
             border: 1.5px solid var(--border);
             border-radius: 14px;
-            padding: 13px 18px;
-            margin-bottom: 18px;
+            padding: 12px 18px;
+            margin-bottom: 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -386,12 +362,12 @@
             font-size: 14px;
         }
 
-        .day-badge { font-size: 14.5px; color: var(--text-soft); font-weight: 700; }
-        .day-badge strong { color: var(--gold); font-size: 15.5px; }
+        .day-badge { font-size: 14px; color: var(--text-soft); font-weight: 700; }
+        .day-badge strong { color: var(--gold); font-size: 15px; }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 14px;
             margin-bottom: 20px;
         }
@@ -445,7 +421,7 @@
         .stat-card.expense-card .stat-icon-badge { background: var(--warning-dim); color: var(--warning); }
         .stat-card.profit .stat-icon-badge { background: var(--gold-dim); color: var(--gold); }
 
-        .stat-value { font-size: 25px; font-weight: 900; color: var(--text-white); line-height: 1.25; }
+        .stat-value { font-size: 24px; font-weight: 900; color: var(--text-white); line-height: 1.25; }
         .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 6px; font-weight: 700; }
 
         .stat-card.profit .stat-value { color: var(--gold); }
@@ -454,7 +430,7 @@
         .stat-card.unpaid-card .stat-value { color: var(--danger); }
         .stat-card.expense-card .stat-value { color: var(--warning); }
 
-        .main-grid { display: grid; grid-template-columns: 425px 1fr; gap: 20px; align-items: start; }
+        .main-grid { display: grid; grid-template-columns: 420px 1fr; gap: 20px; align-items: start; }
         @media (max-width: 1060px) { .main-grid { grid-template-columns: 1fr; } }
 
         .left-stack { display: flex; flex-direction: column; gap: 18px; }
@@ -616,7 +592,7 @@
         .ob-box span { display: block; font-size: 11.5px; color: var(--text-muted); }
         .ob-box strong { font-size: 15px; font-weight: 900; color: var(--gold); }
 
-        .analytics-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+        .analytics-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
 
         .analytics-box {
             background: var(--bg-card-elevated);
@@ -625,7 +601,7 @@
             padding: 16px;
         }
 
-        .analytics-box h4 { color: var(--gold); font-size: 15px; font-weight: 900; margin-bottom: 12px; }
+        .analytics-box h4 { color: var(--gold); font-size: 14.5px; font-weight: 900; margin-bottom: 12px; }
 
         .weekday-row {
             display: flex;
@@ -1048,7 +1024,7 @@
     <div class="shift-ribbon">
         <div class="shift-ribbon-title">
             <span class="shift-pulse-dot"></span>
-            <span>ملخص الوردية والمؤشرات</span>
+            <span id="shiftHeatLabel">ملخص اليوم</span>
         </div>
         <div class="shift-metrics">
             <span>أجهزة اليوم: <strong id="rib-devices" style="color:var(--info);">0</strong></span>
@@ -1069,11 +1045,9 @@
         </div>
     </div>
 
-    <div class="smart-advisor-bar" id="smartAdvisorBar"></div>
-
     <div class="view-nav">
         <button type="button" class="view-btn active" id="navOpsBtn" onclick="switchMainView('operationsView', this)">الشغل والحسابات اليومية</button>
-        <button type="button" class="view-btn" id="navCustomersBtn" onclick="switchMainView('customersView', this)">ملفات الزبائن (كل زبون لوحده)</button>
+        <button type="button" class="view-btn" id="navCustomersBtn" onclick="switchMainView('customersView', this)">ملفات الزبائن</button>
         <button type="button" class="view-btn" id="navAnalyticsBtn" onclick="switchMainView('analyticsView', this)">التحليلات والرادار</button>
         <button type="button" class="view-btn" id="navBoxesBtn" onclick="switchMainView('boxesView', this)">الإيجار والمرتب والبوكسات</button>
         <button type="button" class="view-btn" id="navExpensesBtn" onclick="switchMainView('expensesView', this)">مصاريف العمال</button>
@@ -1105,7 +1079,7 @@
                     <span class="stat-icon-badge">📱</span>
                 </div>
                 <div class="stat-value" id="stat-day-total">0</div>
-                <div class="stat-sub">شغل اليوم: <span id="stat-day-revenue">0</span> • محصل اليوم: <span id="stat-day-collected">0</span></div>
+                <div class="stat-sub">شغل اليوم: <span id="stat-day-revenue">0</span> • محصل: <span id="stat-day-collected">0</span></div>
             </div>
             <div class="stat-card drawer-card">
                 <div class="stat-top">
@@ -1113,7 +1087,7 @@
                     <span class="stat-icon-badge">💵</span>
                 </div>
                 <div class="stat-value" id="stat-day-drawer">0</div>
-                <div class="stat-sub" id="stat-cash-vs-credit">كاش مقابل آجل: —</div>
+                <div class="stat-sub" id="stat-cash-vs-credit">الكاش الفعلي في الدرج</div>
             </div>
             <div class="stat-card wallet-card">
                 <div class="stat-top">
@@ -1121,7 +1095,7 @@
                     <span class="stat-icon-badge">📲</span>
                 </div>
                 <div class="stat-value" id="stat-day-wallet">0</div>
-                <div class="stat-sub" id="stat-settlement-flow">حركة السداد: —</div>
+                <div class="stat-sub" id="stat-settlement-flow">تحصيلات المحفظة اليوم</div>
             </div>
             <div class="stat-card unpaid-card">
                 <div class="stat-top">
@@ -1253,7 +1227,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label>طريقة الحل / الأداة المستخدمة (قاعدة بياناتك السرية)</label>
+                                <label>طريقة الحل / الأداة المستخدمة</label>
                                 <input type="text" id="solutionNote" placeholder="مثال: UnlockTool وضع BROM / ملف رسمي...">
                             </div>
                         </div>
@@ -1398,7 +1372,7 @@
     <div id="customersView" class="view-panel">
         <div class="panel" style="margin-bottom: 18px;">
             <div class="panel-title">
-                <span>ملفات الزبائن — كل زبون ليه بطاقة وبيانات مستقلة</span>
+                <span>ملفات الزبائن</span>
                 <span id="customersSummaryBadge" style="font-size: 14px; color: var(--text-soft);"></span>
             </div>
             <div class="row-2" style="align-items: center;">
@@ -1418,8 +1392,8 @@
     <div id="analyticsView" class="view-panel">
         <div class="panel">
             <div class="panel-title">
-                <span>التحليلات والرادار ولوحات المتابعة الذكية</span>
-                <span style="font-size: 12.5px; color: var(--text-muted);">مفصول بالكامل عن شاشة الشغل اليومي</span>
+                <span>التحليلات والرادار</span>
+                <span style="font-size: 12.5px; color: var(--text-muted);">مرتبة في كروت واضحة ومستقلة</span>
             </div>
             <div class="analytics-grid-2" id="advancedAnalyticsSection"></div>
         </div>
@@ -1718,7 +1692,7 @@
 <div class="modal-backdrop" id="closingModal">
     <div class="modal-box">
         <div class="modal-header">
-            <h3>تقرير تقفيل اليوم (الوضع الصارم)</h3>
+            <h3>تقرير تقفيل اليوم</h3>
             <button type="button" class="btn-outline" style="padding: 4px 10px;" onclick="closeClosingModal()">✕</button>
         </div>
         <textarea id="closingReportText" class="modal-textarea" readonly></textarea>
@@ -1907,7 +1881,6 @@
             }
         }
 
-        // 1. لوحة حالة الأداة / الكريدت + كاشف النزيف الصامت
         const serviceStats = new Map();
         const modelReturnStats = new Map();
         records.forEach(r => {
@@ -1946,7 +1919,6 @@
                 : `<div style="color:#86efac; font-size:12.5px; font-weight:800;">• لا يوجد نزيف كريدت حاد أو مرتجعات مقلقة حالياً</div>`
         ].join('');
 
-        // 2. كشف الفروق بين تقدير الربح والواقع في الدرج + خزنة وهمية للتجار والمحافظ
         const cashSharePct = dayRevenue > 0 ? Math.min(100, Math.round((dayDrawer / dayRevenue) * 100)) : 0;
         const diffEstVsDrawer = Math.max(0, opProfit - dayDrawer);
         const merchantUnpaid = allCustomers.filter(c => c.clientType === 'merchant').reduce((s, c) => s + c.unpaidAmount, 0);
@@ -1966,7 +1938,6 @@
             </div>
         `;
 
-        // 3. سجل الزبون اللي بيجي كتير ويدفع متأخر
         const frequentLateCustomers = allCustomers.filter(c => c.totalDevicesCount >= 2 && c.unpaidAmount > 0);
         const lateCustHtml = frequentLateCustomers.length > 0
             ? frequentLateCustomers.slice(0, 6).map(c => `
@@ -1977,7 +1948,6 @@
             `).join('')
             : `<div style="color:var(--text-muted); font-size:12.5px;">لا يوجد زبائن متكررون عليهم متبقي حالياً.</div>`;
 
-        // 4. ساعة الذروة في المحل
         const hourCounts = new Array(24).fill(0);
         records.forEach(r => {
             const ts = r.createdAt || r.id;
@@ -2004,7 +1974,6 @@
                ${activeHours.map(x => `<div class="weekday-row"><span>الساعة ${x.hr}:00</span><strong style="color:var(--gold);">${x.cnt} جهاز</strong></div>`).join('')}`
             : `<div style="color:var(--text-muted); font-size:12.5px;">سجل أجهزة بأوقات مختلفة لظهور ساعة الذروة.</div>`;
 
-        // 5. مؤشر الأيام الثقيلة vs الأيام الخفيفة
         const byDayMap = new Map();
         records.forEach(r => {
             if (!r.dayKey) return;
@@ -2022,7 +1991,6 @@
                ${lightDays.map(([dk, v]) => `<div class="weekday-row"><span style="color:var(--warning); font-weight:800;">يوم خفيف: ${dk}</span><strong style="color:var(--text-soft);">${maskNum(v.rev)} ج.م (${v.devs} جهاز)</strong></div>`).join('')}`
             : `<div style="color:var(--text-muted); font-size:12.5px;">لا توجد بيانات أيام كافية بعد.</div>`;
 
-        // 6. مقارنة الدخل حسب اليوم في الأسبوع
         const weekdayNames = ['الأحد (إجازة)', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
         const byWeekday = [0, 0, 0, 0, 0, 0, 0];
         records.forEach(r => {
@@ -3542,40 +3510,6 @@
         renderTable();
     }
 
-    function renderSmartAdvisor(dayRecords, dayTotalDevices, dayRevenue, dayCollected, dayDrawer, dayWallet, allUnpaid, dayProfit, freeCount, creditCount) {
-        const bar = document.getElementById('smartAdvisorBar');
-        if (!bar) return;
-
-        const dayIsOff = isDayOff(selectedDateISO);
-        const offLabel = getOffDayName(fixedObligations.offDay);
-        const totalBoxDaily = getTotalBoxesDailyCost();
-
-        let boxAdvice = '';
-        if (dayIsOff) {
-            boxAdvice = `اليوم ${offLabel} (إجازة): لا يتم احتساب قسط إيجار أو مرتب على هذا اليوم.`;
-        } else if (totalBoxDaily > 0) {
-            boxAdvice = dayProfit < totalBoxDaily
-                ? `اليوم هادي / شغل البوكس قليل: ربح اليوم (${maskNum(dayProfit)}) أقل من حصة البوكسات (${maskNum(Math.round(totalBoxDaily))}/يوم) — أجّل التجديد.`
-                : `شغل اليوم يغطي تكلفة البوكسات اليومية (${maskNum(Math.round(totalBoxDaily))} ج.م).`;
-        } else {
-            boxAdvice = dayTotalDevices <= 2
-                ? `تنبيه: اليوم هادي (${dayTotalDevices} أجهزة فقط) — وفر أي مصاريف أو تجديدات غير ضرورية.`
-                : `حركة الشغل نشطة اليوم (${dayTotalDevices} أجهزة).`;
-        }
-
-        const fakeVsRealAdvice = allUnpaid > dayDrawer
-            ? `أرباح آجلة معلقة (${maskNum(allUnpaid)} ج.م) أكبر من كاش الدرج الفعلي (${maskNum(dayDrawer)} ج.م) — راقب التحصيل.`
-            : `السيولة الكاش في الدرج (${maskNum(dayDrawer)} ج.م) متماسكة مقارنة بالآجل (${maskNum(allUnpaid)} ج.م).`;
-
-        const compareCollectedAdvice = `المحصل النهاردة: ${maskNum(dayCollected)} ج.م مقابل شغل النهاردة: ${maskNum(dayRevenue)} ج.م • مجاني: ${freeCount} / كريدت: ${creditCount}`;
-
-        bar.innerHTML = `
-            <div class="advisor-chip ${!dayIsOff && (dayTotalDevices <= 2 || (totalBoxDaily > 0 && dayProfit < totalBoxDaily)) ? 'warn' : 'good'}">${boxAdvice}</div>
-            <div class="advisor-chip ${allUnpaid > dayDrawer ? 'alert' : 'good'}">${fakeVsRealAdvice}</div>
-            <div class="advisor-chip">${compareCollectedAdvice}</div>
-        `;
-    }
-
     function updateStats() {
         const dayRecords = records.filter(r => r.dayKey === selectedDateISO);
         const dayTotalDevices = dayRecords.reduce((s, r) => s + getRecordDeviceCount(r), 0);
@@ -3596,8 +3530,12 @@
         const debtCustomers = customers.filter(c => c.unpaidAmount > 0);
         const allUnpaid = debtCustomers.reduce((s, c) => s + c.unpaidAmount, 0);
 
-        const creditDevicesCount = dayRecords.reduce((s, r) => s + ((parseFloat(r.cost) || 0) > 0 ? getRecordDeviceCount(r) : 0), 0);
-        const freeDevicesCount = Math.max(0, dayTotalDevices - creditDevicesCount);
+        const heatEl = document.getElementById('shiftHeatLabel');
+        if (heatEl) {
+            if (isDayOff(selectedDateISO)) heatEl.innerText = `ملخص اليوم • إجازة (${getOffDayName(fixedObligations.offDay)})`;
+            else if (dayTotalDevices >= 6) heatEl.innerText = `ملخص اليوم • حركة نشطة (${dayTotalDevices} أجهزة)`;
+            else heatEl.innerText = `ملخص اليوم • يوم هادي (${dayTotalDevices} أجهزة)`;
+        }
 
         document.getElementById('dayAvgPriceLabel').innerText = `${maskNum(avgPrice)} ج.م`;
         document.getElementById('stat-day-total').innerText = dayTotalDevices;
@@ -3628,7 +3566,6 @@
         const unpaidCount = records.filter(r => isUnpaidStatus(r)).length;
         document.getElementById('unpaidTabBtn').innerText = unpaidCount > 0 ? `آجل / متبقي (${unpaidCount})` : 'آجل / متبقي';
 
-        renderSmartAdvisor(dayRecords, dayTotalDevices, dayRevenue, dayCollected, dayDrawer, dayWallet, allUnpaid, dayProfit, freeDevicesCount, creditDevicesCount);
         renderAdvancedAnalytics();
     }
 
@@ -3949,7 +3886,7 @@
         const unpaidAll = buildCustomersDirectory().reduce((s, c) => s + c.unpaidAmount, 0);
 
         document.getElementById('closingReportText').value = [
-            `تقفيل يوم (صارم): ${formatDisplayDate(selectedDateISO)}`,
+            `تقفيل يوم: ${formatDisplayDate(selectedDateISO)}`,
             `المدينة المنورة - محمد أمين`,
             `------------------------`,
             `فحص الحالات: جاهز للاستلام (${readyDevices}) • جاري العمل (${workingDevices})`,
