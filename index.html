@@ -1418,7 +1418,7 @@
     <div id="analyticsView" class="view-panel">
         <div class="panel">
             <div class="panel-title">
-                <span>التحليلات والرادار وتوقعات الشهر ومقارنة الأيام</span>
+                <span>التحليلات والرادار ولوحات المتابعة الذكية</span>
                 <span style="font-size: 12.5px; color: var(--text-muted);">مفصول بالكامل عن شاشة الشغل اليومي</span>
             </div>
             <div class="analytics-grid-2" id="advancedAnalyticsSection"></div>
@@ -1718,7 +1718,7 @@
 <div class="modal-backdrop" id="closingModal">
     <div class="modal-box">
         <div class="modal-header">
-            <h3>تقرير تقفيل اليوم</h3>
+            <h3>تقرير تقفيل اليوم (الوضع الصارم)</h3>
             <button type="button" class="btn-outline" style="padding: 4px 10px;" onclick="closeClosingModal()">✕</button>
         </div>
         <textarea id="closingReportText" class="modal-textarea" readonly></textarea>
@@ -1871,14 +1871,21 @@
         const dayRecords = records.filter(r => r.dayKey === selectedDateISO);
         const dayRevenue = dayRecords.reduce((s, r) => s + (parseFloat(r.price) || 0), 0);
         const dayRefunds = dayRecords.reduce((s, r) => s + (parseFloat(r.refund) || 0), 0);
+        const dayCost = dayRecords.reduce((s, r) => s + (parseFloat(r.cost) || 0), 0);
         const dayPetty = getDayExpensesTotal(selectedDateISO);
         const rentDaily = Math.round(getDayRentShare(selectedDateISO));
         const salDaily = Math.round(getDaySalaryShare(selectedDateISO));
         const boxDaily = Math.round(getTotalBoxesDailyCost());
         const realProfitToday = calcDayRealProfit(selectedDateISO);
+        const opProfit = Math.round(calcDayOperatingProfit(selectedDateISO));
+        const dayDrawer = calcDayDrawerCash(selectedDateISO);
+        const dayWallet = getDayWalletCollected(selectedDateISO);
+
+        const allCustomers = buildCustomersDirectory();
+        const allUnpaid = allCustomers.reduce((s, c) => s + c.unpaidAmount, 0);
 
         const targetNeed = Math.max(1, rentDaily + salDaily);
-        const pct = Math.min(100, Math.round((Math.max(0, calcDayOperatingProfit(selectedDateISO)) / targetNeed) * 100));
+        const pct = Math.min(100, Math.round((Math.max(0, opProfit) / targetNeed) * 100));
         const targetTextEl = document.getElementById('dailyTargetStatusText');
         const targetPctEl = document.getElementById('dailyTargetPctText');
         const targetBarEl = document.getElementById('dailyTargetBarFill');
@@ -1890,7 +1897,7 @@
                 targetBarEl.style.width = `100%`;
                 targetBarEl.classList.add('achieved');
             } else {
-                const remTarget = Math.max(0, targetNeed - Math.max(0, calcDayOperatingProfit(selectedDateISO)));
+                const remTarget = Math.max(0, targetNeed - Math.max(0, opProfit));
                 targetTextEl.innerText = remTarget === 0
                     ? `تم تغطية تارجت اليوم (إيجار + مرتب: ${maskNum(targetNeed)} ج.م) — اللي جاي في جيبك`
                     : `تارجت اليوم (إيجار + مرتب: ${maskNum(targetNeed)} ج.م) — متبقي للتغطية: ${maskNum(remTarget)} ج.م`;
@@ -1900,6 +1907,7 @@
             }
         }
 
+        // 1. لوحة حالة الأداة / الكريدت + كاشف النزيف الصامت
         const serviceStats = new Map();
         const modelReturnStats = new Map();
         records.forEach(r => {
@@ -1917,27 +1925,104 @@
             }
         });
 
+        const totalAllCredit = records.reduce((s, r) => s + (parseFloat(r.cost) || 0), 0);
+        const totalAllRev = records.reduce((s, r) => s + (parseFloat(r.price) || 0), 0);
+        const creditCoveragePct = totalAllRev > 0 ? Math.min(100, Math.round((totalAllCredit / totalAllRev) * 100)) : 0;
+
         const creditDrainItems = Array.from(serviceStats.entries())
             .filter(([, v]) => v.count >= 2 && v.cost > v.rev * 0.65)
-            .map(([k, v]) => `تنبيه كريدت في خدمة «${k}»: كريدت ${v.cost} مقابل دخل ${v.rev}`);
+            .map(([k, v]) => `نزيف كريدت في خدمة «${k}»: كريدت ${v.cost} مقابل دخل ${v.rev}`);
 
         const repeatedReturns = Array.from(modelReturnStats.entries())
             .filter(([, cnt]) => cnt >= 2)
-            .map(([mdl, cnt]) => `رادار مرتجعات: الموديل «${mdl}» تكرر مرتجع ${cnt} مرات`);
+            .map(([mdl, cnt]) => `مرتجعات متكررة: «${mdl}» (${cnt} مرات)`);
 
-        const nowMs = Date.now();
-        const inactiveCustomers = buildCustomersDirectory().filter(c => {
-            const lastItem = c.items[0];
-            if (!lastItem) return false;
-            const daysAgo = (nowMs - (lastItem.id || nowMs)) / 86400000;
-            return daysAgo >= 14;
+        const silentBleedHtml = [
+            `<div style="font-size:12.5px; color:var(--text-soft); margin-bottom:6px;">• كريدت اليوم: <strong style="color:var(--warning);">${maskNum(dayCost)} ج.م</strong> • إجمالي الكريدت: <strong>${maskNum(totalAllCredit)} ج.م</strong> (${creditCoveragePct}% من الدخل)</div>`,
+            ...creditDrainItems.map(t => `<div style="color:#fca5a5; font-size:12.5px; margin-bottom:6px; font-weight:800;">• ${t}</div>`),
+            ...repeatedReturns.map(t => `<div style="color:#fde68a; font-size:12.5px; margin-bottom:6px; font-weight:800;">• ${t}</div>`),
+            allUnpaid > dayDrawer
+                ? `<div style="color:#fecaca; font-size:12.5px; margin-bottom:6px; font-weight:800;">• تنبيه آجل: المتبقي عند الزبائن (${maskNum(allUnpaid)} ج.م) أعلى من كاش الدرج (${maskNum(dayDrawer)} ج.م)</div>`
+                : `<div style="color:#86efac; font-size:12.5px; font-weight:800;">• لا يوجد نزيف كريدت حاد أو مرتجعات مقلقة حالياً</div>`
+        ].join('');
+
+        // 2. كشف الفروق بين تقدير الربح والواقع في الدرج + خزنة وهمية للتجار والمحافظ
+        const cashSharePct = dayRevenue > 0 ? Math.min(100, Math.round((dayDrawer / dayRevenue) * 100)) : 0;
+        const diffEstVsDrawer = Math.max(0, opProfit - dayDrawer);
+        const merchantUnpaid = allCustomers.filter(c => c.clientType === 'merchant').reduce((s, c) => s + c.unpaidAmount, 0);
+        const cashClientUnpaid = allCustomers.filter(c => c.clientType !== 'merchant').reduce((s, c) => s + c.unpaidAmount, 0);
+
+        const cashVaultHtml = `
+            <div style="font-size:12.5px; color:var(--text-soft); margin-bottom:6px;">
+                • الربح التشغيلي المقدر: <strong style="color:var(--gold);">${maskNum(opProfit)} ج.م</strong> مقابل كاش الدرج الفعلي: <strong style="color:var(--success);">${maskNum(dayDrawer)} ج.م</strong> (نسبة كاش: ${cashSharePct}%)
+            </div>
+            <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
+                • الفارق غير الكاش (محفظة / آجل / مصاريف): <strong style="color:var(--warning);">${maskNum(diffEstVsDrawer)} ج.م</strong>
+            </div>
+            <div style="padding-top:8px; border-top:1px solid var(--border); font-size:12.5px; color:var(--text-soft);">
+                <div style="font-weight:900; color:var(--gold); margin-bottom:4px;">خزنة وهمية (توزيع السيولة والآجل):</div>
+                <div>• الدرج الكاش: <strong style="color:var(--success);">${maskNum(dayDrawer)} ج.م</strong> • المحفظة: <strong style="color:#c084fc;">${maskNum(dayWallet)} ج.م</strong></div>
+                <div style="margin-top:3px;">• آجل تجار (M): <strong style="color:var(--danger);">${maskNum(merchantUnpaid)} ج.م</strong> • آجل زبون عادي (T): <strong style="color:#fca5a5;">${maskNum(cashClientUnpaid)} ج.م</strong></div>
+            </div>
+        `;
+
+        // 3. سجل الزبون اللي بيجي كتير ويدفع متأخر
+        const frequentLateCustomers = allCustomers.filter(c => c.totalDevicesCount >= 2 && c.unpaidAmount > 0);
+        const lateCustHtml = frequentLateCustomers.length > 0
+            ? frequentLateCustomers.slice(0, 6).map(c => `
+                <div class="weekday-row">
+                    <span><strong>${c.name}</strong> <span style="color:var(--text-muted);">(${c.totalDevicesCount} أجهزة)</span></span>
+                    <strong style="color:var(--danger);">متبقي ${maskNum(c.unpaidAmount)} ج.م</strong>
+                </div>
+            `).join('')
+            : `<div style="color:var(--text-muted); font-size:12.5px;">لا يوجد زبائن متكررون عليهم متبقي حالياً.</div>`;
+
+        // 4. ساعة الذروة في المحل
+        const hourCounts = new Array(24).fill(0);
+        records.forEach(r => {
+            const ts = r.createdAt || r.id;
+            if (!ts) return;
+            const hr = new Date(ts).getHours();
+            if (hr >= 0 && hr < 24) hourCounts[hr] += getRecordDeviceCount(r);
         });
+        let peakHour = -1;
+        let peakCount = 0;
+        hourCounts.forEach((cnt, hr) => {
+            if (cnt > peakCount) {
+                peakCount = cnt;
+                peakHour = hr;
+            }
+        });
+        const activeHours = hourCounts
+            .map((cnt, hr) => ({ hr, cnt }))
+            .filter(x => x.cnt > 0)
+            .sort((a, b) => b.cnt - a.cnt)
+            .slice(0, 4);
 
-        const workDaysCurMonth = getMonthWorkingDaysCount(selectedDateISO);
-        const avgDailyReal = realProfitToday > 0 ? realProfitToday : Math.max(0, Math.round(calcDayOperatingProfit(selectedDateISO) - rentDaily - salDaily));
-        const monthlyTotalFixed = (parseFloat(fixedObligations.rentMonthly) || 0) + ((parseFloat(fixedObligations.salaryWeekly) || 0) * 4) + (boxDaily * 30);
-        const projectedMonthNet = Math.round((avgDailyReal * workDaysCurMonth) - (boxDaily * 30));
+        const peakHtml = peakHour >= 0
+            ? `<div style="font-size:13px; color:var(--success); font-weight:800; margin-bottom:8px;">أعلى ساعة ذروة: الساعة ${peakHour}:00 (${peakCount} جهاز)</div>
+               ${activeHours.map(x => `<div class="weekday-row"><span>الساعة ${x.hr}:00</span><strong style="color:var(--gold);">${x.cnt} جهاز</strong></div>`).join('')}`
+            : `<div style="color:var(--text-muted); font-size:12.5px;">سجل أجهزة بأوقات مختلفة لظهور ساعة الذروة.</div>`;
 
+        // 5. مؤشر الأيام الثقيلة vs الأيام الخفيفة
+        const byDayMap = new Map();
+        records.forEach(r => {
+            if (!r.dayKey) return;
+            if (!byDayMap.has(r.dayKey)) byDayMap.set(r.dayKey, { rev: 0, devs: 0 });
+            const dObj = byDayMap.get(r.dayKey);
+            dObj.rev += parseFloat(r.price) || 0;
+            dObj.devs += getRecordDeviceCount(r);
+        });
+        const sortedDays = Array.from(byDayMap.entries()).sort((a, b) => b[1].rev - a[1].rev);
+        const heavyDays = sortedDays.slice(0, 3);
+        const lightDays = sortedDays.slice().reverse().slice(0, 2);
+
+        const heavyLightHtml = sortedDays.length > 0
+            ? `${heavyDays.map(([dk, v]) => `<div class="weekday-row"><span style="color:var(--success); font-weight:800;">يوم ثقيل: ${dk}</span><strong style="color:var(--gold);">${maskNum(v.rev)} ج.م (${v.devs} جهاز)</strong></div>`).join('')}
+               ${lightDays.map(([dk, v]) => `<div class="weekday-row"><span style="color:var(--warning); font-weight:800;">يوم خفيف: ${dk}</span><strong style="color:var(--text-soft);">${maskNum(v.rev)} ج.م (${v.devs} جهاز)</strong></div>`).join('')}`
+            : `<div style="color:var(--text-muted); font-size:12.5px;">لا توجد بيانات أيام كافية بعد.</div>`;
+
+        // 6. مقارنة الدخل حسب اليوم في الأسبوع
         const weekdayNames = ['الأحد (إجازة)', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
         const byWeekday = [0, 0, 0, 0, 0, 0, 0];
         records.forEach(r => {
@@ -1954,22 +2039,26 @@
             </div>
         `).join('');
 
-        const radarNotesHtml = [
-            ...creditDrainItems.map(t => `<div style="color:#fca5a5; font-size:12.5px; margin-bottom:6px; font-weight:800;">• ${t}</div>`),
-            ...repeatedReturns.map(t => `<div style="color:#fde68a; font-size:12.5px; margin-bottom:6px; font-weight:800;">• ${t}</div>`),
-            inactiveCustomers.length > 0
-                ? `<div style="color:#bae6fd; font-size:12.5px; margin-bottom:6px; font-weight:800;">• زبائن خاملة (+14 يوم): ${inactiveCustomers.slice(0, 4).map(c => c.name).join('، ')}</div>`
-                : `<div style="color:#86efac; font-size:12.5px; margin-bottom:6px; font-weight:800;">• لا توجد تحذيرات كريدت أو مرتجعات متكررة حالياً</div>`
-        ].join('');
-
         box.innerHTML = `
             <div class="analytics-box">
-                <h4>رادار الكريدت والمرتجعات والزبائن الخاملة وتوقعات الشهر</h4>
-                ${radarNotesHtml}
-                <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); font-size:12.5px; color:var(--text-soft);">
-                    <div><strong>توقعات آخر الشهر:</strong> صافي متوقع تقريباً <strong style="color:var(--gold);">${maskNum(projectedMonthNet)} ج.م</strong> (التزامات شهرية تقريبية: ${maskNum(Math.round(monthlyTotalFixed))} ج.م)</div>
-                    <div style="margin-top:6px;"><strong>مقارنة صافي الربح الحقيقي:</strong> تشغيلي ${maskNum(dayRevenue - dayRefunds - dayPetty)} ج.م • بعد إيجار (${maskNum(rentDaily)}) ومرتب (${maskNum(salDaily)}) وبوكسات (${maskNum(boxDaily)}/يوم) = <strong style="color:var(--success);">${maskNum(Math.max(0, realProfitToday - boxDaily))} ج.م</strong></div>
-                </div>
+                <h4>حالة الكريدت وكاشف النزيف الصامت</h4>
+                ${silentBleedHtml}
+            </div>
+            <div class="analytics-box">
+                <h4>الربح مقابل الدرج وخزنة التجار والمحافظ</h4>
+                ${cashVaultHtml}
+            </div>
+            <div class="analytics-box">
+                <h4>زبائن تتكرر عليهم ومتبقي آجل</h4>
+                ${lateCustHtml}
+            </div>
+            <div class="analytics-box">
+                <h4>ساعة الذروة في المحل</h4>
+                ${peakHtml}
+            </div>
+            <div class="analytics-box">
+                <h4>الأيام الثقيلة vs الأيام الخفيفة</h4>
+                ${heavyLightHtml}
             </div>
             <div class="analytics-box">
                 <h4>مقارنة الدخل حسب اليوم في الأسبوع</h4>
@@ -3845,6 +3934,8 @@
     function openClosingModal() {
         const dayRecords = records.filter(r => r.dayKey === selectedDateISO);
         const totalDevices = dayRecords.reduce((s, r) => s + getRecordDeviceCount(r), 0);
+        const readyDevices = dayRecords.reduce((s, r) => s + (r.status === 'ready' ? getRecordDeviceCount(r) : 0), 0);
+        const workingDevices = dayRecords.reduce((s, r) => s + (r.status === 'working' ? getRecordDeviceCount(r) : 0), 0);
         const revenue = dayRecords.reduce((s, r) => s + (parseFloat(r.price) || 0), 0);
         const collected = dayRecords.reduce((s, r) => s + getRecordPaidAmount(r), 0);
         const cost = dayRecords.reduce((s, r) => s + (parseFloat(r.cost) || 0), 0);
@@ -3858,9 +3949,10 @@
         const unpaidAll = buildCustomersDirectory().reduce((s, c) => s + c.unpaidAmount, 0);
 
         document.getElementById('closingReportText').value = [
-            `تقفيل يوم: ${formatDisplayDate(selectedDateISO)}`,
+            `تقفيل يوم (صارم): ${formatDisplayDate(selectedDateISO)}`,
             `المدينة المنورة - محمد أمين`,
             `------------------------`,
+            `فحص الحالات: جاهز للاستلام (${readyDevices}) • جاري العمل (${workingDevices})`,
             `عدد الأجهزة: ${totalDevices}`,
             `إجمالي شغل اليوم: ${revenue} ج.م`,
             `إجمالي المحصل اليوم: ${collected} ج.م`,
