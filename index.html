@@ -1188,7 +1188,7 @@
 
                         <div class="form-section-box">
                             <div class="form-section-label">
-                                <span>2. الجهاز والخدمة</span>
+                                <span>2. الجهاز والعدد والخدمة</span>
                                 <button type="button" class="mini-action-link" onclick="saveCurrentModelToPreset()">+ حفظ الموديل</button>
                             </div>
                             <div class="row-3">
@@ -1211,8 +1211,8 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label>الموديل * (اختيار سريع أو كتابة)</label>
-                                    <input type="text" id="deviceModel" list="customModelsList" required oninput="checkModelSolutionMemory()" placeholder="اختر أو اكتب موديل">
+                                    <label>الموديل (اختياري)</label>
+                                    <input type="text" id="deviceModel" list="customModelsList" oninput="checkModelSolutionMemory()" placeholder="اختياري — لو فاضي هياخد البراند">
                                     <datalist id="customModelsList"></datalist>
                                 </div>
                                 <div class="form-group">
@@ -1221,10 +1221,18 @@
                                 </div>
                             </div>
 
+                            <div class="quick-services">
+                                <span style="font-size:11.5px; color:var(--text-muted); font-weight:700; align-self:center;">العدد:</span>
+                                <button type="button" class="chip-btn" onclick="setDeviceCountQuick(1)">1</button>
+                                <button type="button" class="chip-btn" onclick="setDeviceCountQuick(2)">2</button>
+                                <button type="button" class="chip-btn" onclick="setDeviceCountQuick(3)">3</button>
+                                <button type="button" class="chip-btn" onclick="setDeviceCountQuick(5)">5</button>
+                                <button type="button" class="chip-btn" onclick="setDeviceCountQuick(10)">10</button>
+                            </div>
+
                             <div class="solution-memory-hint" id="solutionMemoryHint"></div>
 
                             <div class="quick-services" id="quickModelsChips">
-                                <button type="button" class="chip-btn" onclick="selectModelQuick('موديل غير معروف', 'غير معروف')">غير معروف</button>
                                 <button type="button" class="chip-btn" onclick="selectModelQuick('Samsung A15', 'Samsung')">Samsung A15</button>
                                 <button type="button" class="chip-btn" onclick="selectModelQuick('Redmi 13C', 'Redmi / Xiaomi')">Redmi 13C</button>
                                 <button type="button" class="chip-btn" onclick="selectModelQuick('iPhone 13', 'iPhone')">iPhone 13</button>
@@ -1443,7 +1451,7 @@
                         </select>
                     </div>
                     <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; padding: 11px; font-size: 14px;">
-                        حفظ إعدادات الإيجار ومرتب الأسبوع
+                        حفظ إعدادات الإيجار والمرتب
                     </button>
                 </form>
 
@@ -1638,8 +1646,8 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>الموديل *</label>
-                    <input type="text" id="editDeviceModel" list="customModelsList" required>
+                    <label>الموديل (اختياري)</label>
+                    <input type="text" id="editDeviceModel" list="customModelsList" placeholder="اختياري">
                 </div>
                 <div class="form-group">
                     <label>عدد الأجهزة *</label>
@@ -1756,6 +1764,19 @@
 
     function getRecordDeviceCount(r) {
         return Math.max(1, parseInt(r.deviceCount, 10) || 1);
+    }
+
+    function setDeviceCountQuick(num) {
+        const el = document.getElementById('deviceCount');
+        if (el) el.value = num;
+    }
+
+    function resolveDeviceModelLabel(rawModel, brandName) {
+        const cleanModel = String(rawModel || '').trim();
+        if (cleanModel) return cleanModel;
+        const cleanBrand = String(brandName || '').trim();
+        if (cleanBrand && cleanBrand !== 'غير معروف') return cleanBrand;
+        return 'غير معروف';
     }
 
     function getStatusArabicLabel(st) {
@@ -2227,7 +2248,7 @@
     function setUnknownClient() {
         document.getElementById('clientName').value = 'زبون غير معروف';
         onClientNameTyped();
-        document.getElementById('deviceModel').focus();
+        document.getElementById('serviceType').focus();
     }
 
     function selectModelQuick(modelName, brandName) {
@@ -2310,7 +2331,7 @@
         setActiveDockButton('dockAddBtn');
         const card = document.getElementById('addDevicePanelCard');
         if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => document.getElementById('deviceModel')?.focus(), 250);
+        setTimeout(() => document.getElementById('serviceType')?.focus(), 250);
     }
 
     function dockJumpToTable() {
@@ -2490,7 +2511,7 @@
     function saveCurrentModelToPreset() {
         const val = (document.getElementById('deviceModel').value || '').trim();
         if (!val) {
-            alert('اختر أو اكتب الموديل الأول عشان يتحفظ في القائمة.');
+            alert('اكتب الموديل الأول عشان يتحفظ في القائمة.');
             return;
         }
         registerModelToList(val);
@@ -2518,12 +2539,12 @@
         document.getElementById('solutionNote').value = last.solutionNote || '';
         document.getElementById('price').value = last.price || 0;
         document.getElementById('cost').value = last.cost || 0;
-        document.getElementById('deviceBrand').value = 'غير معروف';
+        document.getElementById('deviceBrand').value = last.deviceBrand || 'غير معروف';
         document.getElementById('deviceModel').value = '';
         document.getElementById('deviceCount').value = getRecordDeviceCount(last);
         updateLiveProfitPreview();
         onClientNameTyped();
-        document.getElementById('deviceModel').focus();
+        document.getElementById('serviceType').focus();
         showSaveToast(`تم نقل بيانات آخر عملية (${last.clientName}).`);
     }
 
@@ -2711,10 +2732,10 @@
         document.getElementById('secretNote').value = '';
         onClientNameTyped();
 
-        const modelInput = document.getElementById('deviceModel');
-        if (modelInput) {
-            modelInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            modelInput.focus();
+        const srvInput = document.getElementById('serviceType');
+        if (srvInput) {
+            srvInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            srvInput.focus();
         }
         showSaveToast(`جاهز لإضافة جهاز جديد للزبون "${finalName}"`);
     }
@@ -2765,7 +2786,7 @@
                 <div class="customer-device-line" style="padding: 10px 6px;">
                     <div>
                         <span class="ticket-badge ${r.clientType === 'merchant' ? 'merchant-code' : ''}">${getTicketCodeLabel(r)}</span>
-                        <strong>${brand !== 'غير معروف' ? brand + ' - ' : ''}${r.deviceModel}</strong>
+                        <strong>${brand !== 'غير معروف' && brand !== r.deviceModel ? brand + ' - ' : ''}${r.deviceModel}</strong>
                         ${cnt > 1 ? `<span class="qty-badge">${cnt} أجهزة</span>` : ''}
                         <div style="font-size:12px; color:var(--text-soft);">${r.serviceType} • ${r.date}</div>
                     </div>
@@ -3047,14 +3068,17 @@
                 paidAmt = 0;
             }
 
+            const detectedBrand = detectBrandFromModel(r.deviceModel, r.deviceBrand);
+            const finalModel = resolveDeviceModelLabel(r.deviceModel, detectedBrand);
+
             return {
                 ...r,
                 ticketNo: ticketNo,
                 dayKey: dayKey,
                 createdAt: r.createdAt || r.id || Date.now(),
                 updatedAt: r.updatedAt || r.id || Date.now(),
-                deviceBrand: detectBrandFromModel(r.deviceModel, r.deviceBrand),
-                deviceModel: r.deviceModel || 'غير معروف',
+                deviceBrand: detectedBrand,
+                deviceModel: finalModel,
                 deviceCount: Math.max(1, parseInt(r.deviceCount, 10) || 1),
                 clientType: r.clientType || 'cash',
                 solutionNote: r.solutionNote || '',
@@ -3346,9 +3370,13 @@
 
         const nowMs = Date.now();
         const clientName = (document.getElementById('clientName').value || '').trim() || 'زبون غير معروف';
-        const finalModel = (document.getElementById('deviceModel').value || '').trim() || 'موديل غير معروف';
+        const selectedBrand = document.getElementById('deviceBrand').value || 'غير معروف';
+        const rawModelInput = (document.getElementById('deviceModel').value || '').trim();
+        const finalModel = resolveDeviceModelLabel(rawModelInput, selectedBrand);
 
-        registerModelToList(finalModel);
+        if (rawModelInput) {
+            registerModelToList(rawModelInput);
+        }
 
         const newRecord = {
             id: nowMs,
@@ -3359,7 +3387,7 @@
             clientName: clientName,
             clientType: document.getElementById('clientType').value,
             clientPhone: document.getElementById('clientPhone').value.trim(),
-            deviceBrand: document.getElementById('deviceBrand').value || 'غير معروف',
+            deviceBrand: selectedBrand,
             deviceModel: finalModel,
             deviceCount: deviceCount,
             serviceType: document.getElementById('serviceType').value.trim(),
@@ -3576,6 +3604,8 @@
                 payBadgeHtml = `<span class="tag-paid" title="اضغط للتبديل السريع" onclick="cycleRecordPaymentQuick(${r.id})">تم الدفع (${r.paymentMethod}) ↻</span>`;
             }
 
+            const showBrandPill = brand && brand !== r.deviceModel;
+
             const tr = document.createElement('tr');
             if (unpaid) tr.classList.add('unpaid-row');
 
@@ -3587,7 +3617,7 @@
                     <span style="font-size:12px; color:var(--text-muted);">${r.clientPhone || 'بدون رقم'} • ${r.date}</span>
                 </td>
                 <td>
-                    <span class="brand-pill">${brand}</span>
+                    ${showBrandPill ? `<span class="brand-pill">${brand}</span>` : ''}
                     <strong>${r.deviceModel}</strong>
                     ${devCount > 1 ? `<span class="qty-badge">عدد: ${devCount}</span>` : ''}
                 </td>
@@ -3729,13 +3759,18 @@
             else pStatus = 'partial';
         }
 
-        const finalModel = (document.getElementById('editDeviceModel').value || '').trim() || 'موديل غير معروف';
-        registerModelToList(finalModel);
+        const selectedBrand = document.getElementById('editDeviceBrand').value || 'غير معروف';
+        const rawModelInput = (document.getElementById('editDeviceModel').value || '').trim();
+        const finalModel = resolveDeviceModelLabel(rawModelInput, selectedBrand);
+
+        if (rawModelInput) {
+            registerModelToList(rawModelInput);
+        }
 
         item.clientName = document.getElementById('editClientName').value.trim();
         item.clientPhone = document.getElementById('editClientPhone').value.trim();
         item.clientType = document.getElementById('editClientType').value;
-        item.deviceBrand = document.getElementById('editDeviceBrand').value || 'غير معروف';
+        item.deviceBrand = selectedBrand;
         item.deviceModel = finalModel;
         item.deviceCount = deviceCount;
         item.serviceType = document.getElementById('editServiceType').value.trim();
