@@ -235,7 +235,6 @@
 
         .container { max-width: 1400px; margin: 20px auto; padding: 0 18px; }
 
-        /* شريط ملخص علوي نظيف ومختصر */
         .shift-ribbon {
             background: linear-gradient(90deg, #0d0d0d 0%, #14120a 50%, #0d0d0d 100%);
             border: 1.5px solid var(--gold-border);
@@ -602,6 +601,34 @@
         }
 
         .analytics-box h4 { color: var(--gold); font-size: 14.5px; font-weight: 900; margin-bottom: 12px; }
+
+        .pocket-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 520px) { .pocket-mini-grid { grid-template-columns: 1fr; } }
+
+        .pocket-stat-tile {
+            background: #0b0b0b;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .pocket-stat-tile span { display: block; font-size: 11px; color: var(--text-muted); }
+        .pocket-stat-tile strong { font-size: 14px; font-weight: 900; }
+
+        .pocket-result-box {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #0b0b0b;
+            border: 1px solid var(--border-strong);
+            font-size: 13px;
+            font-weight: 800;
+        }
 
         .weekday-row {
             display: flex;
@@ -1730,6 +1757,7 @@
     let currentScope = 'day';
     let customerFilterMode = 'all';
     let toastTimer = null;
+    let latestDrawerForPocketCalc = 0;
 
     let records = JSON.parse(localStorage.getItem('amin_software_db')) || [];
     let expenses = JSON.parse(localStorage.getItem('amin_software_expenses')) || [];
@@ -1838,9 +1866,27 @@
         }
     }
 
+    function recalcPocketAfterCredit() {
+        const spend = Math.max(0, parseFloat(document.getElementById('pocketCreditSpendInput')?.value) || 0);
+        const resEl = document.getElementById('pocketCreditResultBox');
+        if (!resEl) return;
+        const rem = latestDrawerForPocketCalc - spend;
+        if (rem >= 0) {
+            resEl.style.color = '#86efac';
+            resEl.style.borderColor = 'rgba(34, 197, 94, 0.5)';
+            resEl.innerText = `اللي هيفضل في جيبي (كاش الدرج) بعد ما أجيب كريدت: ${maskNum(rem)} ج.م`;
+        } else {
+            resEl.style.color = '#fca5a5';
+            resEl.style.borderColor = 'rgba(239, 68, 68, 0.65)';
+            resEl.innerText = `كاش الدرج الحالي أقل من المبلغ المطلوب — ناقص: ${maskNum(Math.abs(rem))} ج.م`;
+        }
+    }
+
     function renderAdvancedAnalytics() {
         const box = document.getElementById('advancedAnalyticsSection');
         if (!box) return;
+
+        const prevSpendVal = document.getElementById('pocketCreditSpendInput')?.value ?? '0';
 
         const dayRecords = records.filter(r => r.dayKey === selectedDateISO);
         const dayRevenue = dayRecords.reduce((s, r) => s + (parseFloat(r.price) || 0), 0);
@@ -1854,6 +1900,7 @@
         const opProfit = Math.round(calcDayOperatingProfit(selectedDateISO));
         const dayDrawer = calcDayDrawerCash(selectedDateISO);
         const dayWallet = getDayWalletCollected(selectedDateISO);
+        latestDrawerForPocketCalc = dayDrawer;
 
         const allCustomers = buildCustomersDirectory();
         const allUnpaid = allCustomers.reduce((s, c) => s + c.unpaidAmount, 0);
@@ -1910,14 +1957,30 @@
             .filter(([, cnt]) => cnt >= 2)
             .map(([mdl, cnt]) => `مرتجعات متكررة: «${mdl}» (${cnt} مرات)`);
 
-        const silentBleedHtml = [
-            `<div style="font-size:12.5px; color:var(--text-soft); margin-bottom:6px;">• كريدت اليوم: <strong style="color:var(--warning);">${maskNum(dayCost)} ج.م</strong> • إجمالي الكريدت: <strong>${maskNum(totalAllCredit)} ج.م</strong> (${creditCoveragePct}% من الدخل)</div>`,
-            ...creditDrainItems.map(t => `<div style="color:#fca5a5; font-size:12.5px; margin-bottom:6px; font-weight:800;">• ${t}</div>`),
-            ...repeatedReturns.map(t => `<div style="color:#fde68a; font-size:12.5px; margin-bottom:6px; font-weight:800;">• ${t}</div>`),
-            allUnpaid > dayDrawer
-                ? `<div style="color:#fecaca; font-size:12.5px; margin-bottom:6px; font-weight:800;">• تنبيه آجل: المتبقي عند الزبائن (${maskNum(allUnpaid)} ج.م) أعلى من كاش الدرج (${maskNum(dayDrawer)} ج.م)</div>`
-                : `<div style="color:#86efac; font-size:12.5px; font-weight:800;">• لا يوجد نزيف كريدت حاد أو مرتجعات مقلقة حالياً</div>`
-        ].join('');
+        const creditAndPocketHtml = `
+            <div class="pocket-mini-grid">
+                <div class="pocket-stat-tile">
+                    <span>كريدت اليوم</span>
+                    <strong style="color:var(--warning);">${maskNum(dayCost)} ج.م</strong>
+                </div>
+                <div class="pocket-stat-tile">
+                    <span>إجمالي الكريدت</span>
+                    <strong style="color:var(--gold);">${maskNum(totalAllCredit)} ج.م</strong>
+                </div>
+                <div class="pocket-stat-tile">
+                    <span>كاش الدرج الآن</span>
+                    <strong style="color:var(--success);">${maskNum(dayDrawer)} ج.م</strong>
+                </div>
+            </div>
+            <label style="margin-top:6px;">اكتب مبلغ الكريدت أو الرصيد اللي ناوي تجيبه دلوقتي (ج.م):</label>
+            <input type="number" id="pocketCreditSpendInput" min="0" value="${prevSpendVal}" oninput="recalcPocketAfterCredit()">
+            <div class="pocket-result-box" id="pocketCreditResultBox"></div>
+            <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:12px; color:var(--text-soft);">
+                <div>• نسبة الكريدت من الدخل الكلي: <strong>${creditCoveragePct}%</strong></div>
+                ${creditDrainItems.map(t => `<div style="color:#fca5a5; margin-top:4px; font-weight:800;">• ${t}</div>`).join('')}
+                ${repeatedReturns.map(t => `<div style="color:#fde68a; margin-top:4px; font-weight:800;">• ${t}</div>`).join('')}
+            </div>
+        `;
 
         const cashSharePct = dayRevenue > 0 ? Math.min(100, Math.round((dayDrawer / dayRevenue) * 100)) : 0;
         const diffEstVsDrawer = Math.max(0, opProfit - dayDrawer);
@@ -2009,8 +2072,8 @@
 
         box.innerHTML = `
             <div class="analytics-box">
-                <h4>حالة الكريدت وكاشف النزيف الصامت</h4>
-                ${silentBleedHtml}
+                <h4>حاسبة الكريدت واللي في جيبي</h4>
+                ${creditAndPocketHtml}
             </div>
             <div class="analytics-box">
                 <h4>الربح مقابل الدرج وخزنة التجار والمحافظ</h4>
@@ -2033,6 +2096,8 @@
                 ${weekdayHtml}
             </div>
         `;
+
+        recalcPocketAfterCredit();
     }
 
     function getOffDayName(offDayVal) {
@@ -2605,7 +2670,6 @@
         showSaveToast(`تم نقل بيانات آخر عملية (${last.clientName}).`);
     }
 
-    // الكريدت يُعتبر رصيد/تكلفة تتعوض ولا يُخصم كخسارة مقطوعة من صافي الربح
     function calcRecordNet(r) {
         return (parseFloat(r.price) || 0) - (parseFloat(r.refund) || 0);
     }
